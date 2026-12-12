@@ -48,3 +48,8 @@ Model 3D three.js (r128, global `THREE` dari CDN) untuk banglo setingkat milik p
 | D7001 / D7006 / D7007 | Skirting, tangga yard & lanai |
 | D8001–D8005 | Ambang tingkap, bucu, pintu |
 | D9001 | Elektrik |
+
+## v2 (set tender DEC2026)
+- `v2/` ialah model kedua daripada set tender DEC2026 (M1001–M1008, D1001–D9004), dengan fail `index.html`, `css/` dan `js/` sendiri. Jangan ubah fail v1 (akar repo) untuk kerja v2.
+- v2 tiada galeri/360° dan tiada gaya kemasan; warna ikut D1007/D1009. Data tambahan: `CLS`, `FANS`, `TRACK`, `SPOTS`, `WLS`, `STEPL`, `PATHS`, `PAVE`, `PORCH`, `WARNA`.
+- Semakan: `node v2/alat/semak_data.js`. Senarai perubahan dan perkara yang perlu disahkan: `v2/README.md`.
