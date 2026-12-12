@@ -3,7 +3,7 @@
 // dan tepi bilik yang terbuka (hanya tepi yang memang terbuka dalam lukisan dibenarkan).
 'use strict';
 const fs=require('fs'), path=require('path');
-const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL};';
+const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,T};';
 const m=new module.constructor(); m._compile(src,'data.js'); const D=m.exports;
 let bad=0; const fail=s=>{ bad++; console.log('GAGAL:',s); };
 
@@ -49,5 +49,33 @@ const BIL2={DLS:18,CLS:28,FANS:7};
 for(const k in BIL2) if(D[k].length!==BIL2[k]) fail(`${k}: ${D[k].length}, dijangka ${BIL2[k]}`);
 if(D.AC.inside.length!==7||D.AC.outside.length!==7) fail('AC: 7 unit dalam & 7 unit luar (D9003)');
 for(const k of ['PLINTH','CL','TRACK','SPOT','PEND','PENDL','STEPL','PATH','PAVE','PORCH','SETBACK','SWPIPE']) if(!D.INFO[k]) fail('INFO tiada kunci '+k);
+// 7. Perabot (M1004): bilangan, jenis, dalam bilik, tidak menembusi dinding, tiada pertindihan yang tidak dilukis, fail GLB sah
+const BIL_PERABOT=47; if(D.PERABOT.length!==BIL_PERABOT) fail(`PERABOT: ${D.PERABOT.length}, dijangka ${BIL_PERABOT}`);
+const TOL=.005; // ketepatan ukuran vektor M1004: lebar garisan 0.12 pt ≈ 4 mm pada 1:100; garis perabot dilukis rapat ke muka dinding
+const kaki=e=>{ const [x1,y1,x2,y2]=e.b; if(typeof e.f!=='number'||e.f%90===0||e.j==='kerusilanai') return [x1,y1,x2,y2];
+  const cx=(x1+x2)/2, cy=(y1+y2)/2, a=e.f*Math.PI/180, hx=(x2-x1)/2, hy=(y2-y1)/2, ex=Math.abs(hx*Math.cos(a))+Math.abs(hy*Math.sin(a)), ey=Math.abs(hx*Math.sin(a))+Math.abs(hy*Math.cos(a));
+  return [cx-ex,cy-ey,cx+ex,cy+ey]; };
+const unsur=D.PERABOT.map((e,i)=>({n:`#${i} ${e.j}`,j:e.j,k:kaki(e),z:e.z||[0,(D.PJENIS[e.j]||{}).h||0],e}))
+  .concat(Object.entries(D.DAPUR).filter(([k])=>!/hob|sinki/.test(k)).map(([k,b])=>({n:'dapur '+k,j:'dapur',k:b,z:[0,k==='peti'?1.9:.9]})));
+const ruangDi=(x,y)=>D.ROOMS.find(r=>r.r.some(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d));
+const dinding=D.WALLS.map(([x1,y1,x2,y2])=>[Math.min(x1,x2)-D.T/2,Math.min(y1,y2)-D.T/2,Math.max(x1,x2)+D.T/2,Math.max(y1,y2)+D.T/2]);
+const silang=(a,b,t)=>a[0]<b[2]-t&&a[2]>b[0]+t&&a[1]<b[3]-t&&a[3]>b[1]+t;
+for(const u of unsur){ const e=u.e;
+  if(e&&!D.PJENIS[e.j]) { fail(`${u.n}: jenis tiada dalam PJENIS`); continue; }
+  const [x1,y1,x2,y2]=u.k; if(!(x2>x1&&y2>y1)) { fail(`${u.n}: kotak tidak sah`); continue; }
+  const rm=ruangDi((x1+x2)/2,(y1+y2)/2); if(!rm){ fail(`${u.n}: pusat di luar semua bilik`); continue; }
+  for(let i=0;i<=4;i++) for(let k=0;k<=4;k++){ const x=x1+(x2-x1)*i/4+(i===0?TOL:i===4?-TOL:0), y=y1+(y2-y1)*k/4+(k===0?TOL:k===4?-TOL:0);
+    if(!rm.r.some(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d)){ fail(`${u.n}: terkeluar dari ${rm.id} di (${x.toFixed(2)}, ${y.toFixed(2)})`); i=k=9; } }
+  for(const w of dinding) if(silang(u.k,w,TOL)) fail(`${u.n}: menembusi dinding [${w.map(v=>v.toFixed(3))}]`);
+  if(e&&e.glb){ const f=path.join(__dirname,'..','model','perabot',e.glb+'.glb');
+    if(!fs.existsSync(f)) fail(`${u.n}: fail GLB tiada (${e.glb})`);
+    else { const g=fs.readFileSync(f); if(g.toString('ascii',0,4)!=='glTF'||g.readUInt32LE(4)!==2) fail(`${u.n}: GLB tidak sah`); } } }
+// Pertindihan 3D yang memang dilukis: kerusi di bawah meja/kaunter, kerusi lanai di tepi meja diputar, permaidani di lantai
+const BOLEH=[['kerusi','mejatulis'],['kerusi','solek'],['kerusimakan','mejamakan'],['kerusilanai','mejalanai']];
+for(let i=0;i<unsur.length;i++) for(let k=i+1;k<unsur.length;k++){ const a=unsur[i], b=unsur[k];
+  if(a.j==='ambal'||b.j==='ambal') continue;
+  if(!silang(a.k,b.k,TOL)||a.z[0]>=b.z[1]-1e-6||b.z[0]>=a.z[1]-1e-6) continue;
+  if(BOLEH.some(([p,q])=>(a.j===p&&b.j===q)||(a.j===q&&b.j===p))) continue;
+  fail(`bertindih: ${a.n} dengan ${b.n}`); }
 console.log(bad?`${bad} semakan gagal`:'Semua semakan data lulus');
 process.exit(bad?1:0);

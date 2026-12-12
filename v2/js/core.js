@@ -145,7 +145,7 @@ const M={
   porcelain:std(0xfbfbfa,{roughness:.18,envMapIntensity:1.2}), steel:std(0xc9cdd0,{roughness:.3,metalness:.6}), chrome:std(0xe2e6e9,{roughness:.12,metalness:.9}),
   black:std(0x1b1c1e,{roughness:.4}), screen:std(0x0e1013,{roughness:.12,metalness:.3}),
   wood2:std(0x7a5236,{roughness:.6}), oak:std(0xb08458,{roughness:.55}), cab:std(0xe8e4dc,{roughness:.5}), kcab:std(0xe8e4dc,{roughness:.5}), kcab2:std(0xe8e4dc,{roughness:.5}), counter:std(0x37393b,{roughness:.25,envMapIntensity:1.2}),
-  linen:std(0xf3f1ec), pillow:std(0xffffff), throwA:std(0x5e7a8a), throwB:std(0xa9784f), fabric:std(0x8d938e), fabric2:std(0x5c6a73),
+  linen:std(0xf3f1ec), pillow:std(0xffffff), rug:std(0xc2b6a2,{roughness:1}), rug2:std(0x9c9488,{roughness:1}), throwA:std(0x5e7a8a), throwB:std(0xa9784f), fabric:std(0x8d938e), fabric2:std(0x5c6a73),
   lamp:new THREE.MeshStandardMaterial({color:0xfff6e0,emissive:0xfff1cc,emissiveIntensity:1.2}),
   led:new THREE.MeshStandardMaterial({color:0xfff3d6,emissive:0xffe9b8,emissiveIntensity:1.4}),
   mirrorGlow:new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff7e6,emissiveIntensity:1.0}),

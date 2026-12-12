@@ -266,6 +266,92 @@ const AC={
   outside:[[2.33,7.875,3.07,8.3],[3.98,7.875,4.72,8.3],[10.0,7.875,10.75,8.3],[-.5,1.6,-.075,2.32],[6.22,-.5,6.96,-.075],[9.38,-.5,10.12,-.075],[13.2,-.5,13.96,-.075]]
 };
 
+/* ================= Perabot (M1004 DEC2026) =================
+   b: [x1,y1,x2,y2] pelan (m), diukur daripada vektor M1004 (1:100). f: arah hadapan ('x+','x-','y+','y-' atau darjah pelan, 0 = +x, 90 = +y).
+   j: jenis (PJENIS). Tinggi daripada keratan M1006 jika perabot itu dilukis, selain itu anggaran. Aras lantai ikut bilik.
+   glb: model 3D AI (Stable Fast 3D) dalam model/perabot/, diskalakan tepat ke kotak b × tinggi; jika gagal dimuat, bentuk ringkas kekal. */
+const PJENIS={
+  katil2:{t:'Katil kelamin', h:1.076, tinggi:'Kepala katil 1076, tilam ≈550, dasar 300 mm (keratan B-B)'},
+  katil1:{t:'Katil bujang', h:1.076, tinggi:'Kepala katil 1076, tilam ≈550, dasar 300 mm (keratan B-B, Bilik 3)'},
+  mejasisi:{t:'Meja sisi katil & lampu', h:.5, tinggi:'Meja 500 mm (keratan B-B); lampu Ø309 (M1004), tinggi lampu ≈900 mm (anggaran)'},
+  mejatulis:{t:'Meja tulis', h:.75, tinggi:'≈750 mm (anggaran; tidak dilukis dalam keratan)'},
+  kerusi:{t:'Kerusi berlengan', h:.8, tinggi:'≈800 mm, tempat duduk ≈450 mm (anggaran)'},
+  almari:{t:'Almari pakaian', h:2.551, tinggi:'2551 mm, plint 100 mm (keratan 1-1, Bilik 4); almari lain dianggap sama'},
+  almariT:{t:'Almari terbuka', h:2.81, tinggi:'2810 mm (keratan B-B); susunan dalaman anggaran'},
+  solek:{t:'Kaunter solek', h:.82, tinggi:'Aras kaunter 820 mm (keratan B-B); ruang kaki di bawah'},
+  laci:{t:'Kabinet laci rendah', h:.82, tinggi:'820 mm, plint 100 mm (keratan B-B); pembahagi pada x 13.573 m (M1004)'},
+  panel:{t:'Panel almari (150 mm)', h:2.85, tinggi:'Penuh hingga siling (anggaran)'},
+  kabtv3:{t:'Kabinet rendah', h:.86, tinggi:'860 mm (keratan 1-2)'},
+  konsol:{t:'Konsol', h:.75, tinggi:'≈750 mm (anggaran)'},
+  kabtv:{t:'Kabinet TV', h:.45, tinggi:'≈450 mm (anggaran; tersembunyi di belakang sofa dalam keratan A-A)'},
+  tv:{t:'TV', h:0, tinggi:''},
+  ambal:{t:'Permaidani', h:.012, tinggi:'—'},
+  sofa:{t:'Sofa L', h:.716, tinggi:'Sandaran 716, lengan 481, tempat duduk 375, kaki 110 mm (keratan A-A)'},
+  mejamakan:{t:'Meja makan', h:.8, tinggi:'800 mm, apron 693 mm (keratan A-A)'},
+  kerusimakan:{t:'Kerusi makan', h:.98, tinggi:'Sandaran 980, tempat duduk 430 mm (keratan A-A)'},
+  mejalanai:{t:'Meja lanai', h:.743, tinggi:'743 mm (keratan A-A)'},
+  kerusilanai:{t:'Kerusi lanai', h:.88, tinggi:'Sandaran ≈880, tempat duduk ≈360 mm (keratan A-A)'}
+};
+const PERABOT=[
+  // Bilik 4
+  {j:'mejasisi', b:[.124,.124,.573,.526], f:'x+'},
+  {j:'katil2', b:[.124,.573,2.025,2.075], f:'x+', sel:'throwA'},
+  {j:'mejasisi', b:[.124,2.126,.573,2.524], f:'x+'},
+  {j:'mejatulis', b:[.073,2.621,.675,3.824], f:'x+'},
+  {j:'kerusi', b:[.522,2.905,1.123,3.540], f:'x-'},
+  {j:'almari', b:[2.321,.073,2.922,2.922], f:'x-'},
+  // Bilik 3
+  {j:'katil1', b:[3.121,.124,5.022,1.026], f:'x+', sel:'throwB'},
+  {j:'mejasisi', b:[3.121,1.072,3.574,1.576], f:'x+'},
+  {j:'katil1', b:[3.121,1.622,5.022,2.528], f:'x+', sel:'throwA'},
+  {j:'mejatulis', b:[3.075,3.223,4.125,3.824], f:'y-'},
+  {j:'kerusi', b:[3.286,2.774,3.926,3.375], f:'y+'},
+  {j:'almari', b:[4.125,3.223,5.022,3.824], f:'y-'},
+  {j:'kabtv3', b:[5.471,.073,5.924,2.575], f:'x-'},
+  {j:'tv', b:[5.623,.80,5.699,1.76], z:[.951,1.51], kaki:[5.699,.899,5.746,1.749], kz:.86, t:'TV 42"', tinggi:'965 × 559 mm, FFL +951 hingga +1510 (keratan 1-2); pelan M1004 melukis blok 1500 mm'},
+  // Bilik 2
+  {j:'katil1', b:[7.321,.124,8.223,2.025], f:'y+', sel:'throwB'},
+  {j:'mejasisi', b:[8.273,.124,8.773,.573], f:'y+'},
+  {j:'mejatulis', b:[8.121,3.223,9.222,3.824], f:'y-'},
+  {j:'kerusi', b:[8.328,2.774,8.968,3.375], f:'y+'},
+  {j:'almari', b:[9.222,1.872,9.823,3.824], f:'x-'},
+  // Bilik 1
+  {j:'katil2', b:[12.824,1.872,14.323,3.773], f:'y-', sel:'throwA'},
+  {j:'mejasisi', b:[12.371,3.324,12.773,3.773], f:'y-'},
+  {j:'mejasisi', b:[14.374,3.324,14.771,3.773], f:'y-'},
+  {j:'ambal', b:[12.371,.975,14.771,2.473]},
+  {j:'konsol', b:[10.873,3.523,12.223,3.824], f:'y-'},
+  {j:'almari', b:[10.022,1.872,11.922,2.473], f:'y+'},
+  {j:'panel', b:[11.021,1.724,11.922,1.872], f:'y-'},
+  {j:'almariT', b:[11.021,.073,11.622,.674], f:'y+'},
+  {j:'solek', b:[11.622,.073,12.773,.674], f:'y+'},
+  {j:'laci', b:[12.773,.073,14.924,.674], f:'y+', bahagi:[13.573]},
+  {j:'tv', b:[12.824,.297,14.323,.374], z:[.88,1.724], kaki:[13.150,.251,13.997,.297], kz:.82, t:'TV', tinggi:'Lebar 1500 mm ikut blok M1004; tinggi ≈843 mm (16:9) di atas kabinet laci (anggaran)'},
+  {j:'kerusi', b:[11.901,.526,12.541,1.123], f:'y-'},
+  // Ruang makan
+  {j:'mejamakan', b:[5.848,5.322,7.647,6.372], f:'x+'},
+  {j:'kerusimakan', b:[5.450,5.648,5.848,6.050], f:'x+'},
+  {j:'kerusimakan', b:[7.643,5.648,8.049,6.050], f:'x-'},
+  {j:'kerusimakan', b:[6.246,4.924,6.648,5.327], f:'y+'},
+  {j:'kerusimakan', b:[6.850,4.924,7.249,5.327], f:'y+'},
+  {j:'kerusimakan', b:[6.246,6.372,6.648,6.774], f:'y-'},
+  {j:'kerusimakan', b:[6.850,6.372,7.249,6.774], f:'y-'},
+  // Ruang tamu
+  {j:'sofa', b:[8.773,5.280,11.922,6.905], f:'y+', glb:'sofa-l'},
+  {j:'ambal', b:[9.141,6.055,11.554,7.160]},
+  {j:'kabtv', b:[9.298,7.274,11.398,7.723], f:'y-'},
+  {j:'tv', b:[9.438,7.685,11.258,7.725], z:[.77,1.80], t:'TV 80" (maksimum)', tinggi:'≈1820 × 1030 mm pada dinding, FFL +770 hingga +1800 (keratan A-A)'},
+  // Lanai: meja 600 × 600 diputar 45°, 4 kerusi bulat Ø650 menghadap meja
+  {j:'mejalanai', b:[13.752,6.568,14.352,7.168], f:45},
+  {j:'kerusilanai', b:[14.157,6.973,14.807,7.623], f:225},
+  {j:'kerusilanai', b:[13.297,6.973,13.947,7.623], f:315},
+  {j:'kerusilanai', b:[13.297,6.113,13.947,6.763], f:45},
+  {j:'kerusilanai', b:[14.157,6.113,14.807,6.763], f:135}
+];
+/* Dapur (M1004): kaunter U setinggi 900 (A-A), hob & sinki di bawah W5, peti sejuk di sebelah GD2 */
+const DAPUR={kaki1:[1.873,6.122,2.474,7.723], larian:[2.474,7.126,4.421,7.723], kaki2:[4.421,6.122,5.022,7.723],
+  hob:[2.524,7.215,3.291,7.646], sinki:[3.680,7.172,4.281,7.596], peti:[4.324,5.009,4.971,6.063]};
+
 /* ================= Warna luar (D1007) — dipaparkan dalam tab Kemasan ================= */
 const WARNA=[
   ['EC01','Dinding luar','Putih pudar hangat · Nippon Weatherbond Quartz','#e6e1d5'],

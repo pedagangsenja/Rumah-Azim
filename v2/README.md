@@ -18,9 +18,17 @@ Model 3D kedua, dibina daripada set lukisan tender AZR DEC2026 (M1001–M1008, D
 - **Elektrik (D9001)**: downlight, lampu siling (6 titik di Bilik 3 & 4), 7 kipas (tiada kipas di ruang makan), trek lampu di ruang tamu, ruang makan dan Bilik 1 dengan spotlight, floodlight, linear spotlight dan 4 lampu gantung, lampu gantung pintu masuk, lampu dinding luar, lampu anak tangga. DB dipindah ke dinding grid B dalam ruang tamu, 1800 mm dari FFL.
 - **AC (D9003, D9004)**: 7 unit dalam (dapur, ruang makan, ruang tamu, Bilik 1–4) 150 mm di bawah siling; 7 unit luar atas pendakap, 2600 mm dari tanah.
 - **Kerja luar (M1007, M1008)**: laluan screed 1050 mm dan 1350 mm ke anjung kereta sedia ada, papak turapan pratuang 2700 × 6000 mm di luar grid 7, IST Ø1500 dan lubang serapan Ø1200 baharu, IC 1–5, sump dengan paip lepasan air ribut, 3 pili luar OWT, papak asas bersama tangki air dan kebuk pam (masa depan), garisan anjakan 6100 / 3050 mm, anjung kereta sedia ada (konteks).
-- **Perabot (M1004)**: Bilik 1 disusun semula (katil queen di dinding grid B, almari gelangsar di laluan masuk, kabinet laci rendah + TV di dinding grid C); meja lanai segi empat; kabinet atas dapur tidak di atas peti sejuk (unit AC dalam di situ).
+- **Perabot (M1004)**: Bilik 1 disusun semula (katil di dinding grid B, almari di laluan masuk, almari terbuka + kaunter solek + kabinet laci rendah + TV di dinding grid C); meja lanai 600 × 600 diputar 45° dengan 4 kerusi bulat; kabinet atas dapur tidak di atas peti sejuk (unit AC dalam di situ). Lihat bahagian *Perabot* di bawah.
 
 Tidak berubah: grid, susun atur dan luas bilik (M1003), dinding, pintu D1/D2/D3/GD1/GD2, W2 ruang tamu, W3–W6, bumbung, aras, tangga, pagar, kemasan lantai dan sanitari (D1001, D2001).
+
+## Perabot
+
+- **Ukuran pelan**: setiap perabot (47 unit dalam `PERABOT`, `js/data.js`) dan kaunter dapur (`DAPUR`) diukur terus daripada vektor M1004 pada skala 1:100. Ketepatan ±5 mm (lebar garisan 0.12 pt ≈ 4 mm). Kotak sempadan setiap perabot dalam model sama dengan ukuran ini (disemak dalam pelayar: beza 0 mm).
+- **Tinggi daripada keratan (M1006)**: katil (kepala 1076, tilam ≈550, dasar 300) dan meja sisi 500 (B-B); almari Bilik 4 2551 dengan plint 100 (1-1); almari terbuka 2810, kaunter solek dan kabinet laci 820 (B-B); kabinet rendah Bilik 3 860 dan TV 42" (1-2); sofa (sandaran 716, lengan 481, tempat duduk 375, kaki 110), meja makan 800 dan kerusi makan (430 / 980), meja lanai 743 dan kerusi lanai (≈360 / ≈880), TV 80" (A-A).
+- **Tinggi anggaran** (tidak dilukis dalam keratan): meja tulis 750, kerusi berlengan 800, konsol 750, kabinet TV ruang tamu 450, lampu meja sisi ≈900, almari selain Bilik 4 (dianggap 2551), panel 150 Bilik 1 (hingga siling). Butiran dalaman almari dan bentuk perabot ialah gambaran sahaja.
+- **Model 3D AI**: sofa ruang tamu menggunakan model GLB yang dijana dengan Stable Fast 3D (Stability AI) daripada imej produk, kemudian diluruskan dan diskalakan tepat ke 3149 × 1625 × 716 mm. Fail dalam `model/perabot/`; dimuat dengan GLTFLoader (three r128). Jika gagal dimuat, bentuk ringkas ikut lukisan kekal. Butang **Perabot AI** (tab Lapisan) menukar antara kedua-duanya. Model dijana di bawah Stability AI Community License: *Powered by Stability AI*.
+- **Semakan automatik** (`alat/semak_data.js`): bilangan perabot, setiap perabot dalam biliknya, tidak menembusi dinding, tiada pertindihan 3D selain yang dilukis (kerusi di bawah meja/kaunter, kerusi lanai di tepi meja), dan fail GLB wujud serta sah.
 
 ## Perkara yang perlu disahkan
 
@@ -41,3 +49,8 @@ Tidak berubah: grid, susun atur dan luas bilik (M1003), dinding, pintu D1/D2/D3/
 15. Datum ±0.00 diandaikan (M1007); teres dan papak turapan +50 mm.
 16. Almari gelangsar Bilik 1 (M1004) merentas laluan masuk dari dinding Bilik Air 1; sahkan susun atur.
 17. Tidak dimodelkan: perangkap lantai balkoni, titik pemanas air (W/H), soket dan suis.
+18. **TV Bilik 3**: keratan 1-2 tulis 42" (965 × 559 mm) tetapi pelan M1004 melukis blok TV 1500 mm; keratan juga tunjuk kabinet ≈1840 mm berbanding 2502 mm dalam pelan. Model guna pelan untuk kabinet dan keratan untuk TV.
+19. **TV Bilik 1**: saiz tidak dinyatakan. Model guna lebar blok pelan 1500 mm (≈68") di atas kabinet laci; tinggi anggaran.
+20. **Kerusi lanai**: pelan lukis kerusi bulat Ø650; keratan A-A tunjuk kerusi berkaki halus dengan sandaran berbilah. Model gabungkan kedua-duanya (tapak bulat Ø650, sandaran berbilah).
+21. **Meja makan** setinggi 800 mm dalam keratan A-A (biasanya 750 mm). Model ikut keratan.
+22. Perabot lepas (katil, meja, kerusi, sofa) ialah susun atur indikatif M1004 dan di luar skop tender; saiz sebenar ikut pembelian pemilik.

@@ -362,74 +362,149 @@ for(const [x,y,face] of WLS){
 }
 for(const [x,y,face,h] of STEPL){ const g=item(lightG,x,y,h,face,'STEPL'); bx(g,.01,.05,.09,M.black,.005,0,0); bx(g,.006,.02,.07,M.lamp,.012,-.01,0); }
 
-/* ================= Perabot (M1004) ================= */
+/* ================= Perabot (M1004; data PERABOT & PJENIS dalam data.js) ================= */
 const furn=new THREE.Group(); scene.add(furn);
-function bed(px,py,w,l,face,throwMat){
-  const g=item(furn,px,py,FFL,face,{t:w>1.2?'Katil kelamin':'Katil bujang',ref:'M1004',rows:[['Saiz','≈'+Math.round(w*1000)+' × '+Math.round(l*1000)+' mm (anggaran)'],['Sumber','Susun atur perabot M1004']]});
-  bx(g,l,.28,w,M.wood2,0,.14,0); bx(g,l-.04,.2,w-.04,M.linen,0,.38,0);
-  bx(g,.08,1.0,w+.06,M.wood2,-l/2+.04,.5,0);
-  if(w>1.2){ bx(g,.36,.12,w/2-.12,M.pillow,-l/2+.32,.54,-w/4); bx(g,.36,.12,w/2-.12,M.pillow,-l/2+.32,.54,w/4); }
-  else bx(g,.36,.12,w-.2,M.pillow,-l/2+.32,.54,0);
-  bx(g,l*.58,.05,w+.03,throwMat||M.throwA,l*.2,.5,0); return g;
+// Kotak bucu bulat: titik ditolak ke jejari r daripada kotak dalam; muka rata kekal rata, normal dikira terus
+function rbox(g,w,h,d,r,mat,x,y,z){
+  r=Math.max(.001,Math.min(r,w/2-1e-4,h/2-1e-4,d/2-1e-4));
+  const geo=new THREE.BoxGeometry(2,2,2,4,4,4), P=geo.attributes.position, N=geo.attributes.normal, H=[w/2,h/2,d/2], v=new THREE.Vector3(), c=new THREE.Vector3();
+  const map=(u,Hh)=>{ const a=Math.abs(u); return Math.sign(u)*(a<=.5?a/.5*(Hh-r):Hh-r+r*(a-.5)/.5); };
+  for(let i=0;i<P.count;i++){
+    v.set(map(P.getX(i),H[0]),map(P.getY(i),H[1]),map(P.getZ(i),H[2]));
+    c.set(Math.max(r-H[0],Math.min(H[0]-r,v.x)),Math.max(r-H[1],Math.min(H[1]-r,v.y)),Math.max(r-H[2],Math.min(H[2]-r,v.z)));
+    v.sub(c); if(v.lengthSq()>1e-12){ v.normalize(); N.setXYZ(i,v.x,v.y,v.z); v.multiplyScalar(r); }
+    P.setXYZ(i,c.x+v.x,c.y+v.y,c.z+v.z);
+  }
+  const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; g.add(m); return m;
 }
-function nightstand(px,py,face){ const g=item(furn,px,py,FFL,face,'FURN'); bx(g,.42,.5,.42,M.oak,0,.25,0); cyl(g,.08,.1,.28,M.linen,0,.64,0,14); return g; }
-function wardrobe(x1,y1,x2,y2){ const g=tagged(furn,{t:'Almari pakaian',ref:'M1004',rows:[['Saiz','≈'+Math.round(Math.max(x2-x1,y2-y1)*1000)+' × '+Math.round(Math.min(x2-x1,y2-y1)*1000)+' × 2200 mm (anggaran)'],['Sumber','Susun atur perabot M1004']]}); boxPlan(x1,y1,x2,y2,FFL,FFL+2.2,M.oak,g); return g; }
-function desk(px,py,face,w){ const g=item(furn,px,py,FFL,face,{t:'Meja tulis',ref:'M1004',rows:[['Saiz','≈'+Math.round((w||1)*1000)+' × 500 mm'],['Sumber','Susun atur perabot M1004']]});
-  bx(g,.5,.03,w||1,M.oak,0,.74,0); bx(g,.46,.72,.03,M.oak,0,.36,-(w||1)/2+.03); bx(g,.46,.72,.03,M.oak,0,.36,(w||1)/2-.03); return g; }
-function chair(parent,px,py,lv,face,mat){ const g=item(parent,px,py,lv,face,'FURN');
-  bx(g,.44,.05,.44,mat||M.oak,0,.45,0); bx(g,.05,.45,.42,mat||M.oak,-.2,.7,0);
-  for(const [a,b] of [[.18,.18],[.18,-.18],[-.18,.18],[-.18,-.18]]) bx(g,.03,.43,.03,M.wood2,a,.215,b); return g; }
-// Bilik 4
-bed(1.08,1.34,1.52,2.0,'x+',M.throwA); nightstand(.3,.31,'x+'); nightstand(.3,2.36,'x+');
-wardrobe(2.38,.15,2.92,2.9); desk(.33,3.25,'x+',1.1); chair(furn,.85,3.25,FFL,'x-');
-// Bilik 3
-bed(4.05,.6,.9,1.95,'x+',M.throwB); bed(4.05,2.1,.9,1.95,'x+',M.throwA); nightstand(3.3,1.35,'x+');
-desk(3.75,3.6,'y-',1.0); chair(furn,3.75,3.05,FFL,'y+'); wardrobe(4.3,3.3,5.05,3.82);
-(function(){ const g=tagged(furn,{t:'Kabinet rendah & TV 42"',ref:'M1004 · M1006-4 (keratan 1-2)',rows:[['Kabinet','≈2520 × 450 × 900 mm, di dinding grid 3'],['TV','42" di atas kabinet']]});
-  boxPlan(5.48,.09,5.925,2.61,FFL,FFL+.9,M.wood2,g); boxPlan(5.68,1.1,5.76,1.45,FFL+.9,FFL+.93,M.black,g); boxPlan(5.7,.79,5.74,1.76,FFL+.95,FFL+1.5,M.screen,g); })();
-// Bilik 2
-bed(7.75,1.1,.95,1.95,'y+',M.throwB); nightstand(8.5,.3,'y+'); wardrobe(9.3,1.95,9.82,3.6); desk(8.75,3.6,'y-',.9); chair(furn,8.75,3.05,FFL,'y+');
-// Bilik 1
-// Bilik 1 (M1004 DEC2026): katil di dinding grid B, almari gelangsar di laluan masuk, kabinet laci rendah + TV di dinding grid C (keratan B-B)
-bed(13.59,2.85,1.5,1.9,'y-',M.throwA); nightstand(12.7,3.6,'y-'); nightstand(14.55,3.6,'y-');
-wardrobe(10.0,1.875,11.96,2.5); chair(furn,12.22,.9,FFL,'y+');
-(function(){ const g=tagged(furn,{t:'Kabinet laci rendah & TV',ref:'M1004 · M1006 (keratan B-B)',rows:[['Saiz','≈1550 × 480 × 450 mm (anggaran)'],['Lokasi','Dinding grid C, di bawah unit AC dalam']]});
-  boxPlan(12.8,.09,14.35,.57,FFL,FFL+.45,M.wood2,g); boxPlan(13.1,.12,14.05,.16,FFL+.5,FFL+1.05,M.screen,g); })();
-(function(){ const g=tagged(furn,{t:'Kabinet kecil',ref:'M1004',rows:[['Saiz','≈450 × 570 mm (anggaran)'],['Lokasi','Bucu grid C, sebelah dinding Bilik Air 1']]}); boxPlan(11.15,.09,11.6,.66,FFL,FFL+.75,M.oak,g); })();
-(function(){ const g=tagged(furn,{t:'Konsol',ref:'M1004',rows:[['Saiz','≈1320 × 300 mm (anggaran)'],['Lokasi','Dinding grid B, antara pintu dan katil']]}); boxPlan(10.98,3.52,12.3,3.82,FFL,FFL+.75,M.oak,g); })();
-// Ruang makan — meja 6 kerusi
-(function(){ const g=item(furn,6.75,5.85,FFL,'x+',{t:'Meja makan 6 kerusi',ref:'M1004',rows:[['Saiz','≈1800 × 900 mm'],['Sumber','Susun atur perabot M1004']]});
-  bx(g,1.8,.04,.9,M.oak,0,.75,0); for(const [a,b] of [[.82,.38],[.82,-.38],[-.82,.38],[-.82,-.38]]) bx(g,.05,.73,.05,M.wood2,a,.365,b);
-  for(const dx of [-.55,0,.55]){ chair(g,dx,-.68,0,'y+',M.fabric2).position.set(dx,0,.68); chair(g,dx,.68,0,'y-',M.fabric2).position.set(dx,0,-.68); }
-})();
-// Ruang tamu — sofa L, meja kopi, kabinet TV, TV 80"
-(function(){ const g=tagged(furn,{t:'Sofa L',ref:'M1004',rows:[['Saiz','≈2700 × 1800 mm (anggaran)'],['Sumber','Susun atur perabot M1004']]});
-  boxPlan(8.8,5.3,11.9,6.07,FFL,FFL+.42,M.fabric,g); boxPlan(8.8,5.3,11.9,5.52,FFL,FFL+.82,M.fabric,g);
-  boxPlan(11.16,6.07,11.9,6.92,FFL,FFL+.42,M.fabric,g); boxPlan(11.7,5.3,11.92,6.92,FFL,FFL+.62,M.fabric,g); boxPlan(8.77,5.3,8.97,6.07,FFL,FFL+.62,M.fabric,g);
-  const tv=tagged(furn,{t:'Kabinet TV & TV 80"',ref:'M1006-1',rows:[['TV','Maksimum 80" pada dinding antara dua tingkap W2'],['Kabinet','≈2100 × 430 mm (M1004)'],['Atas TV','Unit AC dalam ruang tamu (D9003)']]});
-  boxPlan(9.31,7.29,11.4,7.72,FFL,FFL+.45,M.wood2,tv); boxPlan(9.47,7.68,11.25,7.72,FFL+.8,FFL+1.8,M.screen,tv); // M1004 kabinet, A-A kedudukan TV
-  /* Hiasan (bukan lukisan): kusyen, meja kopi, permaidani */
-  const h=tagged(furn,{t:'Hiasan ruang tamu',ref:'—',rows:[['Nota','Kusyen, meja kopi dan permaidani ialah hiasan untuk gambaran, bukan sebahagian lukisan']]});
-  for(const [x,y,mat,rz] of [[9.4,5.75,M.throwA,.12],[10.3,5.72,M.linen,-.08],[11.55,5.78,M.throwB,.2],[11.5,6.5,M.throwA,-.15]]){ const c=bx(h,.42,.42,.13,mat,0,0,0); c.position.set(x,FFL+.42+.2,-y); c.rotation.set(-.25,rz,0); c.geometry=new THREE.BoxGeometry(.42,.42,.13,4,4,2); const P=c.geometry.attributes.position; for(let i=0;i<P.count;i++){ const px=P.getX(i),py=P.getY(i),pz=P.getZ(i); const k=1-Math.hypot(px/.21,py/.21)/1.414*.55; P.setZ(i,pz*Math.max(.2,k)); } c.geometry.computeVertexNormals(); }
-  boxPlan(9.3,6.35,11.0,7.1,FFL+.001,FFL+.012,M.fabric2,h); // permaidani
-  boxPlan(9.6,6.5,10.7,7.0,FFL+.36,FFL+.4,M.oak,h); for(const [x,y] of [[9.65,6.55],[10.65,6.55],[9.65,6.95],[10.65,6.95]]) boxPlan(x-.02,y-.02,x+.02,y+.02,FFL,FFL+.36,M.black,h); // meja kopi
-})();
-// Lanai — meja bulat 4 kerusi
-(function(){ const g=item(furn,14.04,6.93,.45,'x+',{t:'Set meja lanai',ref:'M1004',rows:[['Susunan','Meja segi empat + 4 kerusi (diletak menyerong)'],['Sumber','Susun atur perabot M1004 DEC2026']]});
-  const tp=bx(g,.75,.04,.75,M.oak,0,.74,0); tp.rotation.y=Math.PI/4; cyl(g,.05,.05,.72,M.black,0,.36,0,10);
-  for(let k=0;k<4;k++){ const a=k*Math.PI/2, c=chair(g,0,0,0,'x+',M.fabric2); c.position.set(Math.cos(a)*.62,0,-Math.sin(a)*.62); c.rotation.y=a+Math.PI; }
-})();
-// Dapur (M1004, M1006-4) — kaunter L di dinding W5 & dinding yard, hob & sinki di bawah W5, peti sejuk dua pintu di sebelah GD2
-(function(){ const g=tagged(furn,'KIT');
-  boxPlan(1.95,7.1,5.025,7.725,FFL,FFL+.86,M.kcab,g); boxPlan(1.93,7.07,5.025,7.725,FFL+.86,FFL+.9,M.counter,g);
-  boxPlan(4.43,6.13,5.025,7.1,FFL,FFL+.86,M.kcab,g); boxPlan(4.4,6.1,5.025,7.1,FFL+.86,FFL+.9,M.counter,g); // kaki ketiga di dinding ruang makan (M1004, keratan 1-2)
+const ruangDi=(x,y)=>ROOMS.find(r=>r.r.some(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d));
+const sudutF=f=>typeof f==='number'?f*Math.PI/180:FACE[f||'x+'];
+// Kotak dalam koordinat pelan [x1,y1,x2,y2] → kotak tempatan kumpulan perabot (untuk arah paksi sahaja)
+function kotakL(g,x1,y1,x2,y2,z1,z2,r,mat){
+  const th=g.rotation.y, cs=Math.round(Math.cos(th)), sn=Math.round(Math.sin(th)), cx=g.position.x, cy=-g.position.z;
+  const L=(px,py)=>{ const dx=px-cx, dy=py-cy; return [dx*cs+dy*sn, dx*sn-dy*cs]; };
+  const a=L(x1,y1), b=L(x2,y2), lx1=Math.min(a[0],b[0]), lx2=Math.max(a[0],b[0]), lz1=Math.min(a[1],b[1]), lz2=Math.max(a[1],b[1]);
+  return r?rbox(g,lx2-lx1,z2-z1,lz2-lz1,r,mat,(lx1+lx2)/2,(z1+z2)/2,(lz1+lz2)/2):bx(g,lx2-lx1,z2-z1,lz2-lz1,mat,(lx1+lx2)/2,(z1+z2)/2,(lz1+lz2)/2);
+}
+const hitam2=M.black.clone(); hitam2.side=THREE.DoubleSide;
+const KAKI4=[[1,1],[1,-1],[-1,1],[-1,-1]];
+// Pembina ikut jenis: kumpulan tempatan, hadapan = +x, lebar = z, asal di lantai tengah kotak; D = dalam (x), W = lebar (z)
+const BINA={
+  katil(g,D,W,e){ const hb=.05, dbl=e.j==='katil2';
+    rbox(g,hb,1.076,W,.012,M.fabric2,-D/2+hb/2,.538,0);              // kepala katil 1076 (B-B)
+    bx(g,D-hb-.14,.06,W-.14,M.black,hb/2,.03,0);                      // plint tersorok
+    rbox(g,D-hb,.24,W,.015,M.fabric2,hb/2,.18,0);                     // dasar hingga 300
+    rbox(g,D-hb-.03,.25,W-.03,.045,M.linen,hb/2,.425,0);              // tilam hingga ≈550
+    for(const z of dbl?[-W/4,W/4]:[0]) rbox(g,.34,.13,dbl?W/2-.1:W-.22,.06,M.pillow,-D/2+hb+.22,.615,z);
+    rbox(g,D*.3,.03,W-.004,.012,M[e.sel||'throwA'],D/2-D*.15-.005,.555,0); },
+  mejasisi(g,D,W){ rbox(g,D-.012,.44,W,.008,M.oak,-.006,.28,0);
+    for(const [a,b] of KAKI4) bx(g,.03,.06,.03,M.black,a*(D/2-.04),.03,b*(W/2-.04));
+    bx(g,.004,.006,W-.04,M.wood2,D/2-.011,.33,0); bx(g,.01,.012,.1,M.black,D/2-.005,.415,0);
+    cyl(g,.055,.07,.03,M.black,0,.515,0,16); cyl(g,.007,.007,.2,M.black,0,.63,0,8); cyl(g,.13,.1545,.2,M.linen,0,.8,0,24); }, // lampu Ø309
+  mejatulis(g,D,W){ rbox(g,D,.03,W,.006,M.oak,0,.735,0);
+    for(const s of [-1,1]) bx(g,D-.04,.72,.025,M.oak,0,.36,s*(W/2-.0125));
+    bx(g,.02,.32,W-.05,M.oak,-D/2+.03,.55,0); },
+  kerusi(g,D,W){ for(const [a,b] of KAKI4) cyl(g,.015,.012,.4,M.wood2,a*(D/2-.07),.2,b*(W/2-.07),8);
+    rbox(g,D-.06,.1,W-.16,.03,M.fabric2,.03,.45,0);
+    rbox(g,.09,.38,W,.035,M.fabric2,-D/2+.045,.61,0);
+    for(const s of [-1,1]) rbox(g,D-.09,.18,.08,.03,M.fabric2,0,.55,s*(W/2-.04)); },
+  almari(g,D,W){ const H=PJENIS.almari.h;
+    bx(g,D-.07,.1,W-.02,M.wood2,-.035,.05,0); bx(g,D-.02,H-.1,W,M.oak,-.01,.1+(H-.1)/2,0);
+    const n=Math.max(1,Math.round(W/.5));
+    for(let k=1;k<n;k++) bx(g,.006,H-.14,.004,M.wood2,D/2-.02,.1+(H-.1)/2,-W/2+k*W/n);
+    for(let k=0;k<n;k++) bx(g,.015,.32,.015,M.black,D/2-.0075,1.1,-W/2+(k+.5)*W/n+(n>1?(k%2?-1:1)*(W/n/2-.05):0)); },
+  almariT(g,D,W){ const H=PJENIS.almariT.h, t=.018;
+    for(const s of [-1,1]) bx(g,D,H,t,M.oak,0,H/2,s*(W/2-t/2));
+    bx(g,D,t,W,M.oak,0,H-t/2,0); bx(g,.012,H,W-2*t,M.oak,-D/2+.006,H/2,0);
+    bx(g,D-.03,.1,W-2*t,M.wood2,-.015,.05,0); bx(g,D-.012,t,W-2*t,M.oak,.006,.1+t/2,0); bx(g,D-.012,t,W-2*t,M.oak,.006,2.3,0);
+    const rl=cyl(g,.012,.012,W-2*t,M.chrome,0,2.2,0,8); rl.rotation.x=Math.PI/2;
+    [M.throwA,M.linen,M.fabric2,M.throwB,M.fabric].forEach((m,k)=>{ const h=.95-.12*(k%2); rbox(g,.44,h,.035,.012,m,0,2.16-h/2,-W/2+t+.06+k*(W-2*t-.12)/4); }); },
+  solek(g,D,W){ rbox(g,D,.03,W,.005,M.oak,0,.805,0); bx(g,D-.02,.12,W-.02,M.oak,-.01,.73,0);
+    bx(g,.004,.004,W-.06,M.wood2,D/2-.018,.73,0); bx(g,.012,.012,.16,M.black,D/2-.008,.73,0); },
+  laci(g,D,W,e){ const H=PJENIS.laci.h;
+    bx(g,D-.07,.1,W-.02,M.wood2,-.035,.05,0); bx(g,D-.02,H-.1,W,M.oak,-.01,.1+(H-.1)/2,0);
+    const cx=g.position.x, z0=-W/2, cuts=[(e.bahagi||[])[0]-cx+W/2]; // pembahagi M1004 (paksi z = +x pelan bagi 'y+')
+    const parts=[[0,cuts[0]],[cuts[0],W]];
+    for(const [a,b] of parts){ const n=Math.max(1,Math.round((b-a)/.45));
+      for(let k=0;k<=n;k++) if(k>0&&k<n||(k===n&&b<W)) bx(g,.006,H-.12,.004,M.wood2,D/2-.02,.1+(H-.1)/2,z0+a+k*(b-a)/n);
+      for(let r=0;r<3;r++) for(let k=0;k<n;k++){ const zc=z0+a+(k+.5)*(b-a)/n, yc=.1+(r+.5)*(H-.1)/3; cyl(g,.012,.012,.02,M.black,D/2-.01,yc,zc,10).rotation.z=Math.PI/2; } }
+    for(let r=1;r<3;r++) bx(g,.006,.004,W-.02,M.wood2,D/2-.02,.1+r*(H-.1)/3,0); },
+  panel(g,D,W){ bx(g,D,PJENIS.panel.h,W,M.oak,0,PJENIS.panel.h/2,0); },
+  kabtv3(g,D,W){ const H=PJENIS.kabtv3.h; bx(g,D-.064,.1,W-.02,M.wood2,-.032,.05,0); bx(g,D-.014,H-.1,W,M.wood2,-.007,.1+(H-.1)/2,0);
+    const n=Math.max(1,Math.round(W/.6)); for(let k=1;k<n;k++) bx(g,.006,H-.14,.004,M.black,D/2-.014,.1+(H-.1)/2,-W/2+k*W/n);
+    for(let k=0;k<n;k++) bx(g,.012,.012,.18,M.black,D/2-.006,H-.08,-W/2+(k+.5)*W/n); },
+  konsol(g,D,W){ rbox(g,D,.03,W,.005,M.oak,0,.735,0); bx(g,D-.02,.16,W-.04,M.oak,0,.64,0);
+    for(const [a,b] of KAKI4) bx(g,.035,.72,.035,M.black,a*(D/2-.03),.36,b*(W/2-.03));
+    bx(g,.004,.14,.004,M.wood2,D/2-.01,.64,0); for(const s of [-1,1]) bx(g,.01,.012,.12,M.black,D/2-.005,.64,s*W/4); },
+  kabtv(g,D,W){ const H=PJENIS.kabtv.h; bx(g,D-.064,.06,W-.02,M.black,-.032,.03,0); bx(g,D-.014,H-.06,W,M.wood2,-.007,.06+(H-.06)/2,0);
+    const n=Math.max(1,Math.round(W/.5)); for(let k=1;k<n;k++) bx(g,.006,H-.1,.004,M.black,D/2-.014,.06+(H-.06)/2,-W/2+k*W/n);
+    for(let k=0;k<n;k++) bx(g,.012,.012,.16,M.black,D/2-.006,H-.07,-W/2+(k+.5)*W/n); },
+  sofa(g){ // ikut M1004 (pelan) dan keratan A-A; dibina dalam koordinat pelan
+    const f=M.fabric, X1=8.773, X2=11.922, Y1=5.280, YS=6.055, YC=6.905, XA=8.874, XB=11.821, XC=11.173, YB=5.382;
+    for(const [x,y] of [[X1+.04,Y1+.04],[X2-.04,Y1+.04],[X1+.04,YS-.04],[XC+.04,YS-.04],[XC+.04,YC-.04],[X2-.04,YC-.04]]) kotakL(g,x-.02,y-.02,x+.02,y+.02,0,.11,0,M.black);
+    kotakL(g,XA,YB,XB,YS,.11,.23,.015,f); kotakL(g,XC,YS,XB,YC,.11,.23,.015,f);   // dasar
+    kotakL(g,X1,Y1,X2,YB,.11,.716,.03,f);                                       // sandaran 716
+    kotakL(g,X1,Y1,XA,YS,.11,.481,.035,f); kotakL(g,XB,Y1,X2,YC,.11,.481,.035,f); // lengan 481
+    const s=(XC-XA)/3; for(let k=0;k<3;k++){ kotakL(g,XA+k*s+.005,YB,XA+(k+1)*s-.005,YS,.23,.375,.05,f); kotakL(g,XA+k*s+.01,YB,XA+(k+1)*s-.01,YB+.17,.375,.68,.06,f); }
+    kotakL(g,XC+.005,YB,XB,YC,.23,.375,.05,f); kotakL(g,XC+.01,YB,XB-.01,YB+.17,.375,.68,.06,f); },
+  mejamakan(g,D,W){ rbox(g,D,.03,W,.008,M.oak,0,.785,0);
+    for(const s of [-1,1]){ bx(g,D-.14,.077,.025,M.oak,0,.7315,s*(W/2-.07)); bx(g,.025,.077,W-.14,M.oak,s*(D/2-.07),.7315,0); }
+    for(const [a,b] of KAKI4) bx(g,.06,.77,.06,M.oak,a*(D/2-.09),.385,b*(W/2-.09)); },
+  kerusimakan(g,D,W){ rbox(g,D-.03,.05,W,.012,M.fabric,.015,.405,0);
+    for(const s of [-1,1]){ bx(g,.03,.38,.03,M.oak,D/2-.035,.19,s*(W/2-.015)); bx(g,.03,.98,.03,M.oak,-D/2+.015,.49,s*(W/2-.015)); bx(g,D-.06,.05,.02,M.oak,0,.355,s*(W/2-.02)); }
+    bx(g,.03,.08,W-.06,M.oak,-D/2+.015,.93,0); bx(g,.025,.04,W-.06,M.oak,-D/2+.015,.6,0);
+    for(const z of [-.13,-.045,.045,.13]) bx(g,.015,.29,.025,M.oak,-D/2+.015,.745,z*(W/.4)); },
+  mejalanai(g,D,W){ rbox(g,D,.03,W,.008,M.oak,0,.728,0);
+    for(const s of [-1,1]){ bx(g,D-.08,.05,.02,M.black,0,.688,s*(W/2-.04)); bx(g,.02,.05,W-.08,M.black,s*(D/2-.04),.688,0); }
+    for(const [a,b] of KAKI4) bx(g,.03,.713,.03,M.black,a*(D/2-.03),.3565,b*(W/2-.03)); },
+  kerusilanai(g,D){ const R=D/2;
+    for(const a of [45,135,225,315]){ const t=a*Math.PI/180; bx(g,.025,.33,.025,M.black,Math.cos(t)*.2,.165,Math.sin(t)*.2); }
+    cyl(g,.26,.26,.03,M.black,0,.335,0,28); cyl(g,.25,.25,.012,M.oak,0,.356,0,28);
+    for(let t=115;t<=245;t+=16.25){ const a=t*Math.PI/180; bx(g,.022,.5,.05,M.oak,Math.cos(a)*(R-.035),.6,Math.sin(a)*(R-.035)).rotation.y=-a; }
+    for(const y of [.865,.5]){ const m=new THREE.Mesh(new THREE.CylinderGeometry(R-.012,R-.012,.03,24,1,true,(90-245)*Math.PI/180,130*Math.PI/180),hitam2); m.position.y=y; m.castShadow=true; g.add(m); } }
+};
+// Model 3D AI (GLB): dimuat sekali, diklon, diskalakan tepat ke D × H × W; bentuk ringkas disembunyikan apabila berjaya
+const GLBP={}, glbG=[];
+function setAI(on){ for(const g of glbG){ const m=g.userData.glb; for(const ch of g.children) ch.visible=ch===m?on:!on; } }
+function pasangGLB(g,id,D,H,W){
+  if(!THREE.GLTFLoader) return;
+  if(!GLBP[id]) GLBP[id]=new Promise((ok,no)=>new THREE.GLTFLoader().load('model/perabot/'+id+'.glb',r=>ok(r.scene),undefined,no));
+  GLBP[id].then(sc=>{ const m=sc.clone(true), bb=new THREE.Box3().setFromObject(m), s=bb.getSize(new THREE.Vector3()), c=bb.getCenter(new THREE.Vector3());
+    m.scale.set(D/s.x,H/s.y,W/s.z); m.position.set(-c.x*D/s.x,-bb.min.y*H/s.y,-c.z*W/s.z);
+    m.traverse(o=>{ if(o.isMesh){ o.castShadow=o.receiveShadow=true; if(o.material.map) o.material.map.anisotropy=ANISO; } });
+    g.add(m); g.userData.glb=m; glbG.push(g); setAI(typeof S==='undefined'||S.ai);
+  }).catch(()=>{});
+}
+const mm=v=>Math.round(v*1000);
+for(const e of PERABOT){
+  const J=PJENIS[e.j], [x1,y1,x2,y2]=e.b, cx=(x1+x2)/2, cy=(y1+y2)/2, rm=ruangDi(cx,cy), lv=rm?rm.lv:FFL;
+  const rows=[['Ruang',rm?rm.n:'—'],['Saiz pelan',mm(Math.max(x2-x1,y2-y1))+' × '+mm(Math.min(x2-x1,y2-y1))+' mm (M1004)'],['Tinggi',e.tinggi||J.tinggi]];
+  if(e.glb) rows.push(['Bentuk','Model 3D AI (Stable Fast 3D, Powered by Stability AI); saiz luar diskalakan tepat ke M1004 dan keratan']);
+  rows.push(['Skop','Indikatif; perabot di luar skop tender']);
+  const info={t:e.t||J.t,ref:'M1004'+(/keratan/.test(e.tinggi||J.tinggi)?' · M1006':''),rows};
+  if(e.j==='tv'){ const g=tagged(furn,info); boxPlan(x1,y1,x2,y2,lv+e.z[0],lv+e.z[1],M.screen,g);
+    if(e.kaki){ const [a,b,c,d]=e.kaki; boxPlan(a,b,c,d,lv+e.kz,lv+e.z[0],M.black,g); } continue; }
+  if(e.j==='ambal'){ boxPlan(x1,y1,x2,y2,lv+.001,lv+.012,e.b[0]>12?M.rug2:M.rug,tagged(furn,info)); continue; }
+  const g=item(furn,cx,cy,lv,'x+',info); g.rotation.y=sudutF(e.f);
+  const lurus=typeof e.f!=='number'||e.f%90===0, sx=Math.abs(Math.cos(g.rotation.y))>.5;
+  const D=!lurus||sx?x2-x1:y2-y1, W=!lurus||sx?y2-y1:x2-x1;
+  (BINA[e.j]||BINA[e.j.replace(/\d$/,'')])(g,D,W,e);
+  if(e.glb) pasangGLB(g,e.glb,D,J.h,W);
+}
+// Dapur (M1004, M1006-4) — kaunter U 900 (A-A), hob & sinki di bawah W5, peti sejuk dua pintu di sebelah GD2; ukuran dalam DAPUR
+(function(){ const g=tagged(furn,'KIT'), K=DAPUR, [a1,b1,c1,d1]=K.kaki1, [a2,b2,c2,d2]=K.larian, [a3,b3,c3,d3]=K.kaki2;
+  // badan kabinet diundur 20 mm dari tepi kaunter pada sisi yang terdedah
+  boxPlan(a1,b1+.02,c1-.02,d1,FFL,FFL+.86,M.kcab,g); boxPlan(a1,b1,c1,d1,FFL+.86,FFL+.9,M.counter,g);
+  boxPlan(a2,b2+.02,c2,d2,FFL,FFL+.86,M.kcab,g); boxPlan(a2,b2,c2,d2,FFL+.86,FFL+.9,M.counter,g);
+  boxPlan(a3+.02,b3+.02,c3,d3,FFL,FFL+.86,M.kcab,g); boxPlan(a3,b3,c3,d3,FFL+.86,FFL+.9,M.counter,g); // kaki di dinding ruang makan (keratan 1-2)
   boxPlan(4.675,6.3,5.025,7.725,FFL+2.0,FFL+2.6,M.kcab2,g); boxPlan(4.675,6.13,5.025,7.1,FFL+1.6,FFL+2.0,M.kcab2,g); // kabinet atas & kabinet microwave (keratan 1-2)
   boxPlan(4.66,6.15,4.675,6.69,FFL+1.62,FFL+1.94,M.black,g);
-  boxPlan(1.95,6.15,2.55,7.1,FFL,FFL+.86,M.kcab,g); boxPlan(1.93,6.12,2.58,7.1,FFL+.86,FFL+.9,M.counter,g);
   boxPlan(2.32,7.3,4.675,7.725,FFL+1.75,FFL+2.6,M.kcab2,g); // kabinet atas: M1004 (garis putus), A-A & 1-2
-  boxPlan(2.6,7.3,3.2,7.7,FFL+.9,FFL+.91,M.black,g); boxPlan(2.6,7.35,3.2,7.75,FFL+1.62,FFL+1.75,M.steel,g);
-  boxPlan(3.7,7.32,4.3,7.68,FFL+.86,FFL+.905,M.steel,g); cyl(g,.015,.015,.28,M.chrome,4.0,FFL+1.04,-7.62,8);
-  const fr=tagged(furn,{t:'Peti sejuk dua pintu',ref:'M1004 · M1006-4',rows:[['Saiz','≈900 × 700 × 1900 mm (keratan 1-2)'],['Lokasi','Di sebelah pintu GD2']]}); boxPlan(4.33,5.07,5.02,6.0,FFL,FFL+1.9,M.steel,fr); boxPlan(4.32,5.53,4.33,5.54,FFL+.2,FFL+1.8,M.black,fr,false);
+  const [h1,h2,h3,h4]=K.hob, [s1,s2,s3,s4]=K.sinki;
+  boxPlan(h1,h2,h3,h4,FFL+.9,FFL+.91,M.black,g); boxPlan(h1,7.35,h3,7.725,FFL+1.62,FFL+1.75,M.steel,g); // hob & hud
+  boxPlan(s1,s2,s3,s4,FFL+.86,FFL+.905,M.steel,g); cyl(g,.015,.015,.28,M.chrome,(s1+s3)/2,FFL+1.04,-(s4+.05),8);
+  const [p1,p2,p3,p4]=K.peti, fr=tagged(furn,{t:'Peti sejuk dua pintu',ref:'M1004 · M1006-4',rows:[['Saiz pelan',mm(p4-p2)+' × '+mm(p3-p1)+' mm (M1004)'],['Tinggi','≈1900 mm (keratan 1-2)'],['Lokasi','Di sebelah pintu GD2']]});
+  boxPlan(p1,p2,p3,p4,FFL,FFL+1.9,M.steel,fr); boxPlan(p1-.005,(p2+p4)/2-.005,p1,(p2+p4)/2+.005,FFL+.2,FFL+1.8,M.black,fr,false);
   // Dobi yard (keratan 1-1): 2 mesin muat depan di bawah kaunter 900, kabinet atas + rak terbuka, di dinding dapur
   const wm=tagged(furn,{t:'Ruang dobi yard',ref:'M1006-3 (keratan 1-1) · M1004',rows:[['Mesin','2 unit muat depan (≈600 mm setiap satu) di bawah kaunter'],['Kaunter','Tinggi ≈900 mm, y 6.10–7.72 m'],['Kabinet atas','≈1520–2500 mm dari lantai yard; rak terbuka di hujung dekat WT']]});
   boxPlan(1.125,6.1,1.725,7.72,.45+.86,.45+.9,M.counter,wm);
