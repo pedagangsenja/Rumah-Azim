@@ -463,23 +463,25 @@ const BINA={
     for(let t=115;t<=245;t+=16.25){ const a=t*Math.PI/180; bx(g,.022,.5,.05,M.oak,Math.cos(a)*(R-.035),.6,Math.sin(a)*(R-.035)).rotation.y=-a; }
     for(const y of [.865,.5]){ const m=new THREE.Mesh(new THREE.CylinderGeometry(R-.012,R-.012,.03,24,1,true,(90-245)*Math.PI/180,130*Math.PI/180),hitam2); m.position.y=y; m.castShadow=true; g.add(m); } }
 };
-// Model 3D AI (GLB): dimuat sekali, diklon, diskalakan tepat ke D × H × W; bentuk ringkas disembunyikan apabila berjaya
+// Model 3D Blender (GLB, v2/alat/perabot/bina.py): dibina pada saiz wakil dalam nama fail (jenis-DxW mm), asal di lantai
+// tengah kotak pelan; diskalakan tepat ke D × W (beza ≤10 mm), tinggi tidak diubah. Bahan ikut nama kunci M; 'sel' = M[e.sel].
+// Bentuk ringkas BINA disembunyikan apabila model dimuat (lapisan "Perabot terperinci").
 const GLBP={}, glbG=[];
-function setAI(on){ for(const g of glbG){ const m=g.userData.glb; for(const ch of g.children) ch.visible=ch===m?on:!on; } }
-function pasangGLB(g,id,D,H,W){
+function setGLB(on){ for(const g of glbG){ const m=g.userData.glb; for(const ch of g.children) ch.visible=ch===m?on:!on; } }
+function pasangGLB(g,id,D,W,sel){
   if(!THREE.GLTFLoader) return;
   if(!GLBP[id]) GLBP[id]=new Promise((ok,no)=>new THREE.GLTFLoader().load('model/perabot/'+id+'.glb',r=>ok(r.scene),undefined,no));
-  GLBP[id].then(sc=>{ const m=sc.clone(true), bb=new THREE.Box3().setFromObject(m), s=bb.getSize(new THREE.Vector3()), c=bb.getCenter(new THREE.Vector3());
-    m.scale.set(D/s.x,H/s.y,W/s.z); m.position.set(-c.x*D/s.x,-bb.min.y*H/s.y,-c.z*W/s.z);
-    m.traverse(o=>{ if(o.isMesh){ o.castShadow=o.receiveShadow=true; if(o.material.map) o.material.map.anisotropy=ANISO; } });
-    g.add(m); g.userData.glb=m; glbG.push(g); setAI(typeof S==='undefined'||S.ai);
+  GLBP[id].then(sc=>{ const m=sc.clone(true), w=/-(\d+)x(\d+)$/.exec(id);
+    if(w) m.scale.set(D*1000/+w[1],1,W*1000/+w[2]);
+    m.traverse(o=>{ if(!o.isMesh) return; const k=o.material.name; o.material=k==='sel'?M[sel||'throwA']:(M[k]||o.material); o.castShadow=o.receiveShadow=true; });
+    g.add(m); g.userData.glb=m; glbG.push(g); setGLB(typeof S==='undefined'||S.glb);
   }).catch(()=>{});
 }
 const mm=v=>Math.round(v*1000);
 for(const e of PERABOT){
   const J=PJENIS[e.j], [x1,y1,x2,y2]=e.b, cx=(x1+x2)/2, cy=(y1+y2)/2, rm=ruangDi(cx,cy), lv=rm?rm.lv:FFL;
   const rows=[['Ruang',rm?rm.n:'—'],['Saiz pelan',mm(Math.max(x2-x1,y2-y1))+' × '+mm(Math.min(x2-x1,y2-y1))+' mm (M1004)'],['Tinggi',e.tinggi||J.tinggi]];
-  if(e.glb) rows.push(['Bentuk','Model 3D AI (Stable Fast 3D, Powered by Stability AI); saiz luar diskalakan tepat ke M1004 dan keratan']);
+  if(e.glb) rows.push(['Bentuk','Model 3D Blender; saiz luar tepat ke M1004 dan keratan, butiran (laci, kusyen, pemegang) anggaran']);
   rows.push(['Skop','Indikatif; perabot di luar skop tender']);
   const info={t:e.t||J.t,ref:'M1004'+(/keratan/.test(e.tinggi||J.tinggi)?' · M1006':''),rows};
   if(e.j==='tv'){ const g=tagged(furn,info); boxPlan(x1,y1,x2,y2,lv+e.z[0],lv+e.z[1],M.screen,g);
@@ -489,7 +491,7 @@ for(const e of PERABOT){
   const lurus=typeof e.f!=='number'||e.f%90===0, sx=Math.abs(Math.cos(g.rotation.y))>.5;
   const D=!lurus||sx?x2-x1:y2-y1, W=!lurus||sx?y2-y1:x2-x1;
   (BINA[e.j]||BINA[e.j.replace(/\d$/,'')])(g,D,W,e);
-  if(e.glb) pasangGLB(g,e.glb,D,J.h,W);
+  if(e.glb) pasangGLB(g,e.glb,D,W,e.sel);
 }
 // Dapur (M1004, M1006-4) — kaunter U 900 (A-A), hob & sinki di bawah W5, peti sejuk dua pintu di sebelah GD2; ukuran dalam DAPUR
 (function(){ const g=tagged(furn,'KIT'), K=DAPUR, [a1,b1,c1,d1]=K.kaki1, [a2,b2,c2,d2]=K.larian, [a3,b3,c3,d3]=K.kaki2;

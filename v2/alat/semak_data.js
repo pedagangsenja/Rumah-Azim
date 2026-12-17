@@ -59,6 +59,7 @@ const unsur=D.PERABOT.map((e,i)=>({n:`#${i} ${e.j}`,j:e.j,k:kaki(e),z:e.z||[0,(D
   .concat(Object.entries(D.DAPUR).filter(([k])=>!/hob|sinki/.test(k)).map(([k,b])=>({n:'dapur '+k,j:'dapur',k:b,z:[0,k==='peti'?1.9:.9]})));
 const ruangDi=(x,y)=>D.ROOMS.find(r=>r.r.some(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d));
 const dinding=D.WALLS.map(([x1,y1,x2,y2])=>[Math.min(x1,x2)-D.T/2,Math.min(y1,y2)-D.T/2,Math.max(x1,x2)+D.T/2,Math.max(y1,y2)+D.T/2]);
+const {DW}=require('./perabot/senarai.js');
 const silang=(a,b,t)=>a[0]<b[2]-t&&a[2]>b[0]+t&&a[1]<b[3]-t&&a[3]>b[1]+t;
 for(const u of unsur){ const e=u.e;
   if(e&&!D.PJENIS[e.j]) { fail(`${u.n}: jenis tiada dalam PJENIS`); continue; }
@@ -69,7 +70,11 @@ for(const u of unsur){ const e=u.e;
   for(const w of dinding) if(silang(u.k,w,TOL)) fail(`${u.n}: menembusi dinding [${w.map(v=>v.toFixed(3))}]`);
   if(e&&e.glb){ const f=path.join(__dirname,'..','model','perabot',e.glb+'.glb');
     if(!fs.existsSync(f)) fail(`${u.n}: fail GLB tiada (${e.glb})`);
-    else { const g=fs.readFileSync(f); if(g.toString('ascii',0,4)!=='glTF'||g.readUInt32LE(4)!==2) fail(`${u.n}: GLB tidak sah`); } } }
+    else { const g=fs.readFileSync(f); if(g.toString('ascii',0,4)!=='glTF'||g.readUInt32LE(4)!==2) fail(`${u.n}: GLB tidak sah`); }
+    // saiz wakil dalam nama fail (jenis-DxW) mesti dalam 10.5 mm daripada kotak pelan; model diskalakan ke saiz tepat
+    const w=/^(\w+)-(\d+)x(\d+)$/.exec(e.glb), [dd,ww]=DW(e);
+    if(w&&(w[1]!==e.j||Math.abs(+w[2]-dd*1000)>10.5||Math.abs(+w[3]-ww*1000)>10.5)) fail(`${u.n}: GLB ${e.glb} lain daripada kotak pelan ${Math.round(dd*1000)}x${Math.round(ww*1000)}`); }
+  if(e&&D.PJENIS[e.j].blender&&!e.glb) fail(`${u.n}: jenis Blender tanpa glb`); }
 // Pertindihan 3D yang memang dilukis: kerusi di bawah meja/kaunter, kerusi lanai di tepi meja diputar, permaidani di lantai
 const BOLEH=[['kerusi','mejatulis'],['kerusi','solek'],['kerusimakan','mejamakan'],['kerusilanai','mejalanai']];
 for(let i=0;i<unsur.length;i++) for(let k=i+1;k<unsur.length;k++){ const a=unsur[i], b=unsur[k];

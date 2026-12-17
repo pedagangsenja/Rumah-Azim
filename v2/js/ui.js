@@ -2,11 +2,11 @@
 'use strict';
 
 /* ================= Keadaan & lapisan ================= */
-const S={roof:true,cut:false,ceil:true,light:true,furn:true,ai:true,san:true,label:true,land:true,lot:true,room:null,walk:false};
+const S={roof:true,cut:false,ceil:true,light:true,furn:true,glb:true,san:true,label:true,land:true,lot:true,room:null,walk:false};
 buildWalls(PLATE);
 function sync(){
   roof.visible=S.roof; ceilG.visible=S.ceil; lightG.visible=S.light; furn.visible=S.furn; san.visible=S.san;
-  land.visible=S.land; lotG.visible=S.lot; setAI(S.ai);
+  land.visible=S.land; lotG.visible=S.lot; setGLB(S.glb);
   labels.visible=S.label && !S.roof && !S.room && !S.walk;
   document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.layer]?'true':'false'));
 }
