@@ -4,7 +4,7 @@ Model 3D kedua, dibina daripada set lukisan tender AZR DEC2026 (M1001–M1008, D
 
 - Buka: `v2/index.html` (GitHub Pages: `…/Rumah-Azim/v2/`).
 - Semakan data: `node v2/alat/semak_data.js` (juga dijalankan oleh GitHub Actions).
-- Galeri render dan lawatan 360° disembunyikan dalam v2 kerana render v1 tidak sepadan dengan geometri baharu. Render perlu dijana semula sebelum dipaparkan.
+- **Galeri** (butang di blok tajuk): 9 render Blender Cycles v2 (5 luar, 4 dalam) dalam `render/`, lakaran kecil dalam `render/kecil/`. Lawatan 360° belum ada dalam v2. Lihat bahagian *Render*.
 - Hanya kemasan arkitek (D1007, D1009). Butang gaya Tropika / Japandi / Bali tiada dalam v2.
 
 ## Perubahan berbanding v1
@@ -27,8 +27,15 @@ Tidak berubah: grid, susun atur dan luas bilik (M1003), dinding, pintu D1/D2/D3/
 - **Ukuran pelan**: setiap perabot (47 unit dalam `PERABOT`, `js/data.js`) dan kaunter dapur (`DAPUR`) diukur terus daripada vektor M1004 pada skala 1:100. Ketepatan ±5 mm (lebar garisan 0.12 pt ≈ 4 mm). Kotak sempadan setiap perabot dalam model sama dengan ukuran ini (disemak dalam pelayar: beza 0 mm).
 - **Tinggi daripada keratan (M1006)**: katil (kepala 1076, tilam ≈550, dasar 300) dan meja sisi 500 (B-B); almari Bilik 4 2551 dengan plint 100 (1-1); almari terbuka 2810, kaunter solek dan kabinet laci 820 (B-B); kabinet rendah Bilik 3 860 dan TV 42" (1-2); sofa (sandaran 716, lengan 481, tempat duduk 375, kaki 110), meja makan 800 dan kerusi makan (430 / 980), meja lanai 743 dan kerusi lanai (≈360 / ≈880), TV 80" (A-A).
 - **Tinggi anggaran** (tidak dilukis dalam keratan): meja tulis 750, kerusi berlengan 800, konsol 750, kabinet TV ruang tamu 450, lampu meja sisi ≈900, almari selain Bilik 4 (dianggap 2551), panel 150 Bilik 1 (hingga siling). Butiran dalaman almari dan bentuk perabot ialah gambaran sahaja.
-- **Model 3D AI**: sofa ruang tamu menggunakan model GLB yang dijana dengan Stable Fast 3D (Stability AI) daripada imej produk, kemudian diluruskan dan diskalakan tepat ke 3149 × 1625 × 716 mm. Fail dalam `model/perabot/`; dimuat dengan GLTFLoader (three r128). Jika gagal dimuat, bentuk ringkas ikut lukisan kekal. Butang **Perabot AI** (tab Lapisan) menukar antara kedua-duanya. Model dijana di bawah Stability AI Community License: *Powered by Stability AI*.
-- **Semakan automatik** (`alat/semak_data.js`): bilangan perabot, setiap perabot dalam biliknya, tidak menembusi dinding, tiada pertindihan 3D selain yang dilukis (kerusi di bawah meja/kaunter, kerusi lanai di tepi meja), dan fail GLB wujud serta sah.
+- **Model 3D Blender**: 17 jenis perabot (23 fail GLB dalam `model/perabot/`, ≈1.3 MB) dibina dalam Blender oleh `alat/perabot/bina.py` pada ukuran tepat: kotak pelan M1004 dan tinggi keratan M1006 di atas. Butiran (saluran kepala katil, kusyen, selimut, laci, pemegang rata, bilah kerusi lanai) ialah anggaran. Nama fail = jenis dan saiz wakil (cth. `almari-601x2849`); saiz yang berbeza ≤10 mm berkongsi satu model dan diskalakan tepat dalam `model.js`, tinggi tidak diubah. Bahan ikut warna M (`js/core.js`). Butang **Perabot terperinci** (tab Lapisan) menukar ke bentuk ringkas; jika GLB gagal dimuat, bentuk ringkas kekal. Jana semula: `node alat/perabot/senarai.js > senarai.json` kemudian `python alat/perabot/bina.py senarai.json` (pakej `bpy`, Blender 4.2+).
+- **Semakan automatik** (`alat/semak_data.js`): bilangan perabot, setiap perabot dalam biliknya, tidak menembusi dinding, tiada pertindihan 3D selain yang dilukis (kerusi di bawah meja/kaunter, kerusi lanai di tepi meja), fail GLB wujud serta sah, dan saiz dalam nama GLB sepadan dengan kotak pelan (≤10 mm).
+
+## Render
+
+- Dijana daripada model web v2 yang sama: `alat/render/eksport.js` (GLB adegan three.js, termasuk perabot Blender) → `alat/render/adegan.py` (adegan Cycles: bahan prosedural, rumput & daun, langit, lampu, kamera) → `alat/render/render.py <syot>` (Blender sebagai modul Python `bpy`). Disalin daripada `alat/render/` v1 dan disesuaikan: tiada gaya/langsir, rumput hanya pada laman rumput sebenar, kamera v2.
+- Pegun 1600 × 900, matahari Kangar 23 Okt 2026 pada masa dalam kapsyen. Senarai & kapsyen: `RENDERS` dalam `js/data.js`; `alat/semak_data.js` memastikan setiap imej wujud.
+- Jika geometri atau perabot berubah, jana semula: `THREE_PKG=<pakej three@0.128.0> node alat/render/eksport.js`, `python alat/render/adegan.py`, `python alat/render/render.py luar_jalan,luar_pagi,...`, kemudian salin `alat/render/out/*.jpg` ke `render/` dan buat lakaran kecil 320 × 180 dalam `render/kecil/`.
+- Tekstur bahan (lepa, kayu, kain, rumput), perabot lepas dan landskap ialah ilustrasi; ukuran dan warna ikut lukisan.
 
 ## Perkara yang perlu disahkan
 

@@ -16,7 +16,24 @@
   <h1>Banglo Azim</h1>
   <p>Kangar, Perlis · 4 bilik, 3 bilik air · warna luar D1007</p>
   <a class="v-link" href="../">← Model v1 (set lukisan asal)</a>
+  <div class="modes" role="group" aria-label="Mod paparan">
+    <button type="button" class="mode" data-mode="3d" aria-pressed="true">Model 3D</button>
+    <button type="button" class="mode" data-mode="galeri" aria-pressed="false">Galeri</button>
+  </div>
 </header>
+
+<section id="galeri" class="ov" hidden aria-label="Galeri render">
+  <div class="g-stage" id="gStage">
+    <img id="gImg" alt="" decoding="async">
+    <button type="button" class="g-nav prev" id="gPrev" aria-label="Gambar sebelum">‹</button>
+    <button type="button" class="g-nav next" id="gNext" aria-label="Gambar seterusnya">›</button>
+  </div>
+  <div class="g-foot">
+    <div class="g-cap"><div><div class="eyebrow" id="gMeta"></div><h2 id="gT"></h2></div><span class="g-count" id="gCount"></span></div>
+    <div class="g-thumbs" id="gThumbs"></div>
+    <p class="g-note">Render Blender Cycles daripada model v2 yang sama (warna D1007/D1009, perabot M1004). Ukuran ikut lukisan; tekstur bahan, perabot lepas dan landskap ialah ilustrasi.</p>
+  </div>
+</section>
 
 <div class="panel">
   <div class="card">
@@ -64,14 +81,14 @@
         <button type="button" class="chip" data-layer="ceil" aria-pressed="true">Siling</button>
         <button type="button" class="chip" data-layer="light" aria-pressed="true">Lampu &amp; kipas</button>
         <button type="button" class="chip" data-layer="furn" aria-pressed="true">Perabot</button>
-        <button type="button" class="chip" data-layer="ai" aria-pressed="true">Perabot AI</button>
+        <button type="button" class="chip" data-layer="glb" aria-pressed="true">Perabot terperinci</button>
         <button type="button" class="chip" data-layer="san" aria-pressed="true">Sanitari</button>
         <button type="button" class="chip" data-layer="label" aria-pressed="true">Label bilik</button>
         <button type="button" class="chip" data-layer="land" aria-pressed="true">Landskap</button>
         <button type="button" class="chip" data-layer="lot" aria-pressed="true">Sempadan lot</button>
       </div>
       <p class="note">Bumbung dimatikan automatik dalam Pelan atas. Siling hanya kelihatan dari bawah, jadi ia paling jelas semasa melawat bilik atau berjalan.</p>
-      <p class="note">Perabot AI: sofa ruang tamu ialah model 3D yang dijana AI (Stable Fast 3D, <a href="https://stability.ai/" target="_blank" rel="noopener">Powered by Stability AI</a>) dan diskalakan tepat ke saiz M1004 dan keratan A-A. Matikan untuk bentuk ringkas. Semua perabot lain dilukis ikut ukuran M1004.</p>
+      <p class="note">Perabot terperinci: model 3D yang dibina dalam Blender pada saiz M1004 dan keratan M1006. Matikan untuk bentuk ringkas (lebih ringan di telefon).</p>
     </div>
 
     <div class="body" id="tab-k" role="tabpanel" hidden>
@@ -109,5 +126,6 @@
 <script src="js/landskap.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/jalan.js"></script>
+<script src="js/galeri.js"></script>
 </body>
 </html>

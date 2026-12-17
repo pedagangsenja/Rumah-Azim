@@ -2,11 +2,11 @@
 'use strict';
 
 /* ================= Keadaan & lapisan ================= */
-const S={roof:true,cut:false,ceil:true,light:true,furn:true,ai:true,san:true,label:true,land:true,lot:true,room:null,walk:false};
+const S={pause:false,roof:true,cut:false,ceil:true,light:true,furn:true,glb:true,san:true,label:true,land:true,lot:true,room:null,walk:false};
 buildWalls(PLATE);
 function sync(){
   roof.visible=S.roof; ceilG.visible=S.ceil; lightG.visible=S.light; furn.visible=S.furn; san.visible=S.san;
-  land.visible=S.land; lotG.visible=S.lot; setAI(S.ai);
+  land.visible=S.land; lotG.visible=S.lot; setGLB(S.glb);
   labels.visible=S.label && !S.roof && !S.room && !S.walk;
   document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.layer]?'true':'false'));
 }
@@ -160,6 +160,7 @@ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 let last=performance.now();
 renderer.setAnimationLoop(()=>{
   const now=performance.now(), dt=Math.min(.1,(now-last)/1000); last=now;
+  if(S.pause) return; // galeri dibuka
   if(tween){ const k=Math.min(1,(now-tween.s)/tween.d), e=ease(k);
     camera.position.lerpVectors(tween.p0,tween.p1,e); controls.target.lerpVectors(tween.t0,tween.t1,e);
     camera.fov=tween.f0+(tween.f1-tween.f0)*e; camera.updateProjectionMatrix(); if(k>=1) tween=null; }
