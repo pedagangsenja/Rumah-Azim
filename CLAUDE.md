@@ -51,6 +51,6 @@ Model 3D three.js (r128, global `THREE` dari CDN) untuk banglo setingkat milik p
 
 ## v2 (set tender DEC2026)
 - `v2/` ialah model kedua daripada set tender DEC2026 (M1001–M1008, D1001–D9004), dengan fail `index.html`, `css/` dan `js/` sendiri. Jangan ubah fail v1 (akar repo) untuk kerja v2.
-- v2 tiada galeri/360° dan tiada gaya kemasan; warna ikut D1007/D1009. Data tambahan: `CLS`, `FANS`, `TRACK`, `SPOTS`, `WLS`, `STEPL`, `PATHS`, `PAVE`, `PORCH`, `WARNA`.
+- v2 ada galeri render sendiri (`v2/js/galeri.js`, `RENDERS`, `v2/render/`, alat `v2/alat/render/`) tetapi tiada 360° dan tiada gaya kemasan; warna ikut D1007/D1009. Jika geometri/perabot v2 berubah, render v2 perlu dijana semula. Data tambahan: `CLS`, `FANS`, `TRACK`, `SPOTS`, `WLS`, `STEPL`, `PATHS`, `PAVE`, `PORCH`, `WARNA`.
 - Perabot v2: `PERABOT` (kotak pelan diukur daripada vektor M1004, arah, jenis), `PJENIS` (tinggi daripada keratan M1006 atau anggaran), `DAPUR`. Bentuk dibina oleh `BINA` dalam `model.js`; model Blender (`glb`, jenis-DxW mm) dalam `v2/model/perabot/` dibina oleh `v2/alat/perabot/bina.py` (`bpy`) pada saiz tepat, dengan bentuk ringkas sebagai sandaran. Jika `PERABOT` berubah, jana semula GLB (`senarai.js` → `bina.py`).
 - Semakan: `node v2/alat/semak_data.js`. Senarai perubahan dan perkara yang perlu disahkan: `v2/README.md`.

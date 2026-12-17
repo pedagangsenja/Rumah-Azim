@@ -349,6 +349,8 @@ const PERABOT=[
   {j:'kerusilanai', b:[13.297,6.113,13.947,6.763], f:45, glb:'kerusilanai-650x650'},
   {j:'kerusilanai', b:[14.157,6.113,14.807,6.763], f:135, glb:'kerusilanai-650x650'}
 ];
+/* Render Blender Cycles (alat/render/): f = nama fail dalam render/ & render/kecil/, m = masa matahari (23 Okt, Kangar) */
+const RENDERS=[]; // diisi apabila render siap
 /* Dapur (M1004): kaunter U setinggi 900 (A-A), hob & sinki di bawah W5, peti sejuk di sebelah GD2 */
 const DAPUR={kaki1:[1.873,6.122,2.474,7.723], larian:[2.474,7.126,4.421,7.723], kaki2:[4.421,6.122,5.022,7.723],
   hob:[2.524,7.215,3.291,7.646], sinki:[3.680,7.172,4.281,7.596], peti:[4.324,5.009,4.971,6.063]};

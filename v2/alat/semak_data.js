@@ -3,7 +3,7 @@
 // dan tepi bilik yang terbuka (hanya tepi yang memang terbuka dalam lukisan dibenarkan).
 'use strict';
 const fs=require('fs'), path=require('path');
-const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,T};';
+const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T};';
 const m=new module.constructor(); m._compile(src,'data.js'); const D=m.exports;
 let bad=0; const fail=s=>{ bad++; console.log('GAGAL:',s); };
 
@@ -82,5 +82,8 @@ for(let i=0;i<unsur.length;i++) for(let k=i+1;k<unsur.length;k++){ const a=unsur
   if(!silang(a.k,b.k,TOL)||a.z[0]>=b.z[1]-1e-6||b.z[0]>=a.z[1]-1e-6) continue;
   if(BOLEH.some(([p,q])=>(a.j===p&&b.j===q)||(a.j===q&&b.j===p))) continue;
   fail(`bertindih: ${a.n} dengan ${b.n}`); }
+// 8. Galeri: setiap render dalam RENDERS ada imej penuh dan lakaran kecil
+for(const r of D.RENDERS) for(const f of ['render/'+r.f+'.jpg','render/kecil/'+r.f+'.jpg'])
+  if(!fs.existsSync(path.join(__dirname,'..',f))) fail(`render tiada: v2/${f}`);
 console.log(bad?`${bad} semakan gagal`:'Semua semakan data lulus');
 process.exit(bad?1:0);
