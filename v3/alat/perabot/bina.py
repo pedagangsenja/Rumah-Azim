@@ -205,23 +205,24 @@ def almariT(e):
 
 def solek(e):
     D, W = e['D'], e['W']; X0, X1 = -D / 2, D / 2
-    kotak(X0, X1, .79, .82, -W / 2, W / 2, 'oak', .004)                        # aras kaunter 820 (B-B)
-    kotak(X0, X1 - .02, .66, .79, -W / 2 + .005, W / 2 - .005, 'oak', .002)
+    H = e.get('H') or .87                                                      # v3: atas kaunter 869, papan atas 50 (B-B: garis 819 / 869)
+    kotak(X0, X1, H - .05, H, -W / 2, W / 2, 'oak', .004)
+    kotak(X0, X1 - .02, H - .18, H - .05, -W / 2 + .005, W / 2 - .005, 'oak', .002)
     for s in (-1, 1):
         z1, z2 = (0.002, W / 2 - .008) if s > 0 else (-W / 2 + .008, -.002)
-        kotak(X1 - .02, X1, .665, .785, z1, z2, 'oak', .003)
-        kotak(X1 - .004, X1 - .0005, .755, .765, (z1 + z2) / 2 - .07, (z1 + z2) / 2 + .07, 'black', .002)
+        kotak(X1 - .02, X1, H - .175, H - .055, z1, z2, 'oak', .003)
+        kotak(X1 - .004, X1 - .0005, H - .085, H - .075, (z1 + z2) / 2 - .07, (z1 + z2) / 2 + .07, 'black', .002)
 
 def laci(e):
-    D, W = e['D'], e['W']; H = .82; X0, X1 = -D / 2, D / 2; zb = e['bahagi']
+    D, W = e['D'], e['W']; H = e.get('H') or .87; X0, X1 = -D / 2, D / 2; zb = e['bahagi']  # v3: atas 869 (B-B)
     kotak(X0, X1 - .06, 0, .10, -W / 2 + .01, W / 2 - .01, 'wood2')            # plint 100 (B-B)
-    kotak(X0, X1 - .02, .10, H - .02, -W / 2, W / 2, 'oak', .003)
-    kotak(X0, X1, H - .02, H, -W / 2, W / 2, 'oak', .004)
+    kotak(X0, X1 - .02, .10, H - .05, -W / 2, W / 2, 'oak', .003)
+    kotak(X0, X1, H - .05, H, -W / 2, W / 2, 'oak', .004)
     for a, b in ((-W / 2, zb), (zb, W / 2)):                                     # dua bahagian (pembahagi M1004)
         n = max(1, round((b - a) / .45)); cw = (b - a) / n
         for k in range(n):
             for r in range(3):
-                y1 = .10 + r * (H - .12) / 3 + .002; y2 = .10 + (r + 1) * (H - .12) / 3 - .002
+                y1 = .10 + r * (H - .15) / 3 + .002; y2 = .10 + (r + 1) * (H - .15) / 3 - .002
                 z1, z2 = a + k * cw + .0015, a + (k + 1) * cw - .0015
                 kotak(X1 - .02, X1 - .002, y1, y2, z1, z2, 'oak', .003)
                 silinder((X1 - .002, (y1 + y2) / 2, (z1 + z2) / 2), (X1, (y1 + y2) / 2, (z1 + z2) / 2), .012, .012, 'black', 12)

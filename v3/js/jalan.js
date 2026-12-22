@@ -6,7 +6,7 @@ const W={x:19.5,y:4.8,yaw:Math.PI,pitch:0,eh:EYE,keys:{},jx:0,jy:0,joyId:null,lo
 
 /* Halangan: dinding (kecuali bukaan pintu), pagar, tiang, perabot, kemudahan tapak */
 function walkObstacles(){
-  const segs=[], boxes=COLS.map(([x,y])=>[x-.1,y-.1,x+.1,y+.1]);
+  const segs=[], boxes=COLS.map(([x,y])=>[x-COLW/2,y-COLW/2,x+COLW/2,y+COLW/2]);
   for(const [x1,y1,x2,y2,ops] of WALLS){ const horiz=Math.abs(y2-y1)<1e-6, a0=horiz?Math.min(x1,x2):Math.min(y1,y2), a1=horiz?Math.max(x1,x2):Math.max(y1,y2), f=horiz?y1:x1;
     const gaps=(ops||[]).filter(o=>o.sill===0).map(o=>[a0+o.c-o.w/2+.04,a0+o.c+o.w/2-.04]).sort((p,q)=>p[0]-q[0]);
     let cur=a0-T/2; const add=(s,e)=>{ if(e-s>.01) segs.push(horiz?[s,f,e,f,T/2]:[f,s,f,e,T/2]); };

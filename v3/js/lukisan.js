@@ -111,7 +111,7 @@ function setSec(s){
     if(s.paksi!=='z'){ // garis aras pada satah potong
       const V=[], e=1.4, a=s.paksi==='x'?GRID.y[0][1]-e:GRID.x[0][1]-e, b=s.paksi==='x'?GRID.y[GRID.y.length-1][1]+e+.6:GRID.x[GRID.x.length-1][1]+e+1.4;
       for(const [n,z] of ARAS){ const p=s.paksi==='x'?[P3(s.v,a,z),P3(s.v,b,z)]:[P3(a,s.v,z),P3(b,s.v,z)];
-        V.push(p[0].x,p[0].y,p[0].z,p[1].x,p[1].y,p[1].z); const sp=teks(n,p[0].clone().lerp(p[1],.5),{s:.85,warna:'#c2410c',jauh:400}); sp.center.set(.5,-.15); arasG.add(sp); }
+        V.push(p[0].x,p[0].y,p[0].z,p[1].x,p[1].y,p[1].z); const awal=arasG.children.length%2===0, songsang=s.paksi==='y'?s.arah<0:s.arah>0, sp=teks(n,p[0].clone().lerp(p[1],awal?.05:.95),{s:.85,warna:'#c2410c',jauh:400}); sp.center.set(awal!==songsang?0:1,-.15); /* label berselang kiri/kanan di hujung garis, di luar bangunan */ arasG.add(sp); }
       const l=garisan(V,'#c2410c'); l.material.opacity=.55; arasG.add(l);
     }
   }
@@ -133,6 +133,25 @@ function pandangTegak(){ const s=LK.sec; if(!s) return;
   fly(p,t,fov);
 }
 
+/* Bilik (lembaran bilik air & butiran): dinding dipotong pada 1.6 m, bumbung & siling disembunyikan, dipandang serong dari atas */
+function pandangBilik(id){ const rm=ROOMS.find(r=>r.id===id); if(!rm) return;
+  if(S.walk) stopWalk(true); S.room=id; $('tour').value=id; S.cut=true; buildWalls(1.6); S.roof=false; S.ceil=false; /* S.room menyembunyikan label bilik */
+  const [x1,y1,x2,y2]=rm.full||rm.r[0], cx=(x1+x2)/2, cy=(y1+y2)/2, r=Math.max(x2-x1,y2-y1,1.8);
+  controls.minDistance=.3; controls.maxDistance=90; controls.maxPolarAngle=Math.PI-0.1;
+  document.querySelectorAll('.view').forEach(b=>b.setAttribute('aria-pressed','false'));
+  const dx=7.5-cx, dy=3.9-cy, dl=Math.hypot(dx,dy)||1; // dipandang dari arah tengah rumah, supaya dinding luar bilik menghadap kamera
+  fly(P3(cx+dx/dl*1.25*r,cy+dy/dl*1.25*r,FFL+1+1.6*r),P3(cx,cy,FFL+.8),50);
+}
+/* Elevation: kamera jauh dengan medan pandang sempit, dari sisi yang dinamakan ('x+' = dari sisi grid 6/7 memandang ke grid 1) */
+function pandangElev(a){
+  if(S.walk) stopWalk(true); S.room=null; $('tour').value=''; S.roof=true;
+  const sx=a[0]==='x', sg=a[1]==='+'?1:-1, fov=15, vt=Math.tan(fov*Math.PI/360), W=sx?12.5:21, H=8.6, D=Math.max(W/(2*vt*camera.aspect),H/(2*vt))*1.08+10;
+  const t=P3(7.9,3.9,2.9), p=sx?P3(7.9+sg*D,3.9,2.9):P3(7.9,3.9+sg*D,2.9);
+  controls.minDistance=2; controls.maxDistance=600; controls.maxPolarAngle=Math.PI-0.05;
+  document.querySelectorAll('.view').forEach(b=>b.setAttribute('aria-pressed','false'));
+  fly(p,t,fov);
+}
+
 /* ================= Navigator lembaran ================= */
 /* Rujukan dalam INFO.ref (cth. 'D1001–D1004 · M1003') → set nombor lukisan */
 function refSet(ref){ const out=new Set(), s=String(ref||'');
@@ -141,7 +160,8 @@ function refSet(ref){ const out=new Set(), s=String(ref||'');
 const infoOf=o=>o.userData.room?roomInfo(o.userData.room):(typeof o.userData.info==='string'?INFO[o.userData.info]:o.userData.info);
 const sorotG=new THREE.Group(); overlay.add(sorotG);
 function itemLembaran(no){ const by=new Map();
-  for(const o of pick){ if(!o.parent) continue; const inf=infoOf(o); if(!inf||!refSet(inf.ref).has(no)) continue;
+  const L=LEMBARAN.find(l=>l.no===no), ruj=L&&L.ruj||no;
+  for(const o of pick){ if(!o.parent) continue; const inf=infoOf(o); if(!inf||!refSet(inf.ref).has(ruj)) continue;
     if(!by.has(inf.t)) by.set(inf.t,{inf,objs:[]}); by.get(inf.t).objs.push(o); }
   return [...by.values()].sort((a,b)=>a.inf.t.localeCompare(b.inf.t,'ms')); }
 function pilihLembaran(no){
@@ -151,15 +171,19 @@ function pilihLembaran(no){
   $('shMeta').textContent=L?'Halaman PDF '+L.hlm+(L.skala?' · skala '+L.skala:''):'';
   if(!L){ segar(); return; }
   if(LK.sec&&!L.sec) setSec(null);
+  clearSel(); if(S.room){ S.room=null; $('tour').value=''; }
   if(S.cut){ S.cut=false; buildWalls(PLATE); }
   Object.assign(S,L.lapis||{}); if(L.view&&VIEWS[L.view]){ const r=S.roof; goView(L.view); if(L.lapis&&'roof' in L.lapis){ S.roof=L.lapis.roof; } else S.roof=r; }
-  if(L.dim!==undefined&&L.dim!==LK.dim) setDim(L.dim);
+  if(!!L.dim!==LK.dim) setDim(!!L.dim);
   if(L.sec){ const k=KERATAN.find(q=>q.id===L.sec); if(k){ setSec(Object.assign({},k)); pandangTegak(); } }
+  if(L.bilik) pandangBilik(L.bilik);
+  if(L.elev) pandangElev(L.elev);
   sync();
   const items=itemLembaran(no), V=[], bb=new THREE.Box3(), sz=new THREE.Vector3();
   for(const it of items){
     const b=document.createElement('button'); b.type='button'; b.className='chip item'; b.textContent=it.inf.t+(it.objs.length>1?' × '+it.objs.length:'');
     b.addEventListener('click',()=>keItem(it)); box.appendChild(b);
+    if(L.sec||L.elev) continue; // keratan & elevation: tanpa kotak sorotan supaya lukisan kekal bersih
     for(const o of it.objs){ bb.setFromObject(o); if(bb.isEmpty()) continue; bb.getSize(sz); if(Math.max(sz.x,sz.z)>12) continue; // unsur seluruh bangunan: tidak dikotakkan
       const a=bb.min, c=bb.max, K=[[a.x,a.y,a.z],[c.x,a.y,a.z],[c.x,a.y,c.z],[a.x,a.y,c.z],[a.x,c.y,a.z],[c.x,c.y,a.z],[c.x,c.y,c.z],[a.x,c.y,c.z]];
       for(const [i,j] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]) V.push(...K[i],...K[j]); } }

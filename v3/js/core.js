@@ -143,7 +143,7 @@ const M={
   ceil:std(0xf7f6f2,plaster({roughness:.95,bumpScale:.0015})),
   side:std(0xcfcbc2,{map:concreteTex}),
   porcelain:std(0xfbfbfa,{roughness:.18,envMapIntensity:1.2}), steel:std(0xc9cdd0,{roughness:.3,metalness:.6}), chrome:std(0xe2e6e9,{roughness:.12,metalness:.9}),
-  black:std(0x1b1c1e,{roughness:.4}), screen:std(0x0e1013,{roughness:.12,metalness:.3}),
+  black:std(0x1b1c1e,{roughness:.4}), nose:std(0xb9b39c,{roughness:.7}), screen:std(0x0e1013,{roughness:.12,metalness:.3}),
   wood2:std(0x7a5236,{roughness:.6}), oak:std(0xb08458,{roughness:.55}), cab:std(0xe8e4dc,{roughness:.5}), kcab:std(0xe8e4dc,{roughness:.5}), kcab2:std(0xe8e4dc,{roughness:.5}), counter:std(0x37393b,{roughness:.25,envMapIntensity:1.2}),
   linen:std(0xf3f1ec), pillow:std(0xffffff), rug:std(0xc2b6a2,{roughness:1}), rug2:std(0x9c9488,{roughness:1}), throwA:std(0x5e7a8a), throwB:std(0xa9784f), fabric:std(0x8d938e), fabric2:std(0x5c6a73),
   lamp:new THREE.MeshStandardMaterial({color:0xfff6e0,emissive:0xfff1cc,emissiveIntensity:1.2}),
@@ -173,11 +173,11 @@ function makeTex(spec){
         g.fillStyle='rgba(40,20,10,.55)'; g.fillRect(i*cw,0,1.5,S); }
       return;
     }
-    if(spec.kind==='kitkat'){ // jalur jari mendatar, 2 × 2 kepingan 300 × 300
-      const rows=24, rh=S/rows;
-      for(let j=0;j<rows;j++){ g.fillStyle=shade(spec.base,1+(r()-.5)*.35); g.fillRect(0,j*rh,S,rh);
-        g.fillStyle='rgba(255,230,210,.10)'; g.fillRect(0,j*rh+1,S,rh*.35); g.fillStyle=spec.grout; g.fillRect(0,j*rh+rh-2,S,2); }
-      g.fillStyle=spec.grout; g.fillRect(0,0,3,S); g.fillRect(S/2,0,3,S); g.fillRect(0,S/2-1,S,3);
+    if(spec.kind==='kitkat'){ // v3: kepingan 300 × 300 = 2 lajur × 13 baris jari mendatar ≈ 145 × 20 mm, grout cerah nipis (imej sampel D1001); tekstur = 2 × 2 kepingan
+      const rows=26, rh=S/rows, cw=S/4;
+      for(let j=0;j<rows;j++) for(let i=0;i<4;i++){ g.fillStyle=shade(spec.base,1+(r()-.5)*.3); g.fillRect(i*cw,j*rh,cw,rh);
+        g.fillStyle='rgba(255,230,210,.10)'; g.fillRect(i*cw+2,j*rh+1,cw-4,rh*.35); }
+      g.fillStyle=spec.grout; for(let j=0;j<=rows;j++) g.fillRect(0,j*rh-1,S,2); for(let i=0;i<=4;i++) g.fillRect(i*cw-1,0,2,S);
       return;
     }
     const tw=S/2, th=S/2;

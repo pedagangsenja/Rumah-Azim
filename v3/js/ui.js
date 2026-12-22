@@ -5,7 +5,7 @@
 const S={pause:false,roof:true,cut:false,ceil:true,light:true,furn:true,glb:true,san:true,label:true,land:true,lot:true,room:null,walk:false};
 buildWalls(PLATE);
 function sync(){
-  roof.visible=S.roof; ceilG.visible=S.ceil; lightG.visible=S.light; furn.visible=S.furn; san.visible=S.san;
+  roof.visible=S.roof; ceilG.visible=S.ceil; lightG.visible=S.light; furn.visible=S.furn; san.visible=S.san; ksG.visible=!S.furn; // sinki kontrak KS (M1002) menggantikan kabinet M1004 apabila Perabot dimatikan
   land.visible=S.land; lotG.visible=S.lot; setGLB(S.glb);
   labels.visible=S.label && !S.roof && !S.room && !S.walk;
   document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.layer]?'true':'false'));
@@ -73,8 +73,8 @@ tourSel.addEventListener('change',()=>{ if(tourSel.value) goRoom(tourSel.value);
 
 /* ================= Maklumat objek (ketik) ================= */
 function roomInfo(rm){ const f=FIN[rm.f];
-  return {t:rm.n,ref:'M1003 · D1001 · D4002',rows:[['Luas',rm.a+' m²'],['Lantai',f.nama+' — '+f.kod+(rm.f!==rm.f0?' (pilihan anda, bukan lukisan)':'')],
-    ['Siling',rm.c?INFO[rm.c].rows[0][1]:'Tiada (terbuka)'],['Tinggi siling',rm.c? (rm.ch===CEILW?'2400 mm dari FFL':'2850 mm dari FFL'):'—'],
+  return {t:rm.n,ref:'M1003 · D1001 · D1005 · D1006 · D4002',rows:[['Luas',rm.a+' m²'],['Lantai',f.nama+' — '+f.kod+(rm.f!==rm.f0?' (pilihan anda, bukan lukisan)':'')],
+    ['Siling',rm.c?INFO[rm.c].rows[0][1]:'Tiada (terbuka)'],['Tinggi siling',rm.c? (rm.ch===CEILW?'2400 mm dari lantai bilik air (FFL + 2350)':'2850 mm dari FFL'):'—'],
     ['Aras lantai',rm.lv<.5?'50 mm di bawah FFL (kawasan basah / luar)':'FFL +500 mm dari aras tanah']]}; }
 function showInfo(inf){
   $('infoT').textContent=inf.t; $('infoRef').textContent='Rujukan · '+inf.ref;
