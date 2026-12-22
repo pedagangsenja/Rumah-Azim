@@ -24,7 +24,7 @@ Status: **Sama** = model sudah betul · **Dibetulkan** = v3 diubah · **Maklumat
 | M1008 Kerja luar | 15 | 1:75 | 13 | 10 | 3 | Apron/longkang teres, OWT, IST Ø1650, papak tangki 2700 × 1800 |
 | D1001 Jadual kemasan | 16 | – | 20 | 12 | 7 | Warna tekstur ikut imej sampel; Kit Kat 2 lajur |
 | D1002 Kemasan Bilik Air 1 | 17 | 1:25 | 15 | 8 | 6 | Kaunter 710 / bibir besen 850; siling 2400 dari lantai basah |
-| D1003 Kemasan Bilik Air 2 | 18 | 1:25 | 10 | 4 | 5 | Langkan (ledge) 150 × 900 di belakang WC ditambah |
+| D1003 Kemasan Bilik Air 2 | 18 | 1:25 | 10 | 4 | 5 | Langkan (ledge) 125 × 900 di belakang WC ditambah |
 | D1004 Kemasan Bilik Air 3 | 19 | 1:25 | 10 | 4 | 5 | Pelantar +75 dengan stepnose; jubin 300 × 600 diputar |
 | D1005 Susun atur lantai | 20 | 1:75 | 9 | 7 | 2 | Arah jubin lanai & Bilik Air 3 |
 | D1006 Corak jubin sebenar | 21 | 1:50 | 15 | 11 | 4 | Travertine & Orche susun lurus; stepnose tangga 75 mm |
@@ -96,7 +96,7 @@ Status: **Sama** = model sudah betul · **Dibetulkan** = v3 diubah · **Maklumat
 
 ### Bilik air (D2001–D2008, D1002–D1004)
 18. Bilik Air 1: WC x 9.75, bidet 10.025, kaunter 700 × 550 dengan atas 710 dan bibir besen 850, cermin menegak 500 × 900, pancuran rel gelangsar, gelang tuala TH2, penyangkut TH1, pili WT1.
-19. Bilik Air 2: langkan 150 × 900 di belakang WC, WC berpusat x 6.60, besen dinding 345 × 305 bibir 850, lengan pancuran 2100, perangkap lantai.
+19. Bilik Air 2: langkan 125 × 900 di belakang WC, WC berpusat x 6.60, besen dinding 345 × 305 bibir 850, lengan pancuran 2100, perangkap lantai.
 20. Bilik Air 3: pelantar +75 dengan stepnose, mangkuk cangkung atas pelantar, tangki simbah 1145 dari pelantar, besen dan pili.
 21. Rak Bilik Air 1 dibuang (tiada dalam jadual DEC2026); kod aksesori dinamakan semula ikut D2001.
 
