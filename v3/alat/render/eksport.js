@@ -1,5 +1,5 @@
-// Eksport adegan three.js v2 ke GLB untuk Blender (nama bahan & nod dikekalkan), termasuk perabot Blender yang dimuat.
-// Guna: THREE_PKG=<isi pakej npm three@0.128.0> node v2/alat/render/eksport.js  → v2/alat/render/banglo.glb
+// Eksport adegan three.js v3 ke GLB untuk Blender (nama bahan & nod dikekalkan), termasuk perabot Blender yang dimuat.
+// Guna: THREE_PKG=<isi pakej npm three@0.128.0> node v3/alat/render/eksport.js  → v3/alat/render/banglo.glb
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
 const SP = __dirname, ROOT = path.resolve(__dirname, '../../..');
@@ -10,7 +10,7 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'Content-Type': JENIS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 srv.listen(0, '127.0.0.1', async () => {
-  const URL = 'http://127.0.0.1:' + srv.address().port + '/v2/';
+  const URL = 'http://127.0.0.1:' + srv.address().port + '/v3/';
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: 800, height: 600 } });
   p.on('pageerror', e => console.log('pageerror', e.message));
@@ -18,7 +18,7 @@ srv.listen(0, '127.0.0.1', async () => {
     const u = r.request().url();
     let m = u.match(/r128\/three\.min\.js$/); if (m) return r.fulfill({ path: CDN + '/build/three.min.js', contentType: 'text/javascript' });
     m = u.match(/three@0\.128\.0\/(.+)$/); if (m) return r.fulfill({ path: CDN + '/' + m[1], contentType: 'text/javascript' });
-    if (u.startsWith(URL.slice(0, URL.indexOf('/v2/')))) return r.continue(); return r.abort();
+    if (u.startsWith(URL.slice(0, URL.indexOf('/v3/')))) return r.continue(); return r.abort();
   });
   await p.goto(URL); await p.waitForTimeout(2000);
   // tunggu semua perabot Blender dimuat

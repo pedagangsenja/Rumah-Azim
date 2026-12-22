@@ -163,7 +163,7 @@ function makeTex(spec){
   return canvasTex(512,(g,S)=>{
     const r=rnd(spec.seed||7);
     if(spec.kind==='timber'){
-      const cols=8, cw=S/cols, tones=['#8c5231','#a5673e','#975b35','#b2774a','#9e6039'];
+      const cols=8, cw=S/cols, tones=['#9c6d38','#b5854a','#a87640','#bd8c50','#ad7c42'] /* v3: purata ≈ #ad7c42 (imej sampel D1001) */;
       for(let i=0;i<cols;i++){ let y=-r()*S*.6;
         while(y<S){ const len=S*(.35+r()*.45);
           g.fillStyle=tones[Math.floor(r()*tones.length)]; g.fillRect(i*cw,y,cw,len);

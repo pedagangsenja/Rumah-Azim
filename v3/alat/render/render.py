@@ -1,4 +1,4 @@
-# Render satu atau lebih syot v2 daripada banglo.blend (adegan.py)
+# Render satu atau lebih syot v3 daripada banglo.blend (adegan.py)
 # Guna: python render.py <syot>[,<syot>...] [--uji] [--spp=<n>]  → out/<syot>.jpg
 import bpy, math, os, sys, datetime, time
 from mathutils import Vector

@@ -1,4 +1,4 @@
-# Bina adegan Cycles v2 (set tender DEC2026) daripada banglo.glb (eksport.js) dan simpan sebagai banglo.blend
+# Bina adegan Cycles v3 (set tender DEC2026) daripada banglo.glb (eksport.js) dan simpan sebagai banglo.blend
 # Disalin daripada alat/render/adegan.py (v1) dan disesuaikan: tiada gaya/langsir, rumput ikut lantai rumput sebenar, kamera v2.
 # Koordinat Blender = (x pelan, y pelan, aras). Utara ≈ +x (diputar 8.9° ke arah +y), timur ≈ -y.
 import bpy, bmesh, math, random, os, sys
