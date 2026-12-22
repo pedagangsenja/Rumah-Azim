@@ -9,3 +9,4 @@ jobs:
         with: { node-version: 20 }
       - run: node alat/semak_data.js
       - run: node v2/alat/semak_data.js
+      - run: node v3/alat/semak_data.js
