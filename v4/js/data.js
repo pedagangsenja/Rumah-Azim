@@ -72,14 +72,18 @@ const INFO={
   WC1:{t:'WC satu keping (Bilik air 1)',ref:'D2001 · D2002 · D2003',rows:[['Model','Johnson Suisse WBSC950218WW Venice Rimless one-piece'],['Kuantiti','1']]},
   WC2:{t:'WC close-couple (Bilik air 2)',ref:'D2001 · D2005 · D2006',rows:[['Model','Sericite WC 1026 / LC 5026 Rhodium wash down'],['Kuantiti','1']]},
   SQ:{t:'Mangkuk tandas cangkung (Bilik air 3)',ref:'D2001 · D2007 · D2008',rows:[['Model','Sericite SQ7004 Regal square, tangki PVC tuil'],['Butiran','Pelantar cangkung +75 mm, lebar 800 mm dari dinding grid 1, hidung tangga bucu bulat (keratan D2007/D2008; pelan tulis "dp 75")'],['Tangki simbah','Bawah tangki 1145 mm dari pelantar'],['Stepnose','MML Bone Natural 107 · 197 × 75 mm (D1001)']]},
-  B1:{t:'Sinki atas kaunter (Bilik air 1)',ref:'D2001 · D2002 · D2003',rows:[['Sinki','Johnson Suisse WBVC950143WW Valencia slim, putih matte'],['Pili','Johnson Suisse WBFA301351CP Trento tuil tinggi'],['Perangkap','WBFT400992CP brass bottle trap'],['Kaunter','700 × 550 mm, tebal 100 mm berjubin; atas kaunter 710 mm, tepi atas mangkuk 850 mm dari lantai bilik air']]},
-  B2:{t:'Sinki dinding (Bilik air 2 & 3)',ref:'D2001 · D2005 · D2006 · D2007 · D2008',rows:[['Sinki','Sericite WB 2027 Natralite 345 × 305 × 125 mm'],['Pili','Sericite SR91020 tuil tunggal air sejuk'],['Sisa','Sericite A70001 pop-up 32 mm']]},
+  B1:{t:'Sinki atas kaunter (Bilik air 1)',ref:'D2001 · D2002 · D2003',rows:[['Sinki','Johnson Suisse WBVC950143WW Valencia slim, putih matte'],['Pili','Johnson Suisse WBFA301351CP Trento tuil tinggi'],['Perangkap','WBFT400992CP brass bottle trap'],['Sisa','WO1 · Johnson Suisse WBFT402070CP pop-up dengan limpah'],['Kaunter','700 × 550 mm, tebal 100 mm berjubin; atas kaunter 710 mm, tepi atas mangkuk 850 mm dari lantai bilik air']]},
+  B2:{t:'Sinki dinding (Bilik air 2 & 3)',ref:'D2001 · D2005 · D2006 · D2007 · D2008',rows:[['Sinki','Sericite WB 2027 Natralite 345 × 305 × 125 mm'],['Pili','Sericite SR91020 tuil tunggal air sejuk'],['Sisa','WO2 · Sericite A70001 pop-up 32 mm'],['Perangkap','BT2 · Sericite A70002 perangkap botol 32 mm'],['Bilik Air 3','Pelan D2007 meletakkan paksi besen 275 mm dari muka kemasan dinding pintu; elevation D2008 C-C 425 mm (model ikut pelan)']]},
   SHW1:{t:'Pancuran (Bilik air 1)',ref:'D2001 · D2002 · D2004',rows:[['Model','Johnson Suisse WBFA301568CP Trento mixer dinding + palang gelangsar'],['Perangkap lantai','Evans SG-668ST linear 600 mm keluli tahan karat']]},
   SHW2:{t:'Pancuran (Bilik air 2 & 3)',ref:'D2001 · D2005 · D2006 · D2007 · D2008',rows:[['Kepala','Sericite SH60005 + lengan A70006 150 mm'],['Injap','Sericite SR16002 tuil tersembunyi'],['Perangkap lantai','Sericite A70004C 5" × 5"']]},
   HB:{t:'Bidet tangan',ref:'D2001 · D2002 · D2003',rows:[['Model','Johnson Suisse WBFA301562CP, hos 1.2 m, injap sudut']]},
-  WTHS:{t:'Pili dengan semburan tangan',ref:'D2001 · D2005 · D2007',rows:[['Model','Sericite SR16012 pili dinding 2 hala + SR12022']]},
+  AV:{t:'AV · Injap sudut',ref:'D2001 · D2002–D2008 · D2012',rows:[['Model','Sericite A71015, dengan hos fleksibel FH 450 mm (Sericite A70017B)'],['Kuantiti','7: Bilik Air 1 (2), Bilik Air 2 (2), Bilik Air 3 (2), dapur (1)']]},
+  IV1:{t:'IV1 · Injap pengasing terbenam',ref:'D2001 · D2004 · D2006 · D2007 · D2012',rows:[['Model','Sericite SR13003 stop cock terbenam ¾"'],['Kuantiti','4: Bilik Air 1, 2, 3 dan yard']]},
+  IV2:{t:'IV2 · Injap bebola',ref:'D2001 · D2012',rows:[['Jenis','Injap bebola loyang pada paip bekalan'],['Kuantiti','4: pili luar OWT 1–3 dan bekalan utama (kedudukan injap bekalan utama tidak dilukis; tidak dimodelkan)']]},
+  TP:{t:'TP · Titik bekalan pemanas air',ref:'D2001 · D2003 · D2012',rows:[['Jenis','Bekalan air sejuk 15 mm BSP dengan palam berulir sementara, untuk pemanas air akan datang'],['Kuantiti','1 (Bilik Air 1)']]},
+  WTHS:{t:'Pili dengan semburan tangan',ref:'D2001 · D2005 · D2007',rows:[['Model','Sericite SR16012 pili dinding 2 hala + SR12022'],['Kedudukan','Pili 650 mm dari lantai bilik air; pemegang semburan 100 mm di sisi tandas, pada aras pili; hos tergantung hingga ≈ 300 (D2005, D2007)']]},
   TH1:{t:'TH1 · Penyangkut jubah berkembar (Bilik air 1)',ref:'D2001 · D2002 · D2004',rows:[['Model','Johnson Suisse WBBA100379 Cesena double robe hook'],['Kedudukan','Dinding pintu, 375 mm dari dinding Bilik 1; 1500 mm dari lantai bilik air (D2004 D-D)']]},
-  TH2:{t:'TH2 · Gelang tuala (Bilik air 1)',ref:'D2001 · D2002 · D2003',rows:[['Model','Johnson Suisse WBBA100268CP Trendy towel ring 20 cm'],['Kedudukan','Dinding sisi sinki, 275 mm dari dinding grid C; 1350 mm dari lantai bilik air (640 di atas kaunter, D2003 B-B)']]},
+  TH2:{t:'TH2 · Gelang tuala (Bilik air 1)',ref:'D2001 · D2002 · D2003',rows:[['Model','Johnson Suisse WBBA100268CP Trendy towel ring 20 cm'],['Kedudukan','Dinding sisi sinki, 275 mm dari dinding grid C; braket 1350 mm dari lantai bilik air (640 di atas kaunter, D2003 B-B); gelang Ø ≈ 210 tergantung di bawah braket, pusatnya ≈ 1255']]},
   TH3:{t:'TH3 · Penyangkut jubah berkembar (Bilik air 2 & 3)',ref:'D2001 · D2005 · D2007',rows:[['Model','Sericite A70035 stainless steel double robe hook'],['Kedudukan','725 mm dari dinding belakang; 1600 mm dari lantai bilik air (D2006)']]},
   LEDGE:{t:'Tembok rendah belakang WC (Bilik air 2)',ref:'D2005 · D2006 · M1002',rows:[['Saiz','125 mm dari muka kemasan dinding grid C × 900 mm tinggi, selebar bilik'],['Fungsi','WC 2 bersandar padanya']]},
   WT1:{t:'WT1 · Pili dinding (Bilik air 1)',ref:'D2001 · D2002 · D2003',rows:[['Model','Johnson Suisse WBFA300769CP Ferla-N single lever ½" bib tap'],['Kedudukan','Dinding pintu, 875 mm dari dinding pancuran; 600 mm dari lantai bilik air']]},
@@ -262,7 +266,20 @@ const RF={x0:-.8, x1:15.8, y0:-.8, y1:8.6, ridge:6.36, pitch:Math.PI/6, gx:17.0,
 
 /* ================= Kemasan dinding bilik air (D1001–D1004) ================= */
 /* kit: sisi dinding berjubin Kit Kat ('y1' = sisi y kecil, 'y2' = sisi y besar, 'x1', 'x2'); kz = tinggi mula dari lantai */
-const WTILE={ba1:{kit:['y1','y2'],kz:.9}, ba2:{}, ba3:{}};
+/* v4: o = titik mula sambungan tegak jubin dinding [x,y] yang diukur daripada D1002, D1003, D1004 (modul 600; Kit Kat 300) */
+const WTILE={ba1:{kit:['y1','y2'],kz:.9,o:[9.525,.5]}, ba2:{o:[6.3,.525]}, ba3:{o:[.525,4.5]}};
+/* v4: injap dan titik paip yang berjadual dalam D2001 [jenis, x, y, aras dari tanah, arah, lokasi, sumber aras].
+   Kedudukan daripada dimensi D2002–D2008 dan simbol D2012; aras bertanda ≈ tidak didimensikan dalam lukisan (anggaran). IV2 bekalan utama tidak dilukis kedudukannya. */
+const INJAP=[
+  ['AV',9.474,.1,BASE+.45,'y+','Bilik Air 1: tandas WC1','450 dari lantai bilik air (D2004 C-C)'],['IV1',9.474,.1,BASE+.85,'y+','Bilik Air 1','850 dari lantai bilik air (D2004 C-C)'],
+  ['AV',10.649,.1,BASE+.5,'y+','Bilik Air 1: sinki B1','500 dari lantai bilik air (D2004 C-C)'],['TP',9.4,1.499,BASE+1.2,'x+','Bilik Air 1: bekalan air sejuk untuk pemanas air','1200 dari lantai bilik air (D2003 A-A; nota D2012 menulis "1200 from FFL")'],
+  ['AV',6.249,.235,BASE+.45,'y+','Bilik Air 2: tandas WC2, pada muka birai','450 dari lantai bilik air (D2006 C-C)'],['IV1',6.25,.235,BASE+.85,'y+','Bilik Air 2','850 dari lantai bilik air (D2006 C-C)'],
+  ['AV',7.1,1.375,BASE+.5,'x-','Bilik Air 2: besen B2','500 dari lantai bilik air (D2006 B-B)'],
+  ['AV',.1,4.9,BASE+1.35,'x+','Bilik Air 3: tangki simbah','1275 di atas pelantar (D2007 A-A)'],['IV1',.1,4.9,BASE+.43,'x+','Bilik Air 3','≈ 430 dari lantai bawah (simbol D2007 A-A, tiada dimensi)'],
+  ['AV',1.525,4.0,BASE+.5,'y+','Bilik Air 3: besen B2','500 dari lantai bilik air (D2008); kedudukan ikut pelan D2007'],
+  ['AV',3.45,7.725,FFL+.5,'y-','Dapur: sinki KS, di bawah pili KWT','≈ aras tidak dinyatakan (D2012)'],['IV1',1.426,7.725,BASE+.85,'y-','Yard: paip pili YWT','≈ aras tidak dinyatakan (D2012)'],
+  ['IV2',1.275,8.925,.15,'y+','Pili luar OWT 1','≈ aras tidak dinyatakan (D2012)'],['IV2',14.624,8.925,.15,'y+','Pili luar OWT 2','≈ aras tidak dinyatakan (D2012)'],['IV2',15.674,-1.124,.15,'y-','Pili luar OWT 3','≈ aras tidak dinyatakan (D2012)']
+];
 
 /* ================= Paip udara VP (M1001, M1002) ================= */
 const VPIPE=[{n:'VP1',x:9.30,y:-.15},{n:'VP2',x:6.0,y:-.15},{n:'VP3',x:-.15,y:3.9}]; // v4: pusat paip 75 mm dari muka dinding (M1005 E2/E3/E4, D5001)
@@ -523,12 +540,12 @@ const LEMBARAN=[
   {no:'D2002',t:'Bilik Air 1 — pelan',hlm:'27',skala:'1:25',bilik:'ba1',baca:'Pelan Bilik Air 1 dengan rantai dimensi paksi setiap kelengkapan dari muka kemasan dinding: WC 350, bidet +275, besen & cermin +475. Penanda A–D menunjuk elevation pada D2003 dan D2004.'},
   {no:'D2003',t:'Bilik Air 1 — elevation A-A & B-B',hlm:'28',skala:'1:25',bilik:'ba1',baca:'Dinding dilihat dari dalam bilik. Angka menegak ialah tinggi dari lantai bilik air: tepi besen 850, pembancuh pancuran 1000, siling 2400.'},
   {no:'D2004',t:'Bilik Air 1 — elevation C-C & D-D',hlm:'29',skala:'1:25',bilik:'ba1',baca:'Dua dinding lagi Bilik Air 1: tingkap W3 dengan ambang kuarza, cermin bujur menegak 500 × 900 dan aksesori tuala.'},
-  {no:'D2005',t:'Bilik Air 2 — pelan & elevation',hlm:'30',skala:'1:25',bilik:'ba2',baca:'Bilik Air 2: WC di atas birai (ledge) 150 mm di dinding grid C, besen dinding dan pancuran. Tinggi diukur dari lantai bilik air.'},
+  {no:'D2005',t:'Bilik Air 2 — pelan & elevation',hlm:'30',skala:'1:25',bilik:'ba2',baca:'Bilik Air 2: birai (ledge) 900 tinggi di dinding grid C, mukanya 125 mm dari muka kemasan; WC2 berdiri di lantai di hadapan birai; besen dinding dan pancuran. Tinggi diukur dari lantai bilik air.'},
   {no:'D2006',t:'Bilik Air 2 — elevation',hlm:'31',skala:'1:25',bilik:'ba2',baca:'Baki elevation Bilik Air 2 dengan aras siling 2400 dan tingkap W3.'},
   {no:'D2007',t:'Bilik Air 3 — pelan & elevation',hlm:'32',skala:'1:25',bilik:'ba3',baca:'Bilik Air 3: tandas cangkung di atas pelantar +75 mm, tangki simbah di dinding, besen kecil dan pancuran.'},
   {no:'D2008',t:'Bilik Air 3 — elevation',hlm:'33',skala:'1:25',bilik:'ba3',baca:'Baki elevation Bilik Air 3 dengan tingkap tinggi W4.'},
   {no:'D2009',t:'Susun atur kalis air',hlm:'34',skala:'1:75',view:'atas',lapis:{roof:false,ceil:false,furn:false},
-   baca:'Kawasan berlorek ialah lantai yang disapu membran kalis air: tiga bilik air, yard, lanai dan balkoni. Membran naik ke dinding (lihat D2010).',tiada:'Membran kalis air berada di bawah jubin dan tidak dimodelkan. Kawasannya = lantai basah (+450).'},
+   baca:'Kawasan berlorek ialah lantai yang disapu membran kalis air: tiga bilik air, yard, seluruh dapur, lanai dan balkoni. Membran naik 300 mm ke dinding (1800 mm di dinding pancuran), termasuk zon percikan di belakang sinki dapur dan mesin basuh (lihat D2010).',tiada:'Membran kalis air berada di bawah jubin dan tidak dimodelkan.'},
   {no:'D2010',t:'Butiran kalis air',hlm:'35',skala:'1:5',view:'3d',baca:'Keratan besar pada pertemuan lantai–dinding: screed bercerun 1:80 ke perangkap lantai, 2 lapis membran simen fleksibel, naik 300 mm di dinding (1800 mm di kawasan pancuran).',tiada:'Butiran binaan di bawah jubin; tidak dimodelkan.'},
   {no:'D2011',t:'Susun atur sanitari & pembetungan',hlm:'36',skala:'1:75',view:'atas',lapis:{roof:false,ceil:false,land:true},
    baca:'Garis paip sisa dari setiap WC, besen dan perangkap lantai ke kebuk pemeriksaan (IC 1–5), kemudian ke tangki septik (IST) dan lubang serapan (SP). VP = paip udara yang naik menembusi bumbung.'},
@@ -581,7 +598,7 @@ const KERJA=[
   {id:'bumbung',n:'Bumbung',ket:'Jubin bumbung, rabung, fascia, sofit cucur, gable lanai dan bolong udara.',k:['ROOF','GABLE'],lapis:{roof:true}},
   {id:'bukaan',n:'Pintu & tingkap',ket:'Setiap pintu dan tingkap ikut jadual D3001 dan D3002, kelubung (shroud) dan ambang tingkap luar.',k:['MD1','D1','D2','D3','GD1','GD2','W1','W2','W3','W4','W5','W6','SHROUD','SILL']},
   {id:'kemasan',n:'Kemasan',ket:'Lantai, jubin dinding bilik air, skirting, siling dan pelmet, ambang batu dan kayu, jalur peralihan. Siling disembunyikan supaya lantai kelihatan dari atas: ketik baris siling dalam senarai, atau hidupkan Siling dalam tab Lapisan.',k:['TILEW','KITKAT','SKIRT','THRES','TSTRIP','SILLQ','SILLW','CEIL','CEILMR','SOFFIT','PELMET']},
-  {id:'sanitari',n:'Sanitari & paip',ket:'Kelengkapan bilik air, sinki dapur kontrak (KS), perangkap lantai, paip udara, kebuk pemeriksaan, tangki dan pili luar.',k:['WC1','WC2','SQ','B1','B2','KS','SHW1','SHW2','HB','WTHS','WT1','FT1','FT2','TH1','TH2','TH3','MR','VP']},
+  {id:'sanitari',n:'Sanitari & paip',ket:'Kelengkapan bilik air, sinki dapur kontrak (KS), perangkap lantai, paip udara, kebuk pemeriksaan, tangki dan pili luar.',k:['WC1','WC2','SQ','B1','B2','KS','SHW1','SHW2','HB','WTHS','WT1','FT1','FT2','TH1','TH2','TH3','MR','VP','AV','IV1','IV2','TP']},
   {id:'elektrik',n:'Elektrik & A/C',ket:'Papan agihan, lampu, kipas, soket, suis, titik A/C dan pemanas air, unit penghawa dingin.',k:['DB','DL','CL','LED','TRACK','SPOT','PEND','PENDL','WL','STEPL','FAN','WFAN','SOKET','SOKETW','SUIS','SUISDP','TITIKAC','TITIKWH','AC','ACL']},
   {id:'besi',n:'Kerja besi',ket:'Pagar besi yard, lanai dan balkoni: tiang, rel atas, bar isian dan tapak plat.',k:['RAIL']},
   {id:'luar',n:'Kerja luar',ket:'Apron, longkang U keliling, laluan, papak turapan, paip air ribut, sump, garisan anjakan dan sempadan lot.',k:['APRON','DRAIN','PATH','PAVE','PORCH','PONDOK','SWPIPE','SETBACK','LOT'],lapis:{roof:true}}

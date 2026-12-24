@@ -243,7 +243,7 @@ const tileG=new THREE.Group(); house.add(tileG);
       for(const o of (ops||[])){ const s=a0+o.c-o.w/2, e=a0+o.c+o.w/2; if(e>lo&&s<hi) out.push([s,e,FFL+o.sill,FFL+o.sill+o.h]); } }
     return out.sort((p,q)=>p[0]-q[0]); };
   for(const id in WTILE){
-    const rm=ROOMS.find(r=>r.id===id), [x1,y1,x2,y2]=rm.r[0], cfg=WTILE[id], z0=rm.lv, zc=rm.ch;
+    const rm=ROOMS.find(r=>r.id===id), [x1,y1,x2,y2]=rm.r[0], cfg=WTILE[id], z0=rm.lv, zc=rm.ch, asal=cfg.o||[0,0]; /* v4: titik mula sambungan tegak (D1002–D1004) */
     const sides={y1:[true,y1,x1,x2,1],y2:[true,y2,x1,x2,-1],x1:[false,x1,y1,y2,1],x2:[false,x2,y1,y2,-1]};
     for(const k in sides){
       const [horiz,f,lo0,hi0,inward]=sides[k], lo=lo0+T/2, hi=hi0-T/2, face=f+inward*(T/2+.004);
@@ -254,7 +254,8 @@ const tileG=new THREE.Group(); house.add(tileG);
         const bands=kit&&za<kz&&zb>kz?[[za,kz],[kz,zb]]:[[za,zb]];
         for(const [p,q] of bands){ const isKit=kit&&p>=kz-1e-6, W=isKit?WFIN.kit:WFIN.trav;
           const P=(s,z)=>horiz?[s,z,face]:[face,z,s];
-          quad(g,[P(a,p),P(b,p),P(b,q),P(a,q)],[[a/W.pw,(p-z0)/W.ph],[b/W.pw,(p-z0)/W.ph],[b/W.pw,(q-z0)/W.ph],[a/W.pw,(q-z0)/W.ph]],isKit?M.kitkat:M.tileW,false); }
+          const u0=horiz?asal[0]:asal[1];
+          quad(g,[P(a,p),P(b,p),P(b,q),P(a,q)],[[(a-u0)/W.pw,(p-z0)/W.ph],[(b-u0)/W.pw,(p-z0)/W.ph],[(b-u0)/W.pw,(q-z0)/W.ph],[(a-u0)/W.pw,(q-z0)/W.ph]],isKit?M.kitkat:M.tileW,false); }
       };
       let cur=lo;
       for(const [s,e,zs,zh] of holesOn(horiz,f,lo,hi)){ const S=Math.max(s,lo), E=Math.min(e,hi);
@@ -606,7 +607,7 @@ const ksG=tagged(san,'KS');
 function wc(px,py,face,info,close){ const g=item(san,px,py,.45,face,info);
   const ped=cyl(g,.14,.12,.38,M.porcelain,.38,.19,0,24); ped.scale.set(1.35,1,1);
   const bowl=cyl(g,.2,.17,.06,M.porcelain,.4,.41,0,28); bowl.scale.set(1.3,1,1);
-  bx(g,.2,close?.42:.3,.4,M.porcelain,.11,close?.62:.55,0); return g; }
+  bx(g,.2,close?.42:.3,.4,M.porcelain,.11,close?.518:.578,0); return g; } /* v4: atas tangki 728 dari lantai bilik air (D2003 A-A, D2006) */
 function wallBasin(px,py,face,info){ const g=item(san,px,py,.45,face,info); // B2 345 × 305 × 125, tepi atas 850 dari lantai bilik air (D2005, D2008)
   bx(g,.305,.125,.345,M.porcelain,.1525,.7875,0); cyl(g,.012,.012,.12,M.chrome,.06,.91,0,8); cyl(g,.02,.02,.3,M.chrome,.12,.575,0,10); return g; }
 /* Pancuran: pembancuh / tuil 1000; SHW1 rel gelangsar hingga 1800; SHW2 lengan pancuran 2100 (D2003, D2004, D2005, D2007) */
@@ -614,7 +615,8 @@ function shower(px,py,face,info,bar){ const g=item(san,px,py,.45,face,info);
   bx(g,.05,.16,.1,M.chrome,.03,1.0,0);
   if(bar){ cyl(g,.012,.012,.8,M.chrome,.04,1.4,0,8); } else { bx(g,.15,.02,.02,M.chrome,.08,2.1,0); }
   const hd=cyl(g,.1,.1,.02,M.chrome,bar?.12:.16,bar?1.69:2.08,0,20); if(bar) hd.rotation.z=.4; return g; }
-function wths(px,py,face){ const g=item(san,px,py,.45,face,'WTHS'); bx(g,.06,.1,.1,M.chrome,.03,.65,0); cyl(g,.015,.015,.2,M.chrome,.06,.8,.1,8); return g; } // pili 650, pemegang semburan 100 di sisi
+function wths(px,py,face,sisi){ const g=item(san,px,py,.45,face,'WTHS'), dz=(sisi||1)*.1; bx(g,.06,.1,.1,M.chrome,.03,.65,0); /* v4: pili 650; pemegang semburan 100 di sisi tandas pada aras pili, hos tergantung hingga ≈ 300 (D2005, D2007) */
+  bx(g,.035,.09,.03,M.chrome,.02,.665,dz); cyl(g,.012,.012,.1,M.chrome,.05,.67,dz,8).rotation.z=Math.PI/2.6; cyl(g,.005,.005,.36,M.chrome,.03,.48,dz,6); return g; }
 // Bilik air 1 (D2002–D2004): paksi WC 350 dari muka kemasan dinding grid 9.3; HB +275; sinki & cermin +475
 wc(9.75,.075,'y+','WC1',false);
 (function(){ const hb=item(san,10.025,.075,.45,'y+','HB'); bx(hb,.04,.1,.06,M.chrome,.02,.55,0); cyl(hb,.015,.015,.15,M.chrome,.04,.48,0,8); })();
@@ -630,21 +632,26 @@ shower(9.375,1.25,'x+','SHW1',true);
 (function(){ const g=tagged(san,'LEDGE'); boxPlan(6.075,.075,7.125,.225,.45,.45+.9,M.tileW,g); boxPlan(6.075,.075,7.125,.235,.45+.9,.45+.92,M.tileCounter,g); })();
 wc(6.6,.225,'y+','WC2',true); wallBasin(7.125,1.275,'x-','B2'); shower(6.075,1.26,'x+','SHW2',false);
 (function(){ const g=tagged(san,'FT2'); boxPlan(6.1,.998,6.23,1.125,.45,.456,M.steel,g,false); })();
-wths(7.125,.95,'x-');
+wths(7.125,.95,'x-',-1);
 // Bilik air 3 (D2007, D2008): zon cangkung di atas pelantar +75, lebar 800 dari dinding grid 1, hidung tangga bulat
 (function(){ const g=tagged(san,'PELANTAR'); boxPlan(.075,3.975,.8625,5.025,.45,.525,M.tileW,g);
   const n=new THREE.Mesh(new THREE.CylinderGeometry(.0375,.0375,1.05,12),M.nose||M.tileCounter); n.rotation.x=Math.PI/2; n.position.set(.8625,.4875,-4.5); n.castShadow=true; g.add(n); })();
 (function(){ const g=item(san,.075,4.5,.525,'x+','SQ');
-  const p=bx(g,.55,.03,.42,M.porcelain,.42,.015,0); const h=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.031,20),M.black); h.scale.set(1.5,1,.9); h.position.set(.45,.016,0); g.add(h);
+  const p=bx(g,.54,.03,.39,M.porcelain,.445,.015,0); /* v4: blok pelan 540 × 390, 150 dari muka kemasan grid 1 (D2007) */ const h=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.031,20),M.black); h.scale.set(1.5,1,.9); h.position.set(.45,.016,0); g.add(h);
   bx(g,.18,.33,.495,M.porcelain,.09,1.31,0); cyl(g,.015,.015,1.145,M.porcelain,.1,.5725,.12,8); })(); // tangki simbah: bawah 1145 dari pelantar (1220 dari lantai), ≈495 × 330 × 180
 wallBasin(1.425,3.975,'y+','B2');
-wths(1.125,3.975,'y+');
+wths(1.125,3.975,'y+',-1);
 shower(1.275,5.025,'y-','SHW2',false);
 (function(){ const g=tagged(san,'FT2'); boxPlan(.9,4.875,1.03,5.0,.45,.456,M.steel,g,false); })();
 /* Aksesori (D2001–D2008): TH1 cangkuk 1500, TH2 gelang tuala 1350, TH3 cangkuk 1600, WT1 600 dari lantai bilik air */
 function hook(px,py,face,h,info){ const g=item(san,px,py,.45+h,face,info); bx(g,.02,.06,.03,M.chrome,.01,0,0); for(const dz of [-.025,.025]) bx(g,.05,.012,.012,M.chrome,.03,.01,dz); return g; }
 hook(10.5,1.725,'y-',1.5,'TH1'); hook(6.075,.825,'x+',1.6,'TH3'); hook(.825,5.025,'y-',1.6,'TH3');
-(function(){ const g=item(san,10.875,.35,.45+1.35,'x-','TH2'); bx(g,.02,.05,.03,M.chrome,.01,.08,0); const r=new THREE.Mesh(new THREE.TorusGeometry(.1,.008,8,32),M.chrome); r.rotation.y=Math.PI/2; r.position.set(.035,-.02,0); g.add(r); })();
+(function(){ const g=item(san,10.875,.35,.45+1.35,'x-','TH2'); bx(g,.02,.05,.03,M.chrome,.01,0,0); const r=new THREE.Mesh(new THREE.TorusGeometry(.1,.008,8,32),M.chrome); r.rotation.y=Math.PI/2; r.position.set(.035,-.095,0); g.add(r); })(); /* v4: braket 1350, pusat gelang ≈ 1255 (D2003 B-B) */
+/* v4: injap AV / IV1 / IV2 dan titik TP (D2001, D2002–D2008, D2012) */
+for(const [j,x,y,z,face,di,aras] of INJAP){ const g=item(san,x,y,z,face,j); g.userData.butir=di+' · aras: '+aras;
+  if(j==='AV'){ cyl(g,.014,.014,.04,M.chrome,.02,0,0,10).rotation.z=Math.PI/2; bx(g,.02,.02,.035,M.chrome,.045,0,0); cyl(g,.005,.005,.12,M.chrome,.045,.06,0,6); }
+  else if(j==='TP'){ cyl(g,.03,.03,.006,M.chrome,.003,0,0,16).rotation.z=Math.PI/2; cyl(g,.012,.012,.03,M.metal,.018,0,0,8).rotation.z=Math.PI/2; }
+  else { cyl(g,.035,.035,.008,M.chrome,.004,0,0,18).rotation.z=Math.PI/2; cyl(g,.012,.012,.04,M.chrome,.025,0,0,8).rotation.z=Math.PI/2; bx(g,.012,.014,.06,j==='IV2'?M.black:M.chrome,.05,0,0); } }
 (function(){ const g=item(san,10.275,1.725,.45+.6,'y-','WT1'); bx(g,.03,.06,.06,M.chrome,.015,0,0); bx(g,.1,.025,.025,M.chrome,.06,-.01,0); bx(g,.025,.03,.025,M.chrome,.1,-.03,0); })();
 
 

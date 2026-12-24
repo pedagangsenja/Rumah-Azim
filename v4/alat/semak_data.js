@@ -3,7 +3,7 @@
 // dan tepi bilik yang terbuka (hanya tepi yang memang terbuka dalam lukisan dibenarkan).
 'use strict';
 const fs=require('fs'), path=require('path');
-const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T,KERJA,KERJA_LUAR_SKOP,KERJA_IKUT_BILIK,KERJA_TANPA_BIL,UTIL_KUMPULAN,TUNGGU,SKIRT_BILIK,KIPAS_EF,SPOT_JENIS,PAGAR_DI,TANGGA_DI,WARNA,barPagar,RF,VPIPE,PATHS,DRAIN,LONGKANG,TUTUP_LONGKANG,JALUR_EC03,PORCH,PONDOK};';
+const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T,KERJA,KERJA_LUAR_SKOP,KERJA_IKUT_BILIK,KERJA_TANPA_BIL,UTIL_KUMPULAN,TUNGGU,SKIRT_BILIK,KIPAS_EF,SPOT_JENIS,PAGAR_DI,TANGGA_DI,WARNA,barPagar,RF,VPIPE,PATHS,DRAIN,LONGKANG,TUTUP_LONGKANG,JALUR_EC03,PORCH,PONDOK,INJAP,WTILE};';
 const m=new module.constructor(); m._compile(src,'data.js'); const D=m.exports;
 let bad=0; const fail=s=>{ bad++; console.log('GAGAL:',s); };
 
@@ -142,6 +142,8 @@ for(const id of ['A-A','B-B','1-1','1-2','1-3','2-1']) if(!D.KERATAN.some(q=>q.i
   for(const no of ['M1005-A','M1005-B','M1006-A','M1006-B','M1006-C','M1006-D','M1006-E','M1006-F']) if(!D.LEMBARAN.some(L=>L.no===no)) fail('LEMBARAN tiada '+no+' (nombor blok tajuk)');
   for(const r of D.ROOMS) if(!Array.isArray(r.j)||r.j.length!==2) fail('ROOMS '+r.id+': tiada titik sambungan jubin j (D1006)');
   if(D.ROOMS.find(r=>r.id==='makan').j.join()!==D.ROOMS.find(r=>r.id==='tamu').j.join()) fail('makan dan tamu mesti berkongsi satu corak jubin (D1006)');
+  { const n=j=>D.INJAP.filter(q=>q[0]===j).length; if(n('AV')!==7||n('IV1')!==4||n('IV2')!==3||n('TP')!==1) fail('INJAP: dijangka AV 7, IV1 4, IV2 3 (+ bekalan utama tidak dilukis), TP 1 (D2001)'); }
+  for(const id of ['ba1','ba2','ba3']) if(!D.WTILE[id]||!D.WTILE[id].o) fail('WTILE '+id+': tiada titik mula jubin dinding (D1002–D1004)');
   if(!dekat(D.TYPES.W5.fw,.025)||!dekat(D.TYPES.GD1.tr[0],2.088)) fail('TYPES: W5 jamb 25, GD1 kepala pintu 2051–2125 (D3001, D3002)');
 }
 console.log(bad?`${bad} semakan gagal`:'Semua semakan data lulus');
