@@ -19,6 +19,7 @@
   <div class="modes" role="group" aria-label="Mod paparan">
     <button type="button" class="mode" data-mode="3d" aria-pressed="true">Model 3D</button>
     <button type="button" class="mode" data-mode="galeri" aria-pressed="false">Galeri</button>
+    <button type="button" class="mode" data-mode="pano" aria-pressed="false">360°</button>
   </div>
 </header>
 
@@ -30,8 +31,18 @@
   </div>
   <div class="g-foot">
     <div class="g-cap"><div><div class="eyebrow" id="gMeta"></div><h2 id="gT"></h2></div><span class="g-count" id="gCount"></span></div>
+    <div class="chips g-kat" id="gKat" role="group" aria-label="Kategori gambar"></div>
     <div class="g-thumbs" id="gThumbs"></div>
-    <p class="g-note">Render Blender Cycles daripada model v4 yang sama (warna D1007/D1009, perabot M1004). Ukuran ikut lukisan; tekstur bahan, perabot lepas dan landskap ialah ilustrasi.</p>
+    <p class="g-note">Render Blender Cycles daripada model v4 yang sama (warna D1007/D1009, perabot M1004). Ukuran ikut lukisan; tekstur bahan, perabot lepas dan landskap ialah ilustrasi. Untuk kerja binaan, lukisan arkitek tetap menjadi rujukan.</p>
+  </div>
+</section>
+
+<section id="pano" class="ov" hidden aria-label="Lawatan 360 darjah">
+  <canvas id="pc" aria-label="Panorama 360 darjah"></canvas>
+  <div class="p-load" id="pLoad">Memuatkan panorama…</div>
+  <div class="g-foot p-foot">
+    <div class="chips" id="pChips" role="group" aria-label="Lokasi panorama"></div>
+    <p class="g-note">Seret untuk memandang sekeliling. Cubit atau tatal untuk zum.</p>
   </div>
 </section>
 

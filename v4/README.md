@@ -1,37 +1,34 @@
-# Banglo Azim 3D — v3 (set tender DEC2026, diaudit halaman demi halaman)
+# Banglo Azim 3D — v4 (set tender DEC2026, audit kedua, untuk kontraktor)
 
-Model 3D ketiga. Dibina daripada set lukisan tender AZR DEC2026 yang sama dengan v2 (M1001–M1008, D1001–D9004), tetapi setiap satu daripada 65 halaman disemak semula dengan ukuran vektor dan semua perbezaan dibetulkan. v1 (akar repo) dan v2 (`v2/`) tidak diubah.
+Model 3D keempat. Set lukisan sama dengan v2 dan v3 (tender AZR DEC2026: M1001–M1008, D1001–D9004, 65 halaman). v3 diaudit sekali lagi dengan menindih setiap lembaran di atas paparan ortografik model, kemudian dibetulkan dan ditambah paparan untuk kontraktor. v1 (akar repo), v2 (`v2/`) dan v3 (`v3/`) tidak diubah.
 
-- Buka: `v3/index.html` (GitHub Pages: `…/Rumah-Azim/v3/`).
-- Senarai penuh dapatan audit dan percanggahan lukisan: [`AUDIT.md`](AUDIT.md).
-- Semakan data: `node v3/alat/semak_data.js`.
-- **Galeri**: 9 render Blender Cycles v3 dalam `render/` (dijana semula selepas pembetulan). Tiada 360° dan tiada gaya kemasan; warna ikut D1007/D1009.
+- Buka: `v4/index.html` (GitHub Pages: `…/Rumah-Azim/v4/`).
+- Dapatan audit, pembetulan dan percanggahan lukisan: [`AUDIT.md`](AUDIT.md).
+- Semakan data: `node v4/alat/semak_data.js`.
+- **Model ini alat bantu membaca lukisan, bukan lukisan pembinaan.** Jika model dan lukisan berbeza, lukisan arkitek yang betul.
 
-## Alat membaca lukisan (tab Lukisan)
+## Untuk kontraktor
 
-Empat alat ini ditambah supaya lukisan 2D boleh difahami terus pada model:
+1. **Tab Kerja.** Pilih jenis kerja (struktur dan dinding, bumbung, pintu dan tingkap, kemasan, sanitari dan paip, elektrik dan A/C, kerja besi, kerja luar). Objek kerja itu kekal terang dan boleh diketik; yang lain dipudarkan. Setiap kerja menyenaraikan lembaran rujukannya.
+2. **Tab Bilik.** Kad setiap bilik: luas (M1003), aras lantai dan siling, kemasan lantai, dinding dan siling, pintu dan tingkap, kelengkapan sanitari, titik elektrik.
+3. **Tab Lukisan.** Navigator lembaran (setiap halaman PDF 2–65), potongan keratan A-A, B-B, 1-1, 1-2, 1-3, 2-1, dimensi lukisan (grid 1–7, A–C, titik setting out) dan pita ukur.
+4. **Ketik mana-mana objek** untuk kad maklumat: jenis, saiz, kod produk dan nombor lukisan. Jika objek itu terlibat dalam percanggahan antara lembaran, kad memaparkan baris **Menunggu arkitek** dengan dua bacaan dan pilihan sementara model.
+5. **Galeri dan 360°.** Render Blender Cycles: luar, setiap bilik, bilik air dan yard, empat tampak ortografik (nama ikut M1005), aksonometri tanpa bumbung, dan lawatan 360°.
 
-1. **Navigator lembaran.** Pilih mana-mana lembaran (M1001 … D9004). Model beralih ke paparan yang sepadan (pelan dari atas, elevation, keratan, atau bilik air dengan dinding dipotong), satu perenggan menerangkan cara membaca lembaran itu, dan setiap objek yang dirujuk oleh lembaran itu diserlahkan dengan kotak kuning. Ketik nama objek untuk terbang kepadanya; ketik lagi untuk objek seterusnya daripada jenis yang sama.
-2. **Potongan keratan.** Butang A-A, B-B, 1-1, 1-2, 1-3 dan 2-1 memotong model pada garis potong sebenar M1002 dan memandangnya tegak lurus seperti lukisan M1006. Bahagian yang terpotong diwarnakan gelap, dan garis aras (tanah, FFL, siling, rasuk, rabung) dilukis pada satah potong. Gelangsar mengalih satah potong; "Pelan @ 1200" memotong mendatar seperti pelan lantai.
-3. **Dimensi lukisan.** Memaparkan garis grid 1–6 dan A–C, rantai dimensi grid, saiz bersih setiap bilik, label setiap bukaan (jenis, lebar × tinggi, tinggi ambang) dan aras.
-4. **Pita ukur.** Ketik dua titik pada model. Alat melekat pada bucu terdekat dan memberi jarak, beza sepanjang grid 1→6, beza sepanjang grid C→A dan beza tinggi, dalam milimeter.
+Kod: `js/kontraktor.js` (tab Kerja, tab Bilik, baris Menunggu arkitek). Data: `KERJA`, `KERJA_TANPA_BIL`, `TUNGGU` dalam `js/data.js`.
 
-Data alat berada dalam `js/data.js` (`GRID`, `ARAS`, `KERATAN`, `LEMBARAN`, `KUMPULAN`); kod dalam `js/lukisan.js`. Padanan objek ↔ lembaran datang daripada medan `ref` setiap entri `INFO`.
+## Perubahan berbanding v3
 
-## Perubahan berbanding v2
+Senarai penuh dengan lembaran rujukan: [`AUDIT.md`](AUDIT.md), bahagian 2A. Dinding, bukaan, aras, tiang dan rasuk v3 didapati betul (≤ 10 mm); pembetulan v4 ialah butiran dan kerja luar.
 
-Ringkasan; senarai penuh dengan bukti ada dalam [`AUDIT.md`](AUDIT.md).
-
-- **Bukaan teranjak 75 mm dalam v2**: GD1, MD1, W6 dan W2 kedua ruang tamu. Rantai dimensi M1003 bermula dari muka dinding, bukan dari grid. Empat pintu lain dialih 25 mm ke muka dinding.
-- **Pintu**: daun 800 mm (MD1 900 mm) dalam bingkai 50 mm, rata dengan muka dinding sisi buka; ketiga-tiga pintu lipat D3 kini melipat ke dalam bilik air; GD2 3 petak kaca; ambang granit hitam.
-- **Tingkap**: kelubung (shroud) aluminium 150 mm pada W1 dan W2; ambang kuarza W3 dan pelapik kayu W5 ikut D3006/D3007.
-- **Struktur**: tiang 150 × 150 pada grid (tiang teres beralih 100 mm), rasuk teres, muka plinth rata dengan dinding, siling bilik air 50 mm lebih rendah, poket pelmet langsir terbenam.
-- **Pagar & tangga**: tiang bar leper pada kedudukan D6001–D6004 di atas kerb 150 mm, coping lanai, tangga lanai dan yard dialih 75 mm, stepnose jubin 75 mm, papak balkoni dan kanopi 3450 mm.
-- **Bumbung**: ≈ 40 mm lebih rendah, fascia 200 mm terundur 75 mm, lurah 375 mm, paip udara 600 mm di atas bumbung.
-- **Bilik air**: semua kelengkapan dialih ke paksi dan tinggi D2002–D2008; langkan Bilik Air 2; pelantar tandas cangkung Bilik Air 3; kaunter Bilik Air 1 diturunkan 190 mm.
-- **Elektrik**: 21 soket, 22 suis, 8 kotak sambungan, 2 kipas dinding dan 2 lampu trek ditambah; saiz kipas ikut model; unit A/C ikut D9003/D9004.
-- **Kemasan**: jubin Travertine/Orche susun lurus, arah jubin lanai dan Bilik Air 3, warna tekstur ikut sampel D1001, skop EC02.
-- **Tapak**: sempadan lot, garis anjakan, apron dan longkang teres, OWT, IST, papak tangki, kebuk injap.
+- **Kerja luar**: longkang U terbenam (lebar bersih 300, dasar ≈ −200), 10 penutup di sisi teres, laluan menutup longkang, IST Ø1 500 dengan papak asas, dulang pili luar 600 × 600 dengan FT5, sampul garis anjakan, tapak pondok sedia ada, titik setting out.
+- **Bumbung dan tampak**: fascia 200 pada +3.625, cucur 280, bolong gable 300 × 450, penutup rabung bersudut, kowl paip udara, rasuk hadapan teres 450, plinth EC03 hingga FFL.
+- **Pintu dan tingkap**: pembahagian GD1, bingkai W5 25 mm, ambang luar rata dengan muka dinding, kepala pintu GD2, jalur peralihan.
+- **Pagar**: bar pada modul 100 dari tiang (bilangan bar ikut D6001–D6004).
+- **Kemasan**: sambungan jubin lantai dan dinding bermula dari titik mula D1002–D1006.
+- **Sanitari**: 15 injap dan titik bekalan (AV, IV1, IV2, TP); pemegang semburan di sisi tandas; kod produk lengkap.
+- **Elektrik**: kotak sambungan A/C, orientasi lampu trek, lampu siling terbenam.
+- **Arah**: anak panah utara = utara lukisan (+x); utara sebenar ≈ 8.9° ke arah +y, digunakan untuk matahari sahaja.
 
 ## Perabot
 
@@ -43,32 +40,41 @@ Ringkasan; senarai penuh dengan bukti ada dalam [`AUDIT.md`](AUDIT.md).
 
 ## Render
 
-- Dijana daripada model web v3 yang sama: `alat/render/eksport.js` (GLB adegan three.js, termasuk perabot Blender) → `alat/render/adegan.py` (adegan Cycles: bahan prosedural, rumput & daun, langit, lampu, kamera) → `alat/render/render.py <syot>` (Blender sebagai modul Python `bpy`). Disalin daripada `alat/render/` v1 dan disesuaikan: tiada gaya/langsir, rumput hanya pada laman rumput sebenar, kamera v2.
-- Pegun 1600 × 900, matahari Kangar 23 Okt 2026 pada masa dalam kapsyen. Senarai & kapsyen: `RENDERS` dalam `js/data.js`; `alat/semak_data.js` memastikan setiap imej wujud.
-- Jika geometri atau perabot berubah, jana semula: `THREE_PKG=<pakej three@0.128.0> node alat/render/eksport.js`, `python alat/render/adegan.py`, `python alat/render/render.py luar_jalan,luar_pagi,...`, kemudian salin `alat/render/out/*.jpg` ke `render/` dan buat lakaran kecil 320 × 180 dalam `render/kecil/`.
+- 26 gambar pegun dan 6 panorama 360° dalam `render/` (lakaran kecil dalam `render/kecil/`). Senarai, kategori dan kapsyen: `RENDERS`, `RENDER_KAT`, `PANOS` dalam `js/data.js`; `alat/semak_data.js` memastikan setiap imej wujud.
+- Dijana daripada model web v4 yang sama: `alat/render/eksport.js` (GLB adegan three.js, termasuk perabot Blender) → `alat/render/adegan.py` (adegan Cycles: bahan, rumput, langit, lampu, kamera) → `alat/render/render.py <syot>` (Blender sebagai modul Python `bpy`).
+- Pegun 1600 × 900 (tampak grid C dan grid A 1600 × 640), panorama 3072 × 1536. Matahari Kangar 23 Okt 2026 pada masa dalam kapsyen. **Tampak ortografik dan aksonometri memakai bayang 45° persembahan, bukan waktu sebenar**, dan pokok disembunyikan.
+- Pintu D1 (dapur ke yard) ditutup dalam render; pintu lain terbuka seperti dalam model.
+- Jika geometri atau perabot berubah, jana semula: `THREE_PKG=<pakej three@0.128.0> node alat/render/eksport.js`, `python alat/render/adegan.py`, `python alat/render/render.py <syot,…>`, kemudian salin `alat/render/out/*.jpg` ke `render/` dan bina lakaran kecil 320 × 180.
 - Tekstur bahan (lepa, kayu, kain, rumput), perabot lepas dan landskap ialah ilustrasi; ukuran dan warna ikut lukisan.
 
 ## Perkara yang perlu disahkan
 
-Percanggahan antara lembaran (22 perkara, dengan lembaran yang terlibat dan pilihan model) disenaraikan dalam [`AUDIT.md`](AUDIT.md), bahagian 3. Yang paling penting untuk ditanya kepada arkitek sebelum pembinaan:
+**Menunggu jawapan arkitek: 41 percanggahan antara lembaran.** Jadual penuh dengan lembaran yang terlibat dan pilihan sementara model: [`AUDIT.md`](AUDIT.md), bahagian 3 (data: `TUNGGU`). Model tidak diubah bagi perkara ini sehingga arkitek menjawab. Yang paling memberi kesan kepada kos atau kerja tapak:
 
-1. **Sinki dapur**: lukisan paip (M1002, D2001, D2011, D2012) meletakkan sinki dua mangkuk di tempat pelan perabot M1004 meletakkan hob. Model memaparkan susun atur M1004; matikan lapisan Perabot untuk melihat sinki kontrak.
-2. **Tangga lanai**: lebar 1 000 (pelan) lawan 1 050 (D6002); naik 3 × 133 (elevation, keratan) lawan 4 × 100 (D7006/D7007).
-3. **Bumbung hujung grid 6–7**: E4 dan A-A melukis rabung penuh; E1, E2 dan M1004 melukis limas dengan gable rendah. Aras rabung: teks 6 400, keratan ≈ 6.36, elevation 6.27.
-4. **Kipas**: keratan M1006 menunjukkan kipas siling di ruang makan dan tiada di lanai; D9001 sebaliknya.
-5. **Atas peti sejuk**: kabinet (keratan 1-2) lawan unit A/C (D9003).
-6. **Shroud tingkap**: butiran D3005 "tipikal"; model memasangnya pada W1 dan W2 sahaja.
-7. **Pemegang pintu**: 900 (D3001) lawan 1050 (D3004). **Tinggi pagar**: 850 (butiran) lawan 900 (nota).
-8. **Anjakan tapak**: dimensi bertulis "3 000" dan "2 000" tidak sepadan dengan sempadan yang dilukis (3050; 1.50 m).
+1. **Bentuk bumbung di hujung grid 6–7** (#4): E2, E4, keratan A-A dan tampak panjang D1008 melukis rabung penuh; E1, tampak gable D1008, M1004 dan M1001 melukis limas dengan gable rendah. Aras rabung (#5): 6 400 / 6.36 / 6.27.
+2. **Sinki dapur** (#1): lukisan paip meletakkan sinki dua mangkuk di tempat pelan perabot meletakkan hob.
+3. **Tangga lanai dan yard** (#2, #3, #39): lebar 1 000 lawan 1 050; 3 naik × 133 lawan 4 × 100; muka naik dicat atau berjubin.
+4. **Dinding lanai grid 5** (#23): W6 beralih 75 mm antara pelan dan E1; lebar MD1 1 000 lawan 900.
+5. **Tiang pagar** (#28): @ 900 (butiran D6002–D6004) lawan @ ≈ 600 (tampak M1005). **Tinggi pagar** (#17): 850 lawan 900.
+6. **Tingkap W3 bilik air** (#21): ambang 1 200 dari FFL atau dari lantai bilik air (50 mm); unit luar A/C terletak di atasnya.
+7. **Bingkai pintu MD1 / D1** (#24): kayu keras (D3001) lawan logam Econframe (D3004). **Pemegang** (#9, #10): 900 lawan 1 050; kedudukan pemegang tarik.
+8. **Tangki septik** (#36): kedudukan berbeza antara M1001 dan M1002 / M1008; tepi tangki dan papak asas menyentuh atau melepasi garis sempadan.
+9. **Kipas dan A/C** (#6, #7, #32, #33): kipas siling ruang makan / lanai; kabinet atau unit A/C di atas peti sejuk; tebal unit dalam; kedudukan kipas Bilik 1 dan dapur.
+10. **Kuantiti elektrik** (#22, #31): lampu trek, panjang trek dan soket berbeza antara pelan D9001 dan jadual D9002; jenis lampu dinding luar.
+11. **Anjakan bangunan** (#15): dimensi bertulis 3 000 dan 2 000 lawan sempadan yang dilukis (3 050; 1.50 m).
+12. **Bilik Air 3** (#12, #30): lantai turun atau pelantar naik 75 mm; besen dan pili 150 mm berbeza antara pelan dan elevation.
 
 Anggaran dan had lain:
 
-9. **W1 Bilik 1**: E2 tulis 1275; jadual 1200. Model guna 1200. **W5**: E4 tunjuk ambang 900; jadual dan keratan 1000. **W6**: nota tulis 3 panel; lukisan tunjuk 4. **D3**: pelan 750, jadual 900.
-10. **Lampu dinding luar grid 1** (2100 mm dari FFL, D9001) berhampiran unit A/C luar Bilik 4 (D9003/D9004).
-11. **Warna dalam WF01** tiada kod warna; model guna warna EC01. Warna pintu D2 tidak dinyatakan.
-12. Kedudukan soket, suis dan lampu tanpa dimensi bertulis dibaca daripada simbol 1:50 (± 50 mm). Tinggi kipas dinding tidak dinyatakan (≈ 2100, anggaran). Lukisan tulis lampu anak tangga "50 mm dari FFL"; model meletakkannya pada muka sisi anak tangga.
-13. Tinggi sinki dapur kontrak KS tidak dinyatakan (≈ 900, anggaran).
-14. Panjang laluan ("VARIES"), aras laluan, anjung kereta sedia ada, titik lepasan air ribut dan aras invert sump perlu disahkan di tapak. Datum ±0.00 diandaikan (M1007).
-15. Almari gelangsar Bilik 1 (M1004) merentas laluan masuk dari dinding Bilik Air 1; sahkan susun atur.
-16. **TV Bilik 3**: keratan 1-2 tulis 42" tetapi pelan melukis blok 1500 mm. **TV Bilik 1**: saiz tidak dinyatakan. **Kerusi lanai** dan **meja makan 800 mm**: ikut keratan A-A.
-17. Perabot lepas dan kabinet dapur ialah susun atur indikatif M1004 dan di luar skop tender.
+13. **W1 Bilik 1**: E2 tulis 1275; jadual 1200. Model guna 1200. **W5**: E4 tunjuk ambang 900; jadual dan keratan 1000. **W6**: nota tulis 3 panel; lukisan tunjuk 4. **D3**: pelan 750, jadual 900.
+14. **Lampu dinding luar grid 1** (2100 mm dari FFL, D9001) berhampiran unit A/C luar Bilik 4 (D9003/D9004).
+15. **Warna dalam WF01** tiada kod warna; model guna warna EC01. Warna pintu D2 tidak dinyatakan.
+16. Kedudukan soket, suis dan lampu tanpa dimensi bertulis dibaca daripada simbol 1:50 (± 50 mm). Tinggi kipas dinding tidak dinyatakan (≈ 2100, anggaran). Lukisan tulis lampu anak tangga "50 mm dari FFL"; model meletakkannya pada muka sisi anak tangga.
+17. Tinggi sinki dapur kontrak KS tidak dinyatakan (≈ 900, anggaran).
+18. Panjang laluan ("VARIES"), aras laluan, anjung kereta sedia ada, titik lepasan air ribut dan aras invert sump perlu disahkan di tapak. Datum ±0.00 diandaikan (M1007).
+19. Almari gelangsar Bilik 1 (M1004) merentas laluan masuk dari dinding Bilik Air 1; sahkan susun atur.
+20. **TV Bilik 3**: keratan 1-2 tulis 42" tetapi pelan melukis blok 1500 mm. **TV Bilik 1**: saiz tidak dinyatakan. **Kerusi lanai** dan **meja makan 800 mm**: ikut keratan A-A.
+21. Perabot lepas dan kabinet dapur ialah susun atur indikatif M1004 dan di luar skop tender.
+22. **Longkang**: aras dasar (≈ 200 mm di bawah tanah) dibaca daripada keratan 1:50; cerun dan aras sebenar tidak dinyatakan. **Kanopi balkoni**: unjuran diukur pada skala daripada keratan 2-1 (≈).
+23. **Injap tanpa aras bertulis** (IV1 Bilik Air 3 dan yard, IV2, injap sinki dapur): kedudukan pelan ikut D2012, aras ialah anggaran (≈) dan ditanda begitu pada kad maklumat.
+24. **Jalur peralihan** di pintu Bilik 2, 3 dan 4 ialah andaian (D7005 hanya melukis Bilik 1).

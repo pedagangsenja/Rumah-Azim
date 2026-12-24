@@ -1,8 +1,9 @@
+import os
 # Tindih garisan PDF (merah) atas tepi model (biru) pada grid piksel yang sama.
 # Guna: python3 -I tindih.py <direktori> <nama> [--jubin]   (membaca <nama>.json, <nama>_warna/normal/dalam.png)
 import fitz, sys, json, numpy as np
 from PIL import Image
-PDF='/root/.claude/uploads/89a036bf-6ceb-55f9-a43c-5dad6c818c77/e59cae86-PROPOSED_SINGLE_STOREY_BANGLO_KANGAR_-_DEC2026.pdf'
+PDF=os.environ['PDF_LUKISAN']   # laluan PDF set lukisan (tidak disimpan dalam repo)
 d, nama = sys.argv[1], sys.argv[2]
 sp=json.load(open(f'{d}/{nama}.json')); W,H=sp['W'],sp['H']
 pg=fitz.open(PDF)[sp['hlm']-1]; z=sp['ppm']/sp['S']

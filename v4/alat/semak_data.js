@@ -3,7 +3,7 @@
 // dan tepi bilik yang terbuka (hanya tepi yang memang terbuka dalam lukisan dibenarkan).
 'use strict';
 const fs=require('fs'), path=require('path');
-const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T,KERJA,KERJA_LUAR_SKOP,KERJA_IKUT_BILIK,KERJA_TANPA_BIL,UTIL_KUMPULAN,TUNGGU,SKIRT_BILIK,KIPAS_EF,SPOT_JENIS,PAGAR_DI,TANGGA_DI,WARNA,barPagar,RF,VPIPE,PATHS,DRAIN,LONGKANG,TUTUP_LONGKANG,JALUR_EC03,PORCH,PONDOK,INJAP,WTILE};';
+const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={RENDER_KAT,PANOS,ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T,KERJA,KERJA_LUAR_SKOP,KERJA_IKUT_BILIK,KERJA_TANPA_BIL,UTIL_KUMPULAN,TUNGGU,SKIRT_BILIK,KIPAS_EF,SPOT_JENIS,PAGAR_DI,TANGGA_DI,WARNA,barPagar,RF,VPIPE,PATHS,DRAIN,LONGKANG,TUTUP_LONGKANG,JALUR_EC03,PORCH,PONDOK,INJAP,WTILE};';
 const m=new module.constructor(); m._compile(src,'data.js'); const D=m.exports;
 let bad=0; const fail=s=>{ bad++; console.log('GAGAL:',s); };
 
@@ -86,6 +86,8 @@ for(let i=0;i<unsur.length;i++) for(let k=i+1;k<unsur.length;k++){ const a=unsur
 // 8. Galeri: setiap render dalam RENDERS ada imej penuh dan lakaran kecil
 for(const r of D.RENDERS) for(const f of ['render/'+r.f+'.jpg','render/kecil/'+r.f+'.jpg'])
   if(!fs.existsSync(path.join(__dirname,'..',f))) fail(`render tiada: v4/${f}`);
+for(const r of D.RENDERS) if(!D.RENDER_KAT.some(k=>k.id===r.k)) fail(`render ${r.f}: kategori ${r.k} tiada dalam RENDER_KAT`);
+for(const p of D.PANOS){ if(!fs.existsSync(path.join(__dirname,'..','render',p.f+'.jpg'))) fail(`panorama tiada: v4/render/${p.f}.jpg`); if(typeof p.yaw!=='number') fail(`panorama ${p.f}: yaw tiada`); }
 // 9. v3: kedudukan jamb bukaan diukur daripada vektor M1002/M1003/M1004 (± 5 mm) — rantai dimensi bermula dari MUKA dinding, bukan grid
 const JAMB=[ // [jenis, paksi dinding ('h' = mendatar pada y, 'v' = menegak pada x), kedudukan dinding, jamb1, jamb2]
   ['GD1','h',7.35,5.40,8.10],['MD1','v',12.3,4.275,5.275],['W6','v',12.3,5.55,7.65],['W2','h',7.8,8.85,9.30],['W2','h',7.8,11.40,11.85],

@@ -157,7 +157,7 @@ body.overlay .panel, body.overlay #walk, body.overlay .v-link{display:none}
   padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
   padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px))}
 .g-stage{position:relative; min-height:0; display:grid; place-items:center; touch-action:pan-y}
-.g-stage img{max-width:100%; max-height:100%; object-fit:contain; border-radius:6px; user-select:none; -webkit-user-drag:none}
+.g-stage img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none} /* v4: isi pentas sepenuhnya; max-height peratus tidak mengekang imej dalam grid */
 .g-nav{position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid var(--ov-line);
   background:rgba(12,16,18,.65); color:var(--ov-ink); font:500 26px/1 var(--f-ui); cursor:pointer; display:grid; place-items:center}
 .g-nav.prev{left:6px} .g-nav.next{right:6px}
@@ -166,6 +166,16 @@ body.overlay .panel, body.overlay #walk, body.overlay .v-link{display:none}
 .g-cap .eyebrow{color:var(--ov-muted)}
 .g-cap h2{margin:2px 0 0; font-size:17px; font-weight:700; text-wrap:balance}
 .g-count{font-family:var(--f-mono); font-size:12px; color:var(--ov-muted); font-variant-numeric:tabular-nums; flex:none}
+/* v4: kategori galeri dan lawatan 360° */
+.ov .chip{color:var(--ov-ink); border-color:var(--ov-line); background:var(--ov-chip)}
+.ov .chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.g-kat{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px} .g-kat .chip{flex:none}
+#pano{padding:0}
+#pc{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab}
+.p-load{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:13px; color:var(--ov-muted)}
+.p-foot{position:relative; z-index:1; grid-row:2; background:linear-gradient(transparent, rgba(12,16,18,.85) 30%); padding-top:26px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px))}
+.p-foot .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none} .p-foot .chip{flex:none; background:rgba(12,16,18,.6)}
 .g-thumbs{display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin}
 .g-thumbs button{flex:none; width:96px; aspect-ratio:16/9; max-width:100%; padding:0; border:2px solid transparent; border-radius:5px; overflow:hidden; cursor:pointer; background:var(--ov-chip)}
 .g-thumbs button[aria-current="true"]{border-color:var(--accent)}

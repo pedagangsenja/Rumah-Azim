@@ -1,5 +1,6 @@
+import os
 import fitz,sys
-PDF='/root/.claude/uploads/89a036bf-6ceb-55f9-a43c-5dad6c818c77/e59cae86-PROPOSED_SINGLE_STOREY_BANGLO_KANGAR_-_DEC2026.pdf'
+PDF=os.environ['PDF_LUKISAN']   # laluan PDF set lukisan (tidak disimpan dalam repo)
 S=28.3465
 doc=fitz.open(PDF)
 # pemetaan: hlm 5 (M1004): x=(yp-123.4)/S, y=(xp-677.25)/S ; hlm 2-4: x=(xp-303.96)/S, y=(495.08-yp)/S

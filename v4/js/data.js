@@ -436,17 +436,21 @@ const PERABOT=[
   {j:'kerusilanai', b:[14.157,6.113,14.807,6.763], f:135, glb:'kerusilanai-650x650'}
 ];
 /* Render Blender Cycles (alat/render/): f = nama fail dalam render/ & render/kecil/, m = masa matahari (23 Okt, Kangar) */
+/* Galeri: k = kategori (RENDER_KAT), m = waktu matahari atau nota. Tampak ortografik memakai bayang 45° persembahan, bukan waktu sebenar. */
+const RENDER_KAT=[{id:'semua',n:'Semua'},{id:'luar',n:'Luar'},{id:'dalam',n:'Dalam'},{id:'basah',n:'Bilik air & yard'},{id:'tampak',n:'Tampak & pelan'}];
 const RENDERS=[
-  {f:'luar_jalan', t:'Hadapan dari jalan berturap', m:'12:45 tengah hari'},
-  {f:'luar_pagi', t:'Pandangan dari timur laut (lorong)', m:'8:00 pagi'},
-  {f:'lanai_petang', t:'Lanai dan pintu masuk utama', m:'5:15 petang'},
-  {f:'luar_udara', t:'Pandangan udara', m:'11:30 pagi'},
-  {f:'luar_senja', t:'Senja, lampu menyala', m:'7:12 malam'},
-  {f:'dalam_tamu', t:'Ruang tamu: sofa L dan pintu lanai', m:'4:30 petang'},
-  {f:'dalam_makan', t:'Ruang makan dan balkoni', m:'4:30 petang'},
-  {f:'dalam_bilik1', t:'Bilik 1 (utama)', m:'4:30 petang'},
-  {f:'dalam_dapur', t:'Dapur', m:'12:30 tengah hari'}
+  {f:'luar_jalan', k:'luar', t:'Hadapan dari jalan berturap', m:'12:45 tengah hari'},
+  {f:'luar_pagi', k:'luar', t:'Pandangan dari timur laut (lorong)', m:'8:00 pagi'},
+  {f:'lanai_petang', k:'luar', t:'Lanai dan pintu masuk utama', m:'5:15 petang'},
+  {f:'luar_udara', k:'luar', t:'Pandangan udara', m:'11:30 pagi'},
+  {f:'luar_senja', k:'luar', t:'Senja, lampu menyala', m:'7:12 malam'},
+  {f:'dalam_tamu', k:'dalam', t:'Ruang tamu: sofa L dan pintu lanai', m:'4:30 petang'},
+  {f:'dalam_makan', k:'dalam', t:'Ruang makan dan balkoni', m:'4:30 petang'},
+  {f:'dalam_bilik1', k:'dalam', t:'Bilik 1 (utama)', m:'4:30 petang'},
+  {f:'dalam_dapur', k:'dalam', t:'Dapur', m:'12:30 tengah hari'}
 ];
+/* Lawatan 360°: yaw = arah pandangan awal, darjah ke kanan dari +x pelan */
+const PANOS=[];
 /* Dapur (M1004): kaunter U setinggi 900 (A-A), hob & sinki di bawah W5, peti sejuk di sebelah GD2 */
 const DAPUR={kaki1:[1.873,6.122,2.474,7.723], larian:[2.474,7.126,4.421,7.723], kaki2:[4.421,6.122,5.022,7.723],
   hob:[2.524,7.215,3.291,7.646], sinki:[3.680,7.172,4.281,7.596], peti:[4.324,5.009,4.971,6.063]};

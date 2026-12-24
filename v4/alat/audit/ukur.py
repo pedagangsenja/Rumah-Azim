@@ -1,5 +1,6 @@
+import os
 import fitz,math
-PDF='/root/.claude/uploads/89a036bf-6ceb-55f9-a43c-5dad6c818c77/e59cae86-PROPOSED_SINGLE_STOREY_BANGLO_KANGAR_-_DEC2026.pdf'
+PDF=os.environ['PDF_LUKISAN']   # laluan PDF set lukisan (tidak disimpan dalam repo)
 doc=fitz.open(PDF)
 YT=690  # di bawah ini = blok tajuk; jangan sekali-kali dibaca atau disimpan
 def raw(pg):
