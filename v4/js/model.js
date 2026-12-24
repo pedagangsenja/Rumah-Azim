@@ -345,8 +345,11 @@ function roofTop(x,y){ let best=null; for(const P of ROOFP.planes){ const c=P.po
   /* bubung, rabung & lurah */
   const {gy0,jx,xr0,xr1,ry}=ROOFP, {x0,x1,y0,y1,gx,gy}=RF, gh=planeH(ROOFP.planes[4],gx,gy);
   const L3=(x,y,h)=>new THREE.Vector3(x,h,-y);
-  const cap=(a,b,r=.06)=>{ /* penutup rabung: sampul ≈ +6.40 (M1005 "max 6400") */ const len=a.distanceTo(b), c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,12),capMat); c.position.copy(a).add(b).multiplyScalar(.5);
-    c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize()); c.castShadow=true; roof.add(c); };
+  const cap=(a,b)=>{ /* v4 (D5001): penutup rabung bersudut, dua sisi 156 mm pada ≈ 31.5° → lebar ≈ 267 mm, puncak ≈ 57 mm di atas puncak satah jubin */
+    const len=a.distanceTo(b), geo=new THREE.CylinderGeometry(1,1,len,4).toNonIndexed(); geo.computeVertexNormals();
+    const c=new THREE.Mesh(geo,capMat), Y=b.clone().sub(a).normalize(), U=new THREE.Vector3(0,1,0), X=U.clone().sub(Y.clone().multiplyScalar(U.dot(Y))).normalize(), Z=new THREE.Vector3().crossVectors(X,Y);
+    c.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z)); c.scale.set(.0815,1,.1335);
+    c.position.copy(a).add(b).multiplyScalar(.5).add(X.multiplyScalar(.057-.0815)); c.castShadow=true; roof.add(c); };
   const R0=L3(xr0,ry,RF.ridge), R1=L3(xr1,ry,RF.ridge), J=L3(jx,gy,gh);
   cap(R0,R1); cap(L3(x0,y0,ROOFHE),R0); cap(L3(x0,y1,ROOFHE),R0); cap(L3(x1,y0,ROOFHE),R1); cap(R1,J); cap(J,L3(gx,gy,gh));
   const v=new THREE.Mesh(new THREE.BoxGeometry(.375,.012,L3(x1,gy0,ROOFHE).distanceTo(J)),M.metal), va=L3(x1,gy0,ROOFHE);
@@ -678,7 +681,7 @@ const acG=new THREE.Group(); scene.add(acG); /* v4: lapisan Elektrik & A/C, buka
 /* ================= Paip udara VP & papan agihan DB ================= */
 for(const v of VPIPE){
   const top=(roofTop(v.x,v.y)||PLATE)+.6, g=item(house,v.x,v.y,0,'x+','VP'); // Ø100, 600 di atas bumbung (M1001, D5001), hitam EC06 (D1008)
-  cyl(g,.05,.05,top,M.rail,0,top/2,0,14); cyl(g,.08,.08,.1,M.rail,0,top-.05,0,14);
+  cyl(g,.05,.05,top,M.rail,0,top/2,0,14); cyl(g,.08,.08,.07,M.rail,0,top+.035,0,14); /* v4: kowl di atas hujung paip, ≈ 70 mm (M1005, M1006) */
   for(const z of [1.2,2.4,3.4]) cyl(g,.07,.07,.03,M.metal,0,z,0,12);
 }
 (function(){ const g=item(house,DBPOS[0],DBPOS[1]+.05,FFL+1.8,'y+','DB'); bx(g,.1,.5,.38,M.cab,0,.25,0); bx(g,.012,.46,.34,M.metal,.055,.25,0); })(); // bawah DB 1800 dari FFL (D9001)
