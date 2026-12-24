@@ -3,7 +3,7 @@
 // dan tepi bilik yang terbuka (hanya tepi yang memang terbuka dalam lukisan dibenarkan).
 'use strict';
 const fs=require('fs'), path=require('path');
-const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T,KERJA,KERJA_LUAR_SKOP,KERJA_IKUT_BILIK,KERJA_TANPA_BIL,UTIL_KUMPULAN,TUNGGU,SKIRT_BILIK,KIPAS_EF,SPOT_JENIS,PAGAR_DI,TANGGA_DI,WARNA};';
+const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T,KERJA,KERJA_LUAR_SKOP,KERJA_IKUT_BILIK,KERJA_TANPA_BIL,UTIL_KUMPULAN,TUNGGU,SKIRT_BILIK,KIPAS_EF,SPOT_JENIS,PAGAR_DI,TANGGA_DI,WARNA,barPagar,RF,VPIPE,PATHS,DRAIN,LONGKANG,TUTUP_LONGKANG,JALUR_EC03,PORCH,PONDOK};';
 const m=new module.constructor(); m._compile(src,'data.js'); const D=m.exports;
 let bad=0; const fail=s=>{ bad++; console.log('GAGAL:',s); };
 
@@ -126,5 +126,23 @@ for(const id of ['A-A','B-B','1-1','1-2','1-3','2-1']) if(!D.KERATAN.some(q=>q.i
   for(const s of D.STAIRS) if(!D.TANGGA_DI[s.id]) fail('TANGGA_DI tiada '+s.id);
   for(const id of D.SKIRT_BILIK) if(!D.ROOMS.some(r=>r.id===id)) fail('SKIRT_BILIK: bilik tidak wujud '+id);
   D.TUNGGU.forEach((q,i)=>{ if(q.no!==i+1||!q.t||!q.a||!q.b||!q.m||!Array.isArray(q.k)) fail('TUNGGU: medan tidak lengkap atau nombor tidak berturut '+JSON.stringify(q).slice(0,60)); for(const k of q.k) if(!D.INFO[k]) fail('TUNGGU S'+q.no+': kunci INFO tiada '+k); }); }
+// 14. v4: nilai yang diukur semula dalam audit kedua (v4/AUDIT.md) — kemas kini dengan sengaja jika lukisan berubah
+{ const dekat=(a,b,t)=>Math.abs(a-b)<=(t||1e-6);
+  const BAR=[20,20,22,12,28,2,2]; D.RAILS.forEach((r,i)=>{ const n=D.barPagar(r).length; if(n!==BAR[i]) fail(`bar isian pagar ${i}: model ${n}, lukisan ${BAR[i]} (D6001–D6004)`); });
+  if(!dekat(D.RF.depth,.28)||!dekat(D.RF.fasciaAtas,3.625)||!dekat(D.RF.fasciaH,.2)) fail('RF: kedalaman sofit 280, fascia 200 dengan atas +3.625 (D5001)');
+  if(!dekat(D.RF.bolong.w,.3)||!dekat(D.RF.bolong.h,.45)||!dekat(D.RF.bolong.z,4.1)) fail('RF.bolong: 300 × 450 pada +4.10 (M1005 E1)');
+  for(const v of D.VPIPE) if(!dekat(Math.min(Math.abs(v.x+.15),Math.abs(v.y+.15)),0)) fail('VPIPE '+v.n+': pusat 75 mm dari muka dinding');
+  if(D.TUTUP_LONGKANG.n!==10||!dekat(D.TUTUP_LONGKANG.y1,3.4)||!dekat(D.TUTUP_LONGKANG.y2,8.3)) fail('TUTUP_LONGKANG: 10 penutup y 3.400 → 8.300 (M1008)');
+  if(!dekat(D.LONGKANG.w,.3)||!dekat(D.LONGKANG.atas,0)||D.LONGKANG.dasar>-.15) fail('LONGKANG: U 300, atas ±0.00, dasar ≈ −0.16 (M1006 keratan 1-1)');
+  if(D.DRAIN.length!==6) fail('DRAIN: garis tengah longkang 6 bucu');
+  for(const q of D.PATHS) if(!dekat(q[1],8.475)) fail('PATHS: laluan bermula di tepi apron y 8.475 (M1008)');
+  const ist=D.UTIL.find(u=>u.k==='ist'), sp=D.UTIL.find(u=>u.k==='sp'); if(!dekat(ist.d,1.5)||!dekat(sp.d,1.2)) fail('IST Ø1500 / SP Ø1200 (M1002, M1008)');
+  if(D.JALUR_EC03.length!==5) fail('JALUR_EC03: 5 jalur plinth hingga FFL (D1008)');
+  if(D.GRID.x.length!==7||!dekat(D.GRID.x[6][1],16.2)) fail('GRID.x: grid 7 pada 16.2 (M1007)');
+  for(const no of ['M1005-A','M1005-B','M1006-A','M1006-B','M1006-C','M1006-D','M1006-E','M1006-F']) if(!D.LEMBARAN.some(L=>L.no===no)) fail('LEMBARAN tiada '+no+' (nombor blok tajuk)');
+  for(const r of D.ROOMS) if(!Array.isArray(r.j)||r.j.length!==2) fail('ROOMS '+r.id+': tiada titik sambungan jubin j (D1006)');
+  if(D.ROOMS.find(r=>r.id==='makan').j.join()!==D.ROOMS.find(r=>r.id==='tamu').j.join()) fail('makan dan tamu mesti berkongsi satu corak jubin (D1006)');
+  if(!dekat(D.TYPES.W5.fw,.025)||!dekat(D.TYPES.GD1.tr[0],2.088)) fail('TYPES: W5 jamb 25, GD1 kepala pintu 2051–2125 (D3001, D3002)');
+}
 console.log(bad?`${bad} semakan gagal`:'Semua semakan data lulus');
 process.exit(bad?1:0);

@@ -150,7 +150,8 @@ for(const u of UTIL){
   else if(u.k==='ic'){ bx(g,.55,.06,.55,M.cover,0,.03,0); bx(g,.3,.01,.3,M.metal,0,.065,0); }
   else if(u.k==='gt'||u.k==='ft'){ const r=.075; /* GT & FT 150 × 150 (D2011) */ bx(g,2*r,.008,2*r,M.metal,0,.004,0); for(let k=-2;k<=2;k++) bx(g,.012,.003,2*r-.03,M.black,k*r/3,.009,0); }
   else if(u.k==='grt'){ bx(g,u.w,.05,u.l,M.cover,0,.025,0); bx(g,u.w-.12,.008,u.l-.1,M.metal,0,.054,0); }
-  else if(u.k==='wtp'){ bx(g,.4,.1,.4,M.cover,0,.05,0); cyl(g,.02,.02,.6,M.chrome,0,.4,0,10); bx(g,.1,.03,.03,M.chrome,.04,.68,0); }
+  else if(u.k==='wtp'){ bx(g,.4,.1,.4,M.cover,0,.05,0); cyl(g,.02,.02,.6,M.chrome,0,.4,0,10); bx(g,.1,.03,.03,M.chrome,.04,.68,0);
+    if(u.dulang){ const [x1,y1,x2,y2]=u.dulang; boxPlan(x1-u.x,y1-u.y,x2-u.x,y2-u.y,0,.05,M.cover,g); bx(g,.12,.006,.12,M.metal,.14,.103,-.14); } } /* v4: dulang 600 × 600 + FT5 di bucu pad (M1008) */
   else if(u.k==='wt'){ g.rotation.y=u.f?FACE[u.f]:Math.PI; bx(g,.06,.03,.03,M.chrome,.03,1.0,0); bx(g,.02,.05,.02,M.chrome,.055,.96,0); }
   else if(u.k==='sump'){ bx(g,.6,.08,.6,M.cover,0,.04,0); for(let k=-4;k<=4;k++) bx(g,.03,.012,.5,M.black,k*.055,.085,0); }
   else if(u.k==='tank'){ if(!u.z) bx(g,1.5,.25,1.5,M.cover,0,.025,0);

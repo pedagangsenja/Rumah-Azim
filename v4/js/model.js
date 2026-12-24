@@ -80,15 +80,20 @@ boxPlan(15,3.9,16.2,7.8,.05,.06,M.apron,house); // lantai teres, lepa simen
 /* ================= Bilik & lantai (luas ikut M1003) ================= */
 ROOMS.forEach(rm=>{ rm.f0=rm.f; rm.meshes=[]; rm.full=rm.full||rm.r[0]; });
 function texFor(key,w,d,rot){ const f=FIN[key], t=f.tex.clone(); t.needsUpdate=true; if(rot){ t.rotation=Math.PI/2; t.repeat.set(w/f.ph,d/f.pw); } else t.repeat.set(w/f.pw,d/f.ph); return t; }
+/* v4: UV muka atas lantai dalam koordinat pelan supaya sambungan jubin jatuh pada garis D1006 (rm.j); corak tidak lagi bermula di bucu grid setiap segi empat */
+function texLantai(key){ const t=FIN[key].tex.clone(); t.needsUpdate=true; return t; }
+function uvLantai(geo,[x1,y1,x2,y2],key,rot,j){ const f=FIN[key], uv=geo.attributes.uv, P=geo.attributes.position, cx=(x1+x2)/2, cy=(y1+y2)/2, jx=j?j[0]:x1, jy=j?j[1]:y1;
+  for(let i=8;i<12;i++){ const x=cx+P.getX(i), y=cy-P.getZ(i); if(rot) uv.setXY(i,(y-jy)/f.pw,(x-jx)/f.ph); else uv.setXY(i,(x-jx)/f.pw,(y-jy)/f.ph); }
+  uv.needsUpdate=true; }
 for(const rm of ROOMS){
-  for(const [x1,y1,x2,y2] of rm.r){
-    const top=new THREE.MeshStandardMaterial({map:texFor(rm.f,x2-x1,y2-y1,rm.rot),roughness:FIN[rm.f].rough,metalness:0});
-    const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,rm.lv-0.44,y2-y1),[M.side,M.side,top,M.side,M.side,M.side]);
+  for(const r of rm.r){ const [x1,y1,x2,y2]=r;
+    const top=new THREE.MeshStandardMaterial({map:texLantai(rm.f),roughness:FIN[rm.f].rough,metalness:0});
+    const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,rm.lv-0.44,y2-y1),[M.side,M.side,top,M.side,M.side,M.side]); uvLantai(m.geometry,r,rm.f,rm.rot,rm.j);
     m.position.set((x1+x2)/2,(0.44+rm.lv)/2,-(y1+y2)/2); m.receiveShadow=true; m.userData.room=rm; house.add(m); pick.push(m);
-    rm.meshes.push({m,top,w:x2-x1,d:y2-y1});
+    rm.meshes.push({m,top,r,w:x2-x1,d:y2-y1});
   }
 }
-function setFloor(rm,key){ rm.f=key; for(const o of rm.meshes){ if(o.top.map) o.top.map.dispose(); o.top.map=texFor(key,o.w,o.d,rm.rot); o.top.roughness=FIN[key].rough; o.top.needsUpdate=true; } }
+function setFloor(rm,key){ rm.f=key; for(const o of rm.meshes){ if(o.top.map) o.top.map.dispose(); o.top.map=texLantai(key); uvLantai(o.m.geometry,o.r,key,rm.rot,rm.j); o.top.roughness=FIN[key].rough; o.top.needsUpdate=true; } }
 
 /* ================= Anak tangga (D7006, D7007): jejak 300, naik 100, stepnose bucu bulat ================= */
 const stepsG={}; /* v4: satu kumpulan bagi setiap tangga */
@@ -261,13 +266,12 @@ const tileG=new THREE.Group(); house.add(tileG);
 
 /* ================= Pagar (D6001–D6004) ================= */
 const railGs={}, barMats={}; const dummy=new THREE.Object3D(); /* v4: satu kumpulan pagar bagi setiap lokasi (yard, lanai, balkoni) */
-function railing(x1,y1,x2,y2,base,posts,di){
+function railing(x1,y1,x2,y2,base,posts,di,barTetap){
   if(!railGs[di]){ railGs[di]=tagged(house,'RAIL'); railGs[di].userData.butir=PAGAR_DI[di]; barMats[di]=[]; } const railG=railGs[di];
   const horiz=Math.abs(y2-y1)<1e-6, len=Math.hypot(x2-x1,y2-y1), H=0.9, kb=base+.05; // atas kerb = FFL
   const rel=(z1,z2,w)=>horiz?boxPlan(Math.min(x1,x2),y1-w/2,Math.max(x1,x2),y1+w/2,z1,z2,M.rail,railG):boxPlan(x1-w/2,Math.min(y1,y2),x1+w/2,Math.max(y1,y2),z1,z2,M.rail,railG);
   rel(base+H-.01,base+H,.05); rel(base+.1-.01,base+.1,.04); // rel atas 50 × 10 pada +1.35; rel bawah +0.55
-  const n=Math.max(1,Math.round(len/0.1));
-  for(let i=0;i<=n;i++){ const t=i/n, x=x1+(x2-x1)*t, y=y1+(y2-y1)*t; dummy.position.set(x,base+.5,-y); dummy.rotation.y=horiz?0:Math.PI/2; dummy.updateMatrix(); barMats[di].push(dummy.matrix.clone()); }
+  for(const v of barPagar([x1,y1,x2,y2,base,posts,di,barTetap])){ const x=horiz?v:x1, y=horiz?y1:v; dummy.position.set(x,base+.5,-y); dummy.rotation.y=horiz?0:Math.PI/2; dummy.updateMatrix(); barMats[di].push(dummy.matrix.clone()); } /* v4: modul 100 dari tiang (D6001–D6004) */
   for(const a of (posts||[])){ const x=horiz?a:x1, y=horiz?y1:a; // tiang bar leper 50 × 10 (50 merentas pagar) + plat asas di atas kerb
     if(horiz) boxPlan(x-.005,y-.025,x+.005,y+.025,kb,base+H,M.rail,railG); else boxPlan(x-.025,y-.005,x+.025,y+.005,kb,base+H,M.rail,railG);
     boxPlan(x-.05,y-.05,x+.05,y+.05,kb,kb+.006,M.rail,railG,false); }

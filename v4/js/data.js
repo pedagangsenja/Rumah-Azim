@@ -89,7 +89,7 @@ const INFO={
   KS:{t:'KS · Sinki dapur (kontrak)',ref:'D2001 · M1002 · D2011 · D2012',rows:[['Jenis','Keluli tahan karat SUS304, dua mangkuk 780 × 490 × 200 mm dengan papan toskan, atas pendakap dinding'],['Pili','KWT Sericite SR11033N pillar sink tap, pada x 3.45 m dari grid 1'],['Kedudukan','Di bawah tingkap W5: blok 1 340 × 520 mm, x 2.54–3.88 m (M1002)'],['Tinggi','Tidak dinyatakan; model ≈ 900 mm (aras kaunter keratan A-A)'],['Nota','M1004 melukis hob di sini dan sinki satu mangkuk di x 3.68–4.28 m — perlu disahkan']]},
   AC:{t:'Unit dalam A/C (split, masa depan)',ref:'D9003 · D9004',rows:[['Unit dalam','7: dapur, ruang makan, ruang tamu, Bilik 1–4; 900 × 300 tinggi, 150 mm di bawah siling (FFL + 2400 → 2700)'],['Unit luar','7, 750 × 300 × 600 atas pendakap, 150 mm dari muka dinding, +2.65 → +3.25; ruang bebas 2600 mm dari tanah (D9004)'],['Titik sambungan','Kotak terbenam 2550 mm dari FFL; sarung dinding Ø75 mencerun ke luar'],['Kondensat','Paip uPVC ke longkang perimeter'],['Skop','Unit dipasang kemudian; kapasiti tidak dinyatakan']]},
   PATH:{t:'Laluan simen-pasir',ref:'M1008',rows:[['Kemasan','Screed simen-pasir, kemasan berus tidak licin'],['Lebar','Laluan 1: 1050 mm (hujung grid 1); laluan 2: 1350 mm (grid 6–7)'],['Panjang','Dari apron grid A ke anjung kereta sedia ada (berubah)'],['Aras','Condong mengikut aras anjung kereta sedia ada; kontraktor sahkan di tapak']]},
-  PAVE:{t:'Papak turapan konkrit pratuang',ref:'M1007 · M1008',rows:[['Kemasan','Kelabu semula jadi'],['Kawasan','2700 × 6000 mm, sebelah teres di luar grid 7'],['Aras','+50 mm'],['Saiz papak','Ikut cadangan kontraktor (model ≈540 mm)']]},
+  PAVE:{t:'Papak turapan konkrit pratuang',ref:'M1007 · M1008',rows:[['Kemasan','Kelabu semula jadi'],['Kawasan','2700 × 6000 mm, sebelah teres di luar grid 7'],['Aras','+50 mm'],['Saiz papak','5 × 11 papak 500 × 500 mm pada jarak pusat 550 (sela ≈ 50), diukur daripada M1008; jenis dan tebal ikut cadangan kontraktor']]},
   PONDOK:{t:'Pondok sedia ada (dirobohkan)',ref:'M1001 · M1008',rows:[['Status','Sedia ada; lukisan menandakannya "existing hut to be demolished"'],['Saiz dilukis','≈ 4.9 × 2.33 m (garis putus)'],['Kenapa penting','Bertindih dengan longkang grid A, laluan 1 dan pili OWT 1: perlu dirobohkan sebelum kerja luar bermula']]},
   PORCH:{t:'Anjung kereta sedia ada',ref:'M1007 · M1008',rows:[['Status','Sedia ada, di luar skop; konteks sahaja'],['Saiz','Anggaran daripada pelan 1:100']]},
   SETBACK:{t:'Garisan anjakan',ref:'M1007 · M1008',rows:[['Jalan berturap','6100 mm dari sempadan'],['Jalan dalam','3050 mm dari sempadan'],['Nota','Dilukis daripada sempadan M1001 (≈)']]},
@@ -98,20 +98,22 @@ const INFO={
 
 /* ================= Bilik (luas ikut M1003) ================= */
 /* rot: jubin 300 (x) × 600 (y), iaitu diputar 90° berbanding lalai 600 (x) × 300 (y) (D1004–D1006) */
+/* v4: j = satu titik sambungan jubin [x,y] yang diukur daripada garis D1006 (1:50); corak lantai model bermula dari titik ini, bukan dari bucu grid.
+   Ruang makan, laluan dan ruang tamu berkongsi satu corak bersambung. */
 const ROOMS=[
-  {id:'yard', n:'Yard', a:'4.86', f:'orche', lv:.45, r:[[0,5.1,1.8,6.975],[0.975,6.975,1.8,7.8]], full:[0,5.1,1.8,7.8], c:'SOFFIT', ch:CEIL},
-  {id:'ba3', n:'Bilik Air 3', a:'2.16', f:'trav', rot:true, lv:.45, r:[[0,3.9,1.8,5.1]], s:.75, c:'CEILMR', ch:CEILW},
-  {id:'dapur', n:'Dapur', a:'12.87', f:'castello', lv:.5, r:[[1.8,3.9,5.1,7.8]], c:'CEILMR', ch:CEIL},
-  {id:'makan', n:'Ruang Makan', a:'15.39', f:'padova', lv:.5, r:[[5.1,3.9,8.4,7.35],[6,1.8,7.2,3.9]], at:[6.75,5.9], c:'CEIL', ch:CEIL},
-  {id:'tamu', n:'Ruang Tamu', a:'15.21', f:'padova', lv:.5, r:[[8.4,3.9,12.3,7.8]], c:'CEIL', ch:CEIL},
-  {id:'lanai', n:'Lanai', a:'10.53', f:'orche', rot:true, lv:.45, r:[[12.3,3.9,13.575,7.8],[13.575,3.9,15,4.275],[13.575,5.325,15,7.8]], full:[12.3,3.9,15,7.8], at:[13.65,6.1], c:'SOFFIT', ch:CEIL},
-  {id:'balkoni', n:'Balkoni', a:'2.52', f:'orche', lv:.45, r:[[5.1,7.35,8.4,8.1]], s:.7, lift:.2, c:null},
-  {id:'b4', n:'Bilik 4', a:'11.70', f:'norwich', lv:.5, r:[[0,0,3,3.9]], c:'CEIL', ch:CEIL},
-  {id:'b3', n:'Bilik 3', a:'11.70', f:'norwich', lv:.5, r:[[3,0,6,3.9]], c:'CEIL', ch:CEIL},
-  {id:'ba2', n:'Bilik Air 2', a:'2.16', f:'trav', lv:.45, r:[[6,0,7.2,1.8]], s:.75, c:'CEILMR', ch:CEILW},
-  {id:'b2', n:'Bilik 2', a:'9.45', f:'norwich', lv:.5, r:[[7.2,0,9.3,3.9],[9.3,1.8,9.9,3.9]], at:[8.25,2.3], c:'CEIL', ch:CEIL},
-  {id:'ba1', n:'Bilik Air 1', a:'2.97', f:'trav', lv:.45, r:[[9.3,0,10.95,1.8]], s:.75, c:'CEILMR', ch:CEILW},
-  {id:'b1', n:'Bilik 1 (Utama)', a:'18.00', f:'timber', lv:.5, r:[[10.95,0,15,3.9],[9.9,1.8,10.95,3.9]], at:[12.9,2.0], cam:[14.6,3.5], c:'CEIL', ch:CEIL}
+  {id:'yard', n:'Yard', a:'4.86', f:'orche', lv:.45, j:[.527,5.475], r:[[0,5.1,1.8,6.975],[0.975,6.975,1.8,7.8]], full:[0,5.1,1.8,7.8], c:'SOFFIT', ch:CEIL},
+  {id:'ba3', n:'Bilik Air 3', a:'2.16', f:'trav', rot:true, lv:.45, j:[.226,4.201], r:[[0,3.9,1.8,5.1]], s:.75, c:'CEILMR', ch:CEILW},
+  {id:'dapur', n:'Dapur', a:'12.87', f:'castello', lv:.5, j:[2.252,4.575], r:[[1.8,3.9,5.1,7.8]], c:'CEILMR', ch:CEIL},
+  {id:'makan', n:'Ruang Makan', a:'15.39', f:'padova', lv:.5, j:[5.551,2.175], r:[[5.1,3.9,8.4,7.35],[6,1.8,7.2,3.9]], at:[6.75,5.9], c:'CEIL', ch:CEIL},
+  {id:'tamu', n:'Ruang Tamu', a:'15.21', f:'padova', lv:.5, j:[5.551,2.175], r:[[8.4,3.9,12.3,7.8]], c:'CEIL', ch:CEIL},
+  {id:'lanai', n:'Lanai', a:'10.53', f:'orche', rot:true, lv:.45, j:[12.676,4.175], r:[[12.3,3.9,13.575,7.8],[13.575,3.9,15,4.275],[13.575,5.325,15,7.8]], full:[12.3,3.9,15,7.8], at:[13.65,6.1], c:'SOFFIT', ch:CEIL},
+  {id:'balkoni', n:'Balkoni', a:'2.52', f:'orche', lv:.45, j:[5.551,7.725], r:[[5.1,7.35,8.4,8.1]], s:.7, lift:.2, c:null},
+  {id:'b4', n:'Bilik 4', a:'11.70', f:'norwich', lv:.5, j:[.226,.226], r:[[0,0,3,3.9]], c:'CEIL', ch:CEIL},
+  {id:'b3', n:'Bilik 3', a:'11.70', f:'norwich', lv:.5, j:[3.225,.226], r:[[3,0,6,3.9]], c:'CEIL', ch:CEIL},
+  {id:'ba2', n:'Bilik Air 2', a:'2.16', f:'trav', lv:.45, j:[6.301,.226], r:[[6,0,7.2,1.8]], s:.75, c:'CEILMR', ch:CEILW},
+  {id:'b2', n:'Bilik 2', a:'9.45', f:'norwich', lv:.5, j:[7.575,.226], r:[[7.2,0,9.3,3.9],[9.3,1.8,9.9,3.9]], at:[8.25,2.3], c:'CEIL', ch:CEIL},
+  {id:'ba1', n:'Bilik Air 1', a:'2.97', f:'trav', lv:.45, j:[9.524,.2], r:[[9.3,0,10.95,1.8]], s:.75, c:'CEILMR', ch:CEILW},
+  {id:'b1', n:'Bilik 1 (Utama)', a:'18.00', f:'timber', lv:.5, j:[10.983,.075], r:[[10.95,0,15,3.9],[9.9,1.8,10.95,3.9]], at:[12.9,2.0], cam:[14.6,3.5], c:'CEIL', ch:CEIL}
 ];
 
 /* ================= Bukaan & dinding (D3001, D3002, M1003 — DEC2026) ================= */
@@ -163,10 +165,18 @@ const STAIRS=[
    rel atas +1.35 (850 dari FFL), rel bawah +0.55, bar leper 40 × 10 panjang 800 @ 100; tiang bar leper 50 × 10 dengan plat asas 100 × 100 × 6. */
 const RAILS=[
   [0,5.175,0,7.725,.45,[5.224,5.837,6.449,7.062,7.674],'yard'],     // yard, grid 1: 5 tiang @ 613 (D6001)
-  [15,5.4,15,7.725,.45,[5.7,6.6,7.5],'lanai'],[12.375,7.8,14.925,7.8,.45,[12.75,13.65,14.55],'lanai'], // lanai grid 6 & grid A (D6002, D6003)
-  [13.65,5.4,15,5.4,.45,[13.65,14.55],'lanai'],                      // lanai, sisi tangga: kerb y 5.325–5.475 (D6002)
-  [5.1,8.1,8.4,8.1,.45,[5.4,6.3,7.2,8.1],'balkoni'],[5.1,7.875,5.1,8.125,.45,[],'balkoni'],[8.4,7.875,8.4,8.125,.45,[],'balkoni'] // balkoni (D6004)
+  [15,5.375,15,7.725,.45,[5.7,6.6,7.5],'lanai'],[12.375,7.8,14.925,7.8,.45,[12.75,13.65,14.55],'lanai'], // lanai grid 6 & grid A (D6002, D6003); v4: rel grid 6 bermula 5.375 (bucu L penuh, pelan D6002)
+  [13.65,5.4,15.025,5.4,.45,[13.65,14.55],'lanai'],                  // lanai, sisi tangga: kerb y 5.325–5.475 (D6002)
+  [5.1,8.1,8.4,8.1,.45,[5.4,6.3,7.2,8.1],'balkoni'],[5.1,7.875,5.1,8.125,.45,[],'balkoni',[7.923,8.023]],[8.4,7.875,8.4,8.125,.45,[],'balkoni',[7.923,8.023]] // balkoni (D6004); sisi: 2 bar @ 100 dari pagar hadapan
 ];
+/* v4: bar isian pada modul 100 yang diukur dari setiap tiang (tiang menggantikan satu bar); tiada bar di muka tiang RC atau di hujung rel (D6001–D6004).
+   Bilangan yang terhasil: yard 20, lanai grid 6 20, grid A 22, sisi tangga 12, balkoni hadapan 28, sisi balkoni 2 + 2 — dikunci oleh semak_data.js. */
+function barPagar(r){ if(r[7]) return r[7].slice(); const horiz=Math.abs(r[3]-r[1])<1e-6, a=horiz?Math.min(r[0],r[2]):Math.min(r[1],r[3]), b=horiz?Math.max(r[0],r[2]):Math.max(r[1],r[3]), P=r[5], m=.1, out=[];
+  if(!P.length) return out;
+  for(let v=P[0]-m; v>a+.06; v-=m) out.push(v);
+  for(let i=0;i<P.length-1;i++){ const g=P[i+1]-P[i], n=Math.round(g/m); for(let j=1;j<n;j++) out.push(P[i]+j*g/n); }
+  for(let v=P[P.length-1]+m; v<b-.02; v+=m) out.push(v);
+  return out.sort((x,y)=>x-y); }
 /* Kerb konkrit 150 × 50 di bawah pagar [x1,y1,x2,y2] dan coping EPS 100 × 100 keliling tepi lanai (atas = FFL) */
 const KERB=[[-.075,5.175,.075,7.725],[14.925,5.325,15.075,7.725],[12.375,7.725,14.925,7.875],[13.575,5.325,15.075,5.475],[5.025,8.025,8.475,8.175],[5.025,7.875,5.175,8.025],[8.325,7.875,8.475,8.025]];
 const COPING=[[12.225,7.875,15.175,7.975],[15.075,5.325,15.175,7.875]];
@@ -291,9 +301,9 @@ const UTIL=[
   {k:'gt',x:6.15,y:-.2,z:.05,t:'Gully trap GT 2',rows:[['Lokasi','Apron di luar Bilik Air 2, sebelah VP 2'],['Saiz','Ikut cadangan kontraktor']]},
   {k:'gt',x:-.2,y:4.05,z:.05,t:'Gully trap GT 3',rows:[['Lokasi','Apron di luar Bilik Air 3, sebelah VP 3'],['Saiz','Ikut cadangan kontraktor']]},
   {k:'grt',x:2.173,y:8.075,z:.05,w:.6,l:.3,t:'Perangkap gris (GRT)',rows:[['Lokasi','Di luar dinding dapur (grid A, dekat grid 2)'],['Saiz dilukis','≈600 × 300 mm'],['Jenis','Ikut cadangan kontraktor']]},
-  {k:'wtp',x:1.275,y:9.125,t:'Pili air luar OWT 1',rows:[['Lokasi','Di luar longkang grid A, dekat hujung grid 1'],['Perangkap','FT5 di bawah pili (D2011)']]},
-  {k:'wtp',x:14.625,y:9.125,t:'Pili air luar OWT 2',rows:[['Lokasi','Di luar longkang grid A, dekat grid 6'],['Perangkap','FT5 di bawah pili (D2011)']]},
-  {k:'wtp',x:15.675,y:-1.325,t:'Pili air luar OWT 3',rows:[['Lokasi','Bucu teres sisi lorong'],['Perangkap','FT5 di bawah pili (D2011)']]},
+  {k:'wtp',x:1.275,y:9.125,dulang:[.975,8.827,1.575,9.427],t:'Pili air luar OWT 1',rows:[['Lokasi','Di luar longkang grid A, dekat hujung grid 1'],['Tapak','Dulang 600 × 600 di tepi luar longkang, pad dalam 400 × 400, perangkap lantai FT5 ≈ 120 × 120 di bucu pad (M1008, D2011)']]},
+  {k:'wtp',x:14.625,y:9.125,dulang:[14.321,8.827,14.921,9.427],t:'Pili air luar OWT 2',rows:[['Lokasi','Di luar longkang grid A, dekat grid 6'],['Tapak','Dulang 600 × 600 di tepi luar longkang, pad dalam 400 × 400, perangkap lantai FT5 ≈ 120 × 120 di bucu pad (M1008, D2011)']]},
+  {k:'wtp',x:15.675,y:-1.325,dulang:[15.372,-1.626,15.972,-1.026],t:'Pili air luar OWT 3',rows:[['Lokasi','Bucu teres sisi lorong'],['Tapak','Dulang 600 × 600 di tepi luar longkang, pad dalam 400 × 400, perangkap lantai FT5 ≈ 120 × 120 di bucu pad (M1008, D2011)']]},
   {k:'ft',x:5.24,y:7.96,z:.45,t:'Perangkap lantai (FT3) balkoni',rows:[['Lokasi','Bucu dalam balkoni di grid 3; paip Ø100 turun di bawah papak ke saliran (D6004)']]},
   {k:'earth',x:16.27,y:2.625,t:'Kebuk pemeriksaan pembumian',rows:[['Lokasi','1200 mm dari muka dinding grid 6 (D9001)']]},
   {k:'ft',x:1.67,y:7.66,z:.45,t:'Perangkap lantai (FT4) yard',rows:[['Lokasi','Bucu yard, untuk mesin basuh']]},
@@ -445,7 +455,9 @@ const AKSEN=[{h:true,f:7.8,a1:8.4,a2:12.3,sg:-1}];
 
 /* ================= v3: alat membaca lukisan (lukisan.js) ================= */
 /* Garis grid (M1002–M1004): 1→6 = 1800 + 3300 + 3300 + 3900 + 2700 = 15 000; C→A = 3900 + 3900 = 7800 */
-const GRID={x:[['1',0],['2',1.8],['3',5.1],['4',8.4],['5',12.3],['6',15]], y:[['C',0],['B',3.9],['A',7.8]]};
+const GRID={x:[['1',0],['2',1.8],['3',5.1],['4',8.4],['5',12.3],['6',15],['7',16.2]], y:[['C',0],['B',3.9],['A',7.8]]}; // v4: grid 7 (tiang teres), M1007 "1 200", jumlah "16 200"
+/* v4: titik setting out (M1007): titik 1 pada grid 1/A, titik 2 pada grid 7/A; dua pepenjuru "17 980" = √(16.2² + 7.8²) */
+const SETOUT=[{n:'Titik setting out 1',x:0,y:7.8},{n:'Titik setting out 2',x:16.2,y:7.8}];
 /* Aras dari aras tanah (M1005, M1006) */
 const ARAS=[['±0 tanah',0],['+500 FFL',FFL],['+2850 siling bilik air',CEILW],['+3350 siling',CEIL],['+3800 atas rasuk',PLATE],['+'+Math.round(RF.ridge*1000)+' rabung',RF.ridge]];
 /* Garis potong keratan M1006 (kedudukan dalam pelan, arah pandang): paksi 'x' = satah di x tetap; arah +1 = buang sisi kecil, pandang ke arah + */
@@ -487,7 +499,7 @@ const LEMBARAN=[
   {no:'M1006-F',ruj:'M1006',t:'Keratan 2-1',hlm:'13',skala:'1:50',sec:'2-1',
    baca:'Dibelah melintang pada x = 6.37 m, dilihat ke arah grid 1: balkoni dengan kanopi, pintu lipat GD1, ruang makan, laluan dan Bilik Air 2.'},
   {no:'M1007',t:'Pelan penandaan (setting out)',hlm:'14',skala:'1:100',view:'atas',lapis:{roof:false,ceil:false,lot:true},dim:true,
-   baca:'Untuk juruukur dan kontraktor: kedudukan grid berbanding sempadan lot. Semua dinding diukur dari garis grid ini; hidupkan Pita ukur untuk menyemak mana-mana jarak.'},
+   baca:'Untuk juruukur dan kontraktor: kedudukan grid 1–7 dan A–C berbanding sempadan lot. Titik setting out 1 pada grid 1/A dan titik 2 pada grid 7/A; dua pepenjuru 17 980 untuk menyemak sudut tepat. Ofset ke sempadan bertanda "to be verified"; FFL utama +500 (sementara) dan datum ±0.00 (andaian). Hidupkan Pita ukur untuk menyemak mana-mana jarak.'},
   {no:'M1008',t:'Kerja luar',hlm:'15',skala:'1:75',view:'atas',lapis:{roof:true,land:true,lot:true},
    baca:'Apa yang dibina di luar rumah: apron konkrit 600 mm, longkang U 300 mm keliling, kebuk pemeriksaan (IC), tangki septik (IST), lubang serapan (SP), pili luar (OWT), papak turapan dan laluan ke anjung kereta.'},
   {no:'D1001',t:'Jadual kemasan',hlm:'16',skala:'–',view:'atas',lapis:{roof:false,ceil:false,furn:false},

@@ -43,6 +43,11 @@ function binaDim(){
   for(let i=0;i<Y.length-1;i++){ const a=Y[i][1], b=Y[i+1][1]; dimSeg(V,P3(xa-off,a,h),P3(xa-off,b,h),new THREE.Vector3(tk,0,0)); g.add(teks(fmtMM(b-a),P3(xa-off+.3,(a+b)/2,h),{warna:C})); }
   dimSeg(V,P3(xa,ya-off-1.25,h),P3(xb,ya-off-1.25,h),new THREE.Vector3(0,0,tk)); g.add(teks(fmtMM(xb-xa)+' (grid '+X[0][0]+'–'+X[X.length-1][0]+')',P3((xa+xb)/2,ya-off-1.0,h),{warna:C}));
   dimSeg(V,P3(xa-off-1.25,ya,h),P3(xa-off-1.25,yb,h),new THREE.Vector3(tk,0,0)); g.add(teks(fmtMM(yb-ya),P3(xa-off-1.0,(ya+yb)/2,h),{warna:C}));
+  /* v4: titik setting out dan pepenjuru semakan (M1007) */
+  { const [p1,p2]=SETOUT, d=Math.hypot(xb-xa,yb-ya);
+    for(const q of SETOUT){ for(let i=0;i<24;i++){ const a=i*Math.PI/12, b=(i+1)*Math.PI/12; V.push(q.x+.2*Math.cos(a),h,-(q.y+.2*Math.sin(a)), q.x+.2*Math.cos(b),h,-(q.y+.2*Math.sin(b))); } }
+    g.add(teks('SOP 1',P3(p1.x-.75,p1.y+.75,h),{warna:C})); g.add(teks('SOP 2',P3(p2.x+.75,p2.y+.75,h),{warna:C}));
+    V.push(xa,h,-yb, xb,h,-ya, xb,h,-yb, xa,h,-ya); g.add(teks(fmtMM(d),P3(xa+(xb-xa)*.1,yb-(yb-ya)*.1,h+.01),{warna:C})); g.add(teks(fmtMM(d),P3(xa+(xb-xa)*.9,yb-(yb-ya)*.1,h+.01),{warna:C})); }
   // Bilik: ukuran bersih antara muka dinding (mm), dilukis di aras lantai
   for(const rm of ROOMS){ rm.r.forEach((r,i)=>{ const [a,b,c,d]=bersih(r), z=rm.lv+.04; if((c-a)*(d-b)<1.2) return;
       const my=b+(d-b)*(i?.5:.36), mx=a+(c-a)*(i?.5:.3);
