@@ -156,7 +156,7 @@ function buildWalls(top){
         if(o.zh<=top) piece(s,e,z2-fh,z2,M.frame,0.07,sub);
         for(const t of (tr||[])){ const zz=z1+t, ht=(o.trH||.05)/2; if(zz<z2-0.02) piece(s,e,zz-ht,zz+ht,M.frame,0.07,sub); }
       };
-      const pivot=(at,ang,off=0)=>{ const pv=new THREE.Group(); if(horiz){ pv.position.set(st+at,0,-(fx+off)); pv.rotation.y=ang; } else { pv.position.set(fx-off,0,-(st+at)); pv.rotation.y=Math.PI/2+ang; } sub.add(pv); return pv; };
+      const pivot=(at,ang,off=0)=>{ const pv=new THREE.Group(); if(horiz){ pv.position.set(st+at,0,-(fx+off)); pv.rotation.y=ang; } else { pv.position.set(fx-off,0,-(st+at)); pv.rotation.y=Math.PI/2+ang; } pv.userData.sudut=ang; sub.add(pv); return pv; }; /* sudut: bukaan daun, dibaca oleh alat render untuk menutup pintu */
       /* Ambang luar untuk tingkap pada dinding luar (aluminium/konkrit, D3002) */
       if(o.k==='win'&&o.sill>0&&o.zs<top){
         const mid=a0+o.c, p1=horiz?[mid,fx-.3]:[fx-.3,mid], p2=horiz?[mid,fx+.3]:[fx+.3,mid];
@@ -185,7 +185,7 @@ function buildWalls(top){
         if(o.type==='D2') piece(o.s+fr,o.e-fr,FFL,FFL+.002,M.metal,.03,tagged(sub,'TSTRIP'),o.open*(T/2)); /* v4: profil T aluminium di muka dinding sisi bilik, bebibir ≈ 29 (D7005) */
         if(o.type==='GD2') piece(o.s+fr,o.e-fr,FFL,FFL+.002,M.metal,.03,tagged(sub,'TSTRIP'));               /* v4: jalur peralihan rata ruang makan ↔ dapur (D3001) */
         const off=o.open*(T/2-.02);
-        const pv=o.flip?pivot(o.e-fr,Math.PI-o.open*1.15,off):pivot(o.s+fr,o.open*1.15,off);
+        const pv=o.flip?pivot(o.e-fr,Math.PI-o.open*1.15,off):pivot(o.s+fr,o.open*1.15,off); pv.userData.daun=o.type; pv.userData.tutup=o.flip?Math.PI:0;
         if(o.k==='door'){ bx(pv,w,leafH,0.04,o.type==='D2'?M.doorIn:M.door,w/2,FFL+leafH/2,0);
           if(o.type==='MD1'){ for(const sd of [-1,1]){ bx(pv,0.03,0.9,0.03,M.steel,w-0.175,FFL+1.035,sd*0.075); for(const dz of [-.38,.38]) bx(pv,0.02,0.02,0.055,M.steel,w-0.175,FFL+1.035+dz,sd*0.045); } } // IM05: pemegang tarik keluli tahan karat 900 mm, kedua-dua belah (D3003)
           else { bx(pv,0.14,0.02,0.05,M.chrome,w-0.1,FFL+.9,0.03); bx(pv,0.14,0.02,0.05,M.chrome,w-0.1,FFL+.9,-0.03); } } // pemegang tuil 900 AFL (D3001; D3004 menulis 1050)

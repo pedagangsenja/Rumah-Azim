@@ -32,8 +32,12 @@ srv.listen(0, '127.0.0.1', async () => {
     scene.traverse(o => { const v = o.userData && o.userData.info; if (typeof v === 'string' && !o.name) o.name = v;
       if (o.userData && o.userData.room) o.name = 'room_' + o.userData.room.id; });
     scene.traverse(o => { if (o.isMesh && o.userData.info === 'GABLE') o.material.name = 'siding';
-      if (o.isMesh && o.userData.info === 'LOT') o.visible = false; });
+      if (o.isMesh && o.userData.info === 'LOT') o.visible = false;
+      if (o.userData && o.userData.info === 'PONDOK') o.visible = false;   // tapak pondok sedia ada ialah anotasi, bukan objek
+      const v = o.userData && o.userData.info; if (v && typeof v === 'object' && v.rows && v.rows[0] && v.rows[0][0] === 'Kanopi dilukis') o.name = 'pokok'; });
     lotG.visible = false;
+    // pintu D1 (dapur ↔ yard) ditutup dalam render supaya daun terbuka tidak menutup pandangan dapur
+    scene.traverse(o => { if (o.userData && o.userData.daun === 'D1') o.rotation.y -= o.userData.sudut - o.userData.tutup; });
     // InstancedMesh -> jejaring biasa (rumpun rumput tidak dieksport; rumput dibina semula di Blender)
     const inst = []; scene.traverse(o => { if (o.isInstancedMesh) inst.push(o); });
     for (const im of inst) {

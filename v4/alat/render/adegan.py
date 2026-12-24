@@ -286,7 +286,7 @@ sunL = bpy.data.lights.new('matahari', 'SUN'); sunL.angle = math.radians(0.55)
 sun = bpy.data.objects.new('matahari', sunL); sc.collection.objects.link(sun)
 
 # ---------------- Kamera ----------------
-def cam(name, pos, look, lens=24, pano=False):
+def cam(name, pos, look, lens=24, pano=False, orto=0, anjak=None):
     c = bpy.data.cameras.new(name); o = bpy.data.objects.new(name, c); sc.collection.objects.link(o)
     o.location = pos
     if pano:
@@ -296,8 +296,10 @@ def cam(name, pos, look, lens=24, pano=False):
         o.rotation_euler = (math.radians(90), 0, math.radians(-90))
     else:
         c.lens = lens; c.sensor_width = 36
+        if anjak is not None: look = (look[0], look[1], pos[2])   # kamera rata + anjakan kanta: garis tegak kekal tegak
         d = Vector(look) - Vector(pos); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-        c.shift_y = 0.0
+        c.shift_y = anjak or 0.0
+        if orto: c.type = 'ORTHO'; c.ortho_scale = orto   # tampak / aksonometri: lebar bingkai dalam meter
     c.clip_start = 0.05; c.clip_end = 600
     return o
 cam('luar_pagi', (24.0, -9.0, 1.7), (10.0, 3.2, 2.0), 26)
@@ -308,7 +310,31 @@ cam('lanai_petang', (19.6, 7.4, 1.55), (13.5, 4.6, 1.8), 22)
 cam('dalam_tamu', (8.6, 7.4, 1.5), (12.2, 4.6, 0.9), 16)
 cam('dalam_makan', (5.35, 4.15, 1.5), (8.2, 7.0, 0.9), 16)
 cam('dalam_bilik1', (14.75, 0.8, 1.55), (11.8, 2.9, 0.9), 16)
-cam('dalam_dapur', (4.0, 4.15, 1.6), (2.4, 7.4, 1.0), 14)
+cam('dalam_dapur', (4.0, 4.15, 1.7), (2.7, 7.5, 1.7), 14, anjak=-0.11)
+# v4: syot tambahan — setiap bilik, bilik air, yard, sisi belakang
+cam('luar_belakang', (-4.0, 15.5, 1.7), (3.5, 6.0, 1.9), 26)
+cam('luar_selatan', (-8.0, -7.5, 1.7), (3.5, 2.5, 1.9), 26)
+cam('luar_balkoni', (6.75, 12.6, 1.6), (6.75, 7.6, 1.75), 28)
+cam('dalam_bilik2', (7.75, 2.75, 1.7), (8.3, 0.3, 1.7), 14, anjak=-0.12)
+cam('dalam_bilik3', (4.9, 3.0, 1.7), (3.4, 0.7, 1.7), 14, anjak=-0.12)
+cam('dalam_bilik4', (1.6, 3.55, 1.7), (1.2, 0.5, 1.7), 14, anjak=-0.12)
+cam('dalam_ba1', (10.6, 1.6, 1.8), (9.75, 0.3, 1.8), 12, anjak=-0.13)
+cam('dalam_ba2', (6.6, 1.62, 1.8), (6.6, 0.1, 1.8), 12, anjak=-0.13)
+cam('dalam_ba3', (1.55, 4.3, 1.8), (0.2, 4.6, 1.8), 12, anjak=-0.13)
+cam('dalam_yard', (0.3, 5.3, 1.75), (1.4, 7.5, 1.75), 14, anjak=-0.11)
+# tampak ortografik (nama ikut M1005) dan aksonometri potong (bumbung & siling disembunyikan oleh render.py); bingkai bermula pada aras tanah
+cam('tampak_e1', (60.0, 3.9, 3.75), (0.0, 3.9, 3.75), orto=13.5).data.clip_start = 30
+cam('tampak_e2', (8.1, -60.0, 4.05), (8.1, 0.0, 4.05), orto=20.5).data.clip_start = 48
+cam('tampak_e3', (-60.0, 3.9, 3.75), (0.0, 3.9, 3.75), orto=13.5).data.clip_start = 48
+cam('tampak_e4', (8.1, 60.0, 4.05), (8.1, 0.0, 4.05), orto=20.5).data.clip_start = 40
+cam('potong_atas', (8.1, -11.1, 38.6), (8.1, 3.9, 1.5), orto=23.0)   # aksonometri 68° dari sisi grid C
+# panorama 360° (equirectangular); mata ≈ 1.15 m di atas lantai seperti syot dalaman
+cam('pano_tamu', (10.3, 4.65, 1.65), None, pano=True)
+cam('pano_makan', (7.9, 4.6, 1.65), None, pano=True)
+cam('pano_dapur', (3.45, 5.3, 1.65), None, pano=True)
+cam('pano_bilik1', (12.9, 1.4, 1.65), None, pano=True)
+cam('pano_lanai', (13.0, 5.3, 1.6), None, pano=True)
+cam('pano_luar', (21.5, 6.0, 1.7), None, pano=True)
 
 # ---------------- Tetapan render ----------------
 sc.render.engine = 'CYCLES'

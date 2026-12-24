@@ -36,14 +36,48 @@ SHOTS = {
   'dalam_makan': (16.5, 1600, 900, 128, 0.6),
   'dalam_bilik1': (16.5, 1600, 900, 128, 0.7),
   'dalam_dapur': (12.5, 1600, 900, 128, 0.5),
+  # v4
+  'luar_belakang': (16.5, 1600, 900, 128, 0.0),
+  'luar_selatan': (9.5, 1600, 900, 128, -0.1),
+  'luar_balkoni': (16.0, 1600, 900, 128, 0.0),
+  'dalam_bilik2': (9.5, 1600, 900, 128, 0.7),
+  'dalam_bilik3': (9.5, 1600, 900, 128, 0.7),
+  'dalam_bilik4': (9.5, 1600, 900, 128, 0.7),
+  'dalam_ba1': (10.0, 1600, 900, 128, 1.2),
+  'dalam_ba2': (10.0, 1600, 900, 128, 1.2),
+  'dalam_ba3': (12.5, 1600, 900, 128, 1.2),
+  'dalam_yard': (15.0, 1600, 900, 128, 0.4),
+  'tampak_e1': (12.0, 1600, 900, 96, -0.2),
+  'tampak_e2': (12.0, 1600, 640, 96, -0.2),
+  'tampak_e3': (12.0, 1600, 900, 96, -0.2),
+  'tampak_e4': (12.0, 1600, 640, 96, -0.2),
+  'potong_atas': (12.0, 1600, 900, 128, -0.1),
+  'pano_tamu': (16.5, 3072, 1536, 72, 0.6),
+  'pano_makan': (16.5, 3072, 1536, 72, 0.6),
+  'pano_dapur': (12.5, 3072, 1536, 72, 0.5),
+  'pano_bilik1': (16.5, 3072, 1536, 72, 0.7),
+  'pano_lanai': (17.25, 3072, 1536, 64, 0.2),
+  'pano_luar': (12.75, 3072, 1536, 64, -0.3),
 }
+# Matahari persembahan bagi tampak ortografik dan aksonometri: (azimut pelan dari +x ke +y, altitud) dalam darjah — bayang 45° dari kiri atas, bukan waktu sebenar
+SURIA = {'tampak_e1': (-45, 40), 'tampak_e2': (-135, 40), 'tampak_e3': (135, 40), 'tampak_e4': (45, 40), 'potong_atas': (-150, 62)}
+SOROK = {'potong_atas': ('roof', 'ceilings', 'lights')}
+for _n in ('tampak_e1', 'tampak_e2', 'tampak_e3', 'tampak_e4'): SOROK[_n] = ('pokok', 'far_trees')   # kumpulan GLB yang disembunyikan
 
+def ancestors(o):
+    names = []
+    while o:
+        names.append(o.name.split('.')[0]); o = o.parent
+    return names
+for o in bpy.data.objects: o['_sorok_asal'] = o.hide_render
 world = sc.world; sky = next(n for n in world.node_tree.nodes if n.type == 'TEX_SKY')
 sun = bpy.data.objects['matahari']
-def set_time(hour):
+def set_time(hour, suria=None):
     alt, az = sun_at(hour)
     r = az - math.radians(UTARA)
     d = Vector((math.cos(r) * math.cos(alt), -math.sin(r) * math.cos(alt), math.sin(alt)))   # arah ke matahari (Blender); utara = +x diputar UTARA° ke +y
+    if suria:
+        az2, alt = math.radians(suria[0]), math.radians(suria[1]); d = Vector((math.cos(az2) * math.cos(alt), math.sin(az2) * math.cos(alt), math.sin(alt)))
     sun.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
     a = math.degrees(alt)
     sun.data.energy = max(0.0, min(1.0, (a + 1) / 6)) * 4.2
@@ -56,8 +90,11 @@ OUT = os.path.join(D, 'out')
 os.makedirs(OUT, exist_ok=True)
 for name in shots:
     hour, w, h, spp, ev = SHOTS[name]
-    a = set_time(hour)
+    a = set_time(hour, SURIA.get(name))
     sc.camera = bpy.data.objects[name]
+    sorok = SOROK.get(name, ())
+    for o in bpy.data.objects:
+        o.hide_render = any(k in sorok for k in ancestors(o)) if sorok else o.get('_sorok_asal', o.hide_render)
     sc.render.resolution_x, sc.render.resolution_y = (w // 4, h // 4) if TEST else (w, h)
     sc.render.resolution_percentage = 100
     sc.cycles.samples = 24 if TEST else (SPP or spp)
