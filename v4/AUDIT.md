@@ -181,6 +181,17 @@ Status: **Sama** = model sudah betul · **Dibetulkan** = v3 diubah · **Maklumat
 
 27. Nombor lembaran dibetulkan: M1005-A/B, M1006-A hingga F, D2001-A/B, D9002-A/B. Skala: D1009, D2011, D2012 ialah 1:75; D7001–D7005 berlabel 1:25 tetapi dilukis 1:2.5.
 
+### Dapatan yang tidak diterapkan
+
+Enam dapatan kecil dibiarkan kerana bacaan lukisan tidak cukup pasti; model kekal seperti v3:
+
+- Titik bekalan pemanas air Bilik Air 1: beza 25–50 mm, datum dimensi tidak jelas (D2004).
+- Blok tandas WC1: beza −41 / −28 mm; bentuk model ialah bentuk am, bukan produk sebenar.
+- Pintu kebuk pam (M1008): skop masa hadapan, tidak dimodelkan.
+- Kedudukan daun lipat D3 semasa terbuka: bacaan berkeyakinan rendah.
+- Kabinet atas di kaki dapur sisi ruang makan: 350 lawan 449 mm dalam; M1004 diikut.
+- Tinggi birai Bilik Air 2: ≈ 45 mm lebih tinggi dalam satu elevation; tidak pasti.
+
 ### Fungsi baharu v4
 
 - **Tab Kerja**: memaparkan model ikut jenis kerja (struktur dan dinding, bumbung, pintu dan tingkap, kemasan, sanitari dan paip, elektrik dan A/C, kerja besi, kerja luar), dengan objek kerja lain dipudarkan.
