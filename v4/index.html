@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banglo Azim 3D · v4 DEC2026</title>
+<meta name="description" content="Model 3D interaktif banglo 4 bilik, 3 bilik air — v4: set lukisan tender AZR DEC2026 diaudit dua kali, dengan paparan ikut jenis kerja, kad bilik, jadual dan alat membaca lukisan untuk kontraktor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Model 3D banglo"></canvas>
+
+<header class="sheet">
+  <div class="eyebrow">AZR · Tender DEC2026 · Model 3D v4</div>
+  <h1>Banglo Azim</h1>
+  <p>Kangar, Perlis · 4 bilik, 3 bilik air · diaudit lawan 65 halaman lukisan</p>
+  <a class="v-link" href="../v3/">← Model v3</a> <a class="v-link" href="../v2/">v2</a> <a class="v-link" href="../">v1</a>
+  <div class="modes" role="group" aria-label="Mod paparan">
+    <button type="button" class="mode" data-mode="3d" aria-pressed="true">Model 3D</button>
+    <button type="button" class="mode" data-mode="galeri" aria-pressed="false">Galeri</button>
+  </div>
+</header>
+
+<section id="galeri" class="ov" hidden aria-label="Galeri render">
+  <div class="g-stage" id="gStage">
+    <img id="gImg" alt="" decoding="async">
+    <button type="button" class="g-nav prev" id="gPrev" aria-label="Gambar sebelum">‹</button>
+    <button type="button" class="g-nav next" id="gNext" aria-label="Gambar seterusnya">›</button>
+  </div>
+  <div class="g-foot">
+    <div class="g-cap"><div><div class="eyebrow" id="gMeta"></div><h2 id="gT"></h2></div><span class="g-count" id="gCount"></span></div>
+    <div class="g-thumbs" id="gThumbs"></div>
+    <p class="g-note">Render Blender Cycles daripada model v4 yang sama (warna D1007/D1009, perabot M1004). Ukuran ikut lukisan; tekstur bahan, perabot lepas dan landskap ialah ilustrasi.</p>
+  </div>
+</section>
+
+<div class="panel">
+  <div class="card">
+    <section class="info" id="info" hidden aria-live="polite">
+      <div class="info-head">
+        <div><div class="eyebrow" id="infoRef"></div><h2 id="infoT"></h2></div>
+        <button type="button" class="x" id="infoX" aria-label="Tutup maklumat">×</button>
+      </div>
+      <dl id="infoRows"></dl>
+    </section>
+
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="Kawalan">
+        <button type="button" role="tab" id="tb-p" aria-selected="true" aria-controls="tab-p">Paparan</button>
+        <button type="button" role="tab" id="tb-l" aria-selected="false" aria-controls="tab-l">Lapisan</button>
+        <button type="button" role="tab" id="tb-k" aria-selected="false" aria-controls="tab-k">Kemasan</button>
+        <button type="button" role="tab" id="tb-d" aria-selected="false" aria-controls="tab-d">Lukisan</button>
+      </div>
+      <button type="button" class="tog" id="panelTog" aria-expanded="true" aria-label="Kecilkan panel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <div class="body" id="tab-p" role="tabpanel">
+      <div class="grp">
+        <div class="lbl">Sudut pandangan</div>
+        <div class="seg">
+          <button type="button" class="btn view" data-view="3d" aria-pressed="true">3D</button>
+          <button type="button" class="btn view" data-view="atas" aria-pressed="false">Pelan atas</button>
+          <button type="button" class="btn view" data-view="depan" aria-pressed="false">Depan</button>
+          <button type="button" class="btn view" data-view="jalan" aria-pressed="false">Jalan</button>
+        </div>
+      </div>
+      <div class="grp">
+        <label class="lbl" for="masa">Waktu matahari · <span class="swname" id="masaT"></span></label>
+        <input type="range" id="masa" min="6.5" max="19.5" step="0.25" value="16">
+      </div>
+      <div class="grp">
+        <label class="lbl" for="tour">Lawat bilik</label>
+        <select id="tour"><option value="">Pilih bilik untuk masuk…</option></select>
+      </div>
+    </div>
+
+    <div class="body" id="tab-l" role="tabpanel" hidden>
+      <div class="chips">
+        <button type="button" class="chip" data-layer="roof" aria-pressed="false">Bumbung</button>
+        <button type="button" class="chip" data-layer="cut" aria-pressed="false">Potong dinding</button>
+        <button type="button" class="chip" data-layer="ceil" aria-pressed="true">Siling</button>
+        <button type="button" class="chip" data-layer="light" aria-pressed="true">Lampu &amp; kipas</button>
+        <button type="button" class="chip" data-layer="furn" aria-pressed="true">Perabot</button>
+        <button type="button" class="chip" data-layer="glb" aria-pressed="true">Perabot terperinci</button>
+        <button type="button" class="chip" data-layer="san" aria-pressed="true">Sanitari</button>
+        <button type="button" class="chip" data-layer="label" aria-pressed="true">Label bilik</button>
+        <button type="button" class="chip" data-layer="land" aria-pressed="true">Landskap</button>
+        <button type="button" class="chip" data-layer="lot" aria-pressed="true">Sempadan lot</button>
+      </div>
+      <p class="note">Bumbung dimatikan automatik dalam Pelan atas. Siling hanya kelihatan dari bawah, jadi ia paling jelas semasa melawat bilik atau berjalan.</p>
+      <p class="note">Perabot terperinci: model 3D yang dibina dalam Blender pada saiz M1004 dan keratan M1006. Matikan untuk bentuk ringkas (lebih ringan di telefon).</p>
+    </div>
+
+    <div class="body" id="tab-k" role="tabpanel" hidden>
+      <div class="grp"><div class="lbl">Warna luar · D1007</div><dl class="gaya-dl" id="warnaInfo"></dl></div>
+      <div class="grp"><div class="lbl">Bumbung · <span class="swname" id="n-roof"></span></div><div class="sws" id="sw-roof"></div></div>
+      <div class="grp"><div class="lbl">Dinding · <span class="swname" id="n-wall"></span></div><div class="sws" id="sw-wall"></div></div>
+      <div class="grp"><div class="lbl">Bingkai aluminium · <span class="swname" id="n-frame"></span></div><div class="sws" id="sw-frame"></div></div>
+      <div class="grp"><div class="lbl">Daun pintu kayu · <span class="swname" id="n-door"></span></div><div class="sws" id="sw-door"></div></div>
+      <div class="grp">
+        <label class="lbl" for="floorRoom">Lantai bilik</label>
+        <select id="floorRoom"></select>
+        <div class="sws" id="sw-floor"></div>
+        <div class="swname" id="n-floor"></div>
+      </div>
+      <button type="button" class="btn" id="resetFin">Kembali ke kemasan lukisan (D1007)</button>
+    </div>
+
+    <div class="body" id="tab-d" role="tabpanel" hidden>
+      <div class="grp">
+        <label class="lbl" for="sheet">Lembaran lukisan · <span class="swname" id="shMeta"></span></label>
+        <select id="sheet"><option value="">Pilih lembaran (M1001–D9004)…</option></select>
+        <p class="note" id="shBaca"></p>
+        <div class="chips" id="shItems"></div>
+        <button type="button" class="btn" id="shClr" hidden>Kosongkan pilihan lembaran</button>
+      </div>
+      <div class="grp">
+        <label class="lbl" for="secPos">Potongan keratan · <span class="swname" id="secT">tiada</span></label>
+        <div class="secs" id="secBtns"></div>
+        <input type="range" id="secPos" min="-1.2" max="16.6" step="0.025" value="7.5" disabled aria-label="Kedudukan satah potong">
+        <button type="button" class="btn" id="secTegak" disabled>Pandang tegak lurus (seperti lukisan keratan)</button>
+      </div>
+      <div class="grp">
+        <div class="lbl">Ukuran</div>
+        <div class="chips">
+          <button type="button" class="chip" id="cDim" aria-pressed="false">Dimensi lukisan</button>
+          <button type="button" class="chip" id="cTape" aria-pressed="false">Pita ukur</button>
+        </div>
+        <p class="note">Dimensi lukisan: grid 1–6 / A–C, ukuran bersih bilik, saiz bukaan dan aras, semuanya dalam mm. Pita ukur: ketik dua titik pada model; titik dikunci ke bucu terdekat.</p>
+      </div>
+    </div>
+
+    <p class="note">Ketik dinding, tingkap, pintu, bumbung, lampu, sanitari, perabot, lantai atau tapak untuk maklumat. Seret untuk putar, cubit untuk zum. Model anggaran daripada set tender DEC2026; bukan lukisan pembinaan.</p>
+  </div>
+</div>
+<div id="walk" hidden>
+  <div class="walk-top"><span class="eyebrow">Mod jalan</span><strong id="walkRoom">Laman</strong></div>
+  <button type="button" class="walk-x" id="walkX">Keluar</button>
+  <div class="joy" id="joy" role="application" aria-label="Kayu bedik: seret untuk berjalan"><div class="joy-k" id="joyK"></div></div>
+  <p class="walk-hint" id="walkHint">Seret bulatan untuk berjalan. Seret skrin untuk memandang.</p>
+</div>
+<div id="hud" hidden aria-live="polite"></div>
+<div id="err" hidden>Model 3D tidak dapat dimuatkan. Muat semula halaman.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/model.js"></script>
+<script src="js/landskap.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/jalan.js"></script>
+<script src="js/galeri.js"></script>
+<script src="js/lukisan.js"></script>
+</body>
+</html>
