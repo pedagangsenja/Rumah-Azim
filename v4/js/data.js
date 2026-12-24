@@ -90,6 +90,7 @@ const INFO={
   AC:{t:'Unit dalam A/C (split, masa depan)',ref:'D9003 · D9004',rows:[['Unit dalam','7: dapur, ruang makan, ruang tamu, Bilik 1–4; 900 × 300 tinggi, 150 mm di bawah siling (FFL + 2400 → 2700)'],['Unit luar','7, 750 × 300 × 600 atas pendakap, 150 mm dari muka dinding, +2.65 → +3.25; ruang bebas 2600 mm dari tanah (D9004)'],['Titik sambungan','Kotak terbenam 2550 mm dari FFL; sarung dinding Ø75 mencerun ke luar'],['Kondensat','Paip uPVC ke longkang perimeter'],['Skop','Unit dipasang kemudian; kapasiti tidak dinyatakan']]},
   PATH:{t:'Laluan simen-pasir',ref:'M1008',rows:[['Kemasan','Screed simen-pasir, kemasan berus tidak licin'],['Lebar','Laluan 1: 1050 mm (hujung grid 1); laluan 2: 1350 mm (grid 6–7)'],['Panjang','Dari apron grid A ke anjung kereta sedia ada (berubah)'],['Aras','Condong mengikut aras anjung kereta sedia ada; kontraktor sahkan di tapak']]},
   PAVE:{t:'Papak turapan konkrit pratuang',ref:'M1007 · M1008',rows:[['Kemasan','Kelabu semula jadi'],['Kawasan','2700 × 6000 mm, sebelah teres di luar grid 7'],['Aras','+50 mm'],['Saiz papak','Ikut cadangan kontraktor (model ≈540 mm)']]},
+  PONDOK:{t:'Pondok sedia ada (dirobohkan)',ref:'M1001 · M1008',rows:[['Status','Sedia ada; lukisan menandakannya "existing hut to be demolished"'],['Saiz dilukis','≈ 4.9 × 2.33 m (garis putus)'],['Kenapa penting','Bertindih dengan longkang grid A, laluan 1 dan pili OWT 1: perlu dirobohkan sebelum kerja luar bermula']]},
   PORCH:{t:'Anjung kereta sedia ada',ref:'M1007 · M1008',rows:[['Status','Sedia ada, di luar skop; konteks sahaja'],['Saiz','Anggaran daripada pelan 1:100']]},
   SETBACK:{t:'Garisan anjakan',ref:'M1007 · M1008',rows:[['Jalan berturap','6100 mm dari sempadan'],['Jalan dalam','3050 mm dari sempadan'],['Nota','Dilukis daripada sempadan M1001 (≈)']]},
   SWPIPE:{t:'Paip lepasan air ribut',ref:'M1008',rows:[['Jenis','Paip uPVC dengan injap kepak sehala dan batu pitching di hujung'],['Laluan','Sump ke titik lepasan di luar sempadan selatan (bendang)'],['Nota','Lokasi akhir, aras invert dan saiz paip tertakluk pengesahan di tapak']]}
@@ -245,21 +246,25 @@ const DBPOS=[11.65,3.975]; // papan agihan: dinding grid B, sisi ruang tamu (D90
 /* Cucur 725 mm dari muka dinding = 0.80 m dari grid. Cerun 30°. Rabung utama ≈ +6.36 m (M1005 tulis maksimum 6400; elevation 1:100 melukis 6.27).
    Gable di atas lanai & teres: rabung di tengah lanai (y = 5.85), hujung pada grid 6 + 1.2 + 0.8. */
 /* v3: aras ikut keratan 1:50 dan D5001 1:10: atas jubin di hujung cucur ≈ +3.655, puncak ≈ +6.36 (nota "max 6400"); fascia 25 × 200 pada 650 dari muka dinding (jubin terjulur 75) */
-const RF={x0:-.8, x1:15.8, y0:-.8, y1:8.6, ridge:6.36, pitch:Math.PI/6, gx:17.0, gy:5.85, depth:.22, gableX:16.2, fasciaIn:.075, fasciaH:.2};
+const RF={x0:-.8, x1:15.8, y0:-.8, y1:8.6, ridge:6.36, pitch:Math.PI/6, gx:17.0, gy:5.85, depth:.28, gableX:16.2, fasciaIn:.075, fasciaH:.2, fasciaAtas:3.625, bolong:{w:.3,h:.45,z:4.1}};
+/* v4 (D5001 1:10, diukur): bawah sofit dari bawah fascia +3.425 naik 30° ke muka dinding pada +3.786, iaitu 280 mm di bawah satah atas jubin (dahulu 220);
+   fascia 25 × 200 pada +3.425 → +3.625. Bolong gable 300 × 450, bawahnya 300 mm di atas rasuk +3.80 (M1005 E1). */
 
 /* ================= Kemasan dinding bilik air (D1001–D1004) ================= */
 /* kit: sisi dinding berjubin Kit Kat ('y1' = sisi y kecil, 'y2' = sisi y besar, 'x1', 'x2'); kz = tinggi mula dari lantai */
 const WTILE={ba1:{kit:['y1','y2'],kz:.9}, ba2:{}, ba3:{}};
 
 /* ================= Paip udara VP (M1001, M1002) ================= */
-const VPIPE=[{n:'VP1',x:9.30,y:-.13},{n:'VP2',x:6.0,y:-.13},{n:'VP3',x:-.13,y:3.9}]; // M1002 & E2/E3, diukur pada skala 1:100
+const VPIPE=[{n:'VP1',x:9.30,y:-.15},{n:'VP2',x:6.0,y:-.15},{n:'VP3',x:-.15,y:3.9}]; // v4: pusat paip 75 mm dari muka dinding (M1005 E2/E3/E4, D5001)
 
 /* ================= Tapak (M1001, M1002) ================= */
-/* Utara ke arah jalan berturap (+x), seperti anak panah semua helaian. Bering M1001 dirujuk pada sisi rumah keluarga (0°);
-   utara sebenar (Google Earth) ialah paksi +x diputar 8.9° ke arah +y. Sempadan ikut bering & jarak M1001 (dilalui lawan arah jam).
+/* Utara LUKISAN = paksi +x (ke arah jalan berturap): anak panah utara pada M1001, M1002, M1003, M1004, M1007, M1008 dan D9001 tepat selari dengan grid,
+   dan bering sempadan M1001 dirujuk pada sisi rumah keluarga (0°00'00"). v4: kompas menunjukkan utara lukisan.
+   Utara sebenar (anggaran daripada imej satelit, bukan daripada lukisan) ialah paksi +x diputar ≈ 8.9° ke arah +y; hanya kedudukan matahari menggunakannya.
+   Sempadan ikut bering & jarak M1001 (dilalui lawan arah jam).
    v3: bucu sempadan diukur pada garis sempadan vektor M1001 (panjang sisi 26.94 / 16.09 / 27.83 / 12.00 m sepadan dengan teks bering); muka luar dinding grid 1
    jatuh tepat pada garis anjakan 3050. Dimensi bertulis "3 000" dan "2 000" tidak sepadan dengan sempadan yang dilukis: perlu disahkan arkitek (README). */
-const UTARA=8.9; // darjah: sudut utara sebenar dari paksi +x pelan, lawan arah jam (ke arah +y)
+const UTARA=8.9; // darjah (≈, anggaran): sudut utara sebenar dari paksi +x pelan, lawan arah jam (ke arah +y); matahari sahaja
 const LOT=[[-3.125,9.301],[23.81,9.301],[24.405,-6.78],[-3.125,-2.70]];
 const LOT_SIDES=[['Barat','26.94 m','S 0°00′00″ W','rumah keluarga'],['Utara','16.09 m','S 87°52′59″ W','jalan berturap'],['Timur','27.83 m','N 8°26′09″ E','jalan dalam'],['Selatan','12.00 m','N 90°00′00″ E','bendang']];
 /* Jalan: konteks sahaja, lebar anggaran. off = jarak tepi dalam dari sempadan, w = lebar */
@@ -272,8 +277,8 @@ const TREES=[
 ];
 /* Kemudahan tapak & kerja luar (M1007, M1008, D2011, D2012; diukur pada skala 1:75 ≈); z = aras tapak */
 const UTIL=[
-  {k:'ist',x:-.173,y:-2.42,d:1.65,t:'Tangki septik individu (IST)',rows:[['Jenis','Diluluskan SPAN, saiz ikut cadangan kontraktor'],['Diameter dilukis','Ø1650 mm (M1008)'],['Tapak','Papak asas anti-apung (M1008)']]},
-  {k:'sp',x:1.377,y:-2.42,d:1.2,t:'Lubang serapan (soakaway, SP)',rows:[['Diameter dilukis','Ø1200 mm'],['Tapak','Papak asas anti-apung (M1008)'],['Nota','Saiz & kedalaman ikut cadangan kontraktor']]},
+  {k:'ist',x:-.173,y:-2.42,d:1.5,t:'Tangki septik individu (IST)',rows:[['Jenis','Diluluskan SPAN, saiz ikut cadangan kontraktor'],['Diameter dilukis','Ø1500 mm (M1001, M1002, M1008; diukur daripada vektor)'],['Tapak','Papak asas anti-apung ≈ 1700 × 1700 mm, garis putus (M1002, M1008)'],['Kedudukan','Ikut M1002 dan M1008; M1001 melukisnya ≈ 100 mm ke arah grid 1 dan grid C. Tepi tangki dan papak asas menyentuh garis sempadan jalan dalam: sahkan di tapak']]},
+  {k:'sp',x:1.377,y:-2.42,d:1.2,t:'Lubang serapan (soakaway, SP)',rows:[['Diameter dilukis','Ø1200 mm'],['Tapak','Tiada papak asas dilukis pada M1002 dan M1008; M1001 melukis satu segi empat putus 2900 × 1600 mengelilingi IST dan SP'],['Nota','Saiz & kedalaman ikut cadangan kontraktor']]},
   {k:'ic',x:7.2,y:-1.3,t:'Kebuk pemeriksaan IC 1'},{k:'ic',x:3.0,y:-1.3,t:'Kebuk pemeriksaan IC 2'},{k:'ic',x:-1.3,y:7.8,t:'Kebuk pemeriksaan IC 3'},
   {k:'ic',x:-1.3,y:3.9,t:'Kebuk pemeriksaan IC 4'},{k:'ic',x:-1.3,y:-1.3,t:'Kebuk pemeriksaan IC 5'},
   {k:'sump',x:-1.98,y:8.63,t:'Sump 600 × 600 mm',rows:[['Binaan','Konkrit bertetulang, jeriji boleh tanggal'],['Saluran keluar','Paip uPVC air ribut ke titik lepasan (M1008)'],['Aras invert','Perlu disahkan']]},
@@ -285,7 +290,7 @@ const UTIL=[
   {k:'gt',x:9.45,y:-.2,z:.05,t:'Gully trap GT 1',rows:[['Lokasi','Apron di luar Bilik Air 1, sebelah VP 1'],['Saiz','Ikut cadangan kontraktor']]},
   {k:'gt',x:6.15,y:-.2,z:.05,t:'Gully trap GT 2',rows:[['Lokasi','Apron di luar Bilik Air 2, sebelah VP 2'],['Saiz','Ikut cadangan kontraktor']]},
   {k:'gt',x:-.2,y:4.05,z:.05,t:'Gully trap GT 3',rows:[['Lokasi','Apron di luar Bilik Air 3, sebelah VP 3'],['Saiz','Ikut cadangan kontraktor']]},
-  {k:'grt',x:2.17,y:8.05,z:.05,w:.6,l:.3,t:'Perangkap gris (GRT)',rows:[['Lokasi','Di luar dinding dapur (grid A, dekat grid 2)'],['Saiz dilukis','≈600 × 300 mm'],['Jenis','Ikut cadangan kontraktor']]},
+  {k:'grt',x:2.173,y:8.075,z:.05,w:.6,l:.3,t:'Perangkap gris (GRT)',rows:[['Lokasi','Di luar dinding dapur (grid A, dekat grid 2)'],['Saiz dilukis','≈600 × 300 mm'],['Jenis','Ikut cadangan kontraktor']]},
   {k:'wtp',x:1.275,y:9.125,t:'Pili air luar OWT 1',rows:[['Lokasi','Di luar longkang grid A, dekat hujung grid 1'],['Perangkap','FT5 di bawah pili (D2011)']]},
   {k:'wtp',x:14.625,y:9.125,t:'Pili air luar OWT 2',rows:[['Lokasi','Di luar longkang grid A, dekat grid 6'],['Perangkap','FT5 di bawah pili (D2011)']]},
   {k:'wtp',x:15.675,y:-1.325,t:'Pili air luar OWT 3',rows:[['Lokasi','Bucu teres sisi lorong'],['Perangkap','FT5 di bawah pili (D2011)']]},
@@ -297,9 +302,17 @@ const UTIL=[
   {k:'outlet',x:-6.2,y:8.7,t:'Titik lepasan air ribut',rows:[['Binaan','Hujung paip uPVC, injap kepak sehala, batu pitching'],['Lokasi','Di luar sempadan selatan (bendang); lokasi akhir perlu disahkan']]}
 ];
 /* Kerja luar (M1007, M1008): laluan screed, papak turapan, anjung kereta sedia ada (konteks), paip air ribut */
-const PATHS=[[-.075,8.775,.975,12.24],[14.925,8.775,16.275,12.93]];
+const PATHS=[[-.075,8.475,.975,12.275],[14.925,8.475,16.275,12.935]]; // v4: bermula di tepi apron dan melintasi longkang (garis longkang putus di bawah laluan: M1002, M1007, M1008)
 const PAVE={x1:17.275,y1:2.85,x2:19.975,y2:8.85,m:.55,s:.5}; // 5 × 11 papak 500 × 500 pada jarak pusat 550 (M1002: "2 700" × "6 000")
-const PORCH=[[[-.45,12.24],[1.73,12.24],[1.73,12.94],[9.96,12.94],[9.96,15.95],[-.45,15.95]],[[9.96,12.94],[21.4,12.94],[21.4,15.95],[9.96,15.95]]];
+const PORCH=[[[-.411,12.272],[2.007,12.272],[2.007,12.933],[9.999,12.933],[9.999,15.955],[.186,15.955],[.186,14.474],[-.411,14.474]],[[9.999,12.933],[21.429,12.933],[21.429,15.955],[9.999,15.955]]]; // v4: garis vektor M1001
+/* v4: longkang U pratuang 300 (M1006 keratan 1-1, M1008): garis tengah; atas dinding pada ±0.00, dasar separuh bulat ≈ −0.16, alas konkrit, tebing luar 50 naik ke +0.05 */
+const DRAIN=[[-.825,-.825],[15.825,-.825],[15.825,3.075],[17.025,3.075],[17.025,8.625],[-.825,8.625]];
+const LONGKANG={w:.3,dinding:.04,atas:0,dasar:-.16,tapak:-.2,alas:-.25,tebing:.05,tebingAtas:.05};
+const TUTUP_LONGKANG={x:17.025,y1:3.4,y2:8.3,n:10}; // 10 penutup berjeriji ≈ 490 di sisi teres (M1002, M1007, M1008)
+const PONDOK=[[.38,9.44],[5.22,8.67],[5.59,10.97],[.75,11.74]]; // pondok sedia ada 'to be demolished' ≈ 4.9 × 2.33 m (M1001, M1008)
+const PAPAK_IST=[-1.026,-3.273,.676,-1.575]; // papak asas IST, garis putus (M1002, M1008)
+/* v4: jalur cat plinth EC03 hingga FFL pada muka luar dinding (D1008: keempat-empat tampak mewarnakan +0.05 → +0.50) */
+const JALUR_EC03=[[-.075,-.08,15.075,-.075],[15.075,-.075,15.08,4.275],[8.325,7.875,12.375,7.88],[.975,7.875,5.175,7.88],[-.08,-.075,-.075,5.175]];
 const SWPIPE=[[-2.28,8.63],[-6.2,8.63]];
 const SETBACK=[{side:1,d:6.1,n:'6100'},{side:2,d:3.05,n:'3050'},{side:3,d:3.05,n:'3050'}]; // sisi 3 (selatan): garis melalui muka luar dinding grid 1 (M1001)
 
@@ -559,7 +572,7 @@ const KERJA=[
   {id:'sanitari',n:'Sanitari & paip',ket:'Kelengkapan bilik air, sinki dapur kontrak (KS), perangkap lantai, paip udara, kebuk pemeriksaan, tangki dan pili luar.',k:['WC1','WC2','SQ','B1','B2','KS','SHW1','SHW2','HB','WTHS','WT1','FT1','FT2','TH1','TH2','TH3','MR','VP']},
   {id:'elektrik',n:'Elektrik & A/C',ket:'Papan agihan, lampu, kipas, soket, suis, titik A/C dan pemanas air, unit penghawa dingin.',k:['DB','DL','CL','LED','TRACK','SPOT','PEND','PENDL','WL','STEPL','FAN','WFAN','SOKET','SOKETW','SUIS','SUISDP','TITIKAC','TITIKWH','AC','ACL']},
   {id:'besi',n:'Kerja besi',ket:'Pagar besi yard, lanai dan balkoni: tiang, rel atas, bar isian dan tapak plat.',k:['RAIL']},
-  {id:'luar',n:'Kerja luar',ket:'Apron, longkang U keliling, laluan, papak turapan, paip air ribut, sump, garisan anjakan dan sempadan lot.',k:['APRON','DRAIN','PATH','PAVE','PORCH','SWPIPE','SETBACK','LOT'],lapis:{roof:true}}
+  {id:'luar',n:'Kerja luar',ket:'Apron, longkang U keliling, laluan, papak turapan, paip air ribut, sump, garisan anjakan dan sempadan lot.',k:['APRON','DRAIN','PATH','PAVE','PORCH','PONDOK','SWPIPE','SETBACK','LOT'],lapis:{roof:true}}
 ];
 /* Butiran setiap item: dipaparkan sebagai baris "Item ini" pada kad maklumat dan dalam kad bilik */
 const KIPAS_EF={'1.5':'EF11 · KDK Nodoka K15UC 150 cm / 60"','1.4':'EF12 · KDK DC5 K14QF 140 cm / 56"','1.1':'EF13 · KDK K11ZF 110 cm / 44"','1.42':'EF37 · NSB Veera 56-5B 56", hitam matte'};
@@ -574,7 +587,7 @@ const KERJA_IKUT_BILIK=['TILEW','KITKAT','CEIL','CEILMR','SOFFIT'];
 /* Kawasan bernama di luar senarai bilik M1003 (untuk jadual): [nama, x1, y1, x2, y2] */
 const KAWASAN_LUAR=[['Teres',15,3.9,16.275,7.875]];
 /* Kunci yang bilangan objeknya tidak bermakna (satu unsur dibina daripada beberapa keping) */
-const KERJA_TANPA_BIL=['LOT','PORCH'];
+const KERJA_TANPA_BIL=['LOT','PORCH','PONDOK'];
 /* Kemudahan tapak (UTIL) dikumpul mengikut jenis dalam senarai kerja */
 const UTIL_KUMPULAN={ic:'Kebuk pemeriksaan (IC)',gt:'Gully trap (GT)',ft:'Perangkap lantai (FT3, FT4)',wtp:'Pili air luar (OWT) + FT5'};
 /* Perkara yang menunggu jawapan arkitek: percanggahan antara lembaran. Model TIDAK mengubah bahagian ini sehingga arkitek menjawab; ia kekal seperti lajur m.

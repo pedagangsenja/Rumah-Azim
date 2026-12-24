@@ -40,22 +40,31 @@ const depthFor=mat=>new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPac
 
 /* ================= Tanah luar (padang) dengan tompok warna ================= */
 (function(){
-  const R=260, geo=new THREE.PlaneGeometry(2*R,2*R,90,90); geo.rotateX(-Math.PI/2);
-  const pos=geo.attributes.position, col=[], uv=geo.attributes.uv, r=rnd(101);
+  /* v4: grid seragam + garis tambahan di tepi parit longkang; sel di dalam parit dibuang supaya longkang U yang terbenam kelihatan (M1006 keratan 1-1).
+     Lubang ini sebahagian daripada jejaring, jadi ia turut dieksport ke GLB untuk render. */
+  const R=260, N=90, cx=SUN_T.x, cz=SUN_T.z, r=rnd(101);
   const blobs=[...Array(26)].map(()=>[(r()-.5)*160+SUN_T.x,(r()-.5)*160+SUN_T.z,8+r()*22,r()]);
-  for(let i=0;i<pos.count;i++){ const x=pos.getX(i), z=pos.getZ(i); let v=0;
-    for(const [bx2,bz,br,k] of blobs){ const d=Math.hypot(x-bx2,z-bz)/br; if(d<1) v+=(1-d*d)*(k-.5); }
-    const c=new THREE.Color().setRGB(.92+v*.25,.95+v*.12,.86-v*.2); col.push(c.r,c.g,c.b);
-    uv.setXY(i,x/3.2,z/3.2); }
-  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
-  const m=new THREE.Mesh(geo,M.grass); m.position.set(SUN_T.x,0,SUN_T.z); m.receiveShadow=true; land.add(m);
+  const h=LONGKANG.w/2, luar=anjakPoli(DRAIN,h), dalam=anjakPoli(DRAIN,-h);
+  const dlm=(x,y,P)=>{ let k=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [xi,yi]=P[i],[xj,yj]=P[j]; if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) k=!k; } return k; };
+  const xs=new Set(), zs=new Set(); for(let i=0;i<=N;i++){ xs.add(cx-R+2*R*i/N); zs.add(cz-R+2*R*i/N); }
+  for(const [x,y] of luar.concat(dalam)){ xs.add(x); zs.add(-y); }
+  const X=[...xs].sort((a,b)=>a-b), Z=[...zs].sort((a,b)=>a-b), W=X.length, pos=[], col=[], uv=[], idx=[];
+  for(const z of Z) for(const x of X){ const xl=x-cx, zl=z-cz; let v=0;
+    for(const [bx2,bz,br,k] of blobs){ const d=Math.hypot(xl-bx2,zl-bz)/br; if(d<1) v+=(1-d*d)*(k-.5); }
+    pos.push(x,0,z); col.push(.92+v*.25,.95+v*.12,.86-v*.2); uv.push(xl/3.2,zl/3.2); }
+  for(let j=0;j<Z.length-1;j++) for(let i=0;i<W-1;i++){ const mx=(X[i]+X[i+1])/2, my=-(Z[j]+Z[j+1])/2;
+    if(dlm(mx,my,luar)&&!dlm(mx,my,dalam)) continue;
+    const a=j*W+i, b2=a+1, c=a+W, d=c+1; idx.push(a,c,b2,b2,c,d); }
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); geo.setIndex(idx); geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,M.grass); m.receiveShadow=true; land.add(m);
 })();
 
 /* ================= Lot: rumput, sempadan, batu sempadan ================= */
 const LOT_AREA=(function(){ let a=0; for(let i=0;i<LOT.length;i++){ const [x1,y1]=LOT[i], [x2,y2]=LOT[(i+1)%LOT.length]; a+=x1*y2-x2*y1; } return Math.abs(a)/2; })();
 INFO.LOT={t:'Sempadan lot',ref:'M1001',rows:[['Luas','≈'+LOT_AREA.toFixed(0)+' m² (dikira daripada ukuran sempadan)'],
   ...LOT_SIDES.map(([s,l,b,n])=>['Sisi '+s.toLowerCase(),l+' · '+b+(n?' · '+n:'')]),
-  ['Anjakan rumah','Grid 1 ke sempadan selatan (bendang) 3 000 mm; grid A ke sempadan barat (rumah keluarga) ≈1.52 m (diukur pada skala)']]};
+  ['Anjakan rumah','Grid 1 ke sempadan selatan (bendang) 3 125 mm, iaitu 3 050 dari muka luar dinding; grid A ke sempadan barat (rumah keluarga) 1 501 mm (diukur daripada garis sempadan M1001; dimensi bertulis "3 000" dan "2 000" berbeza)'],['Utara','Anak panah utara lukisan selari dengan grid (ke arah jalan berturap)']]};
 (function(){
   const sh=new THREE.Shape(LOT.map(([x,y])=>new THREE.Vector2(x,y))), geo=new THREE.ShapeGeometry(sh); geo.rotateX(-Math.PI/2);
   const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})); m.position.y=.004; m.userData.info='LOT'; land.add(m); pick.push(m); // kawasan ketik sahaja
@@ -130,7 +139,9 @@ for(const u of UTIL){
   const info={t:u.t,ref:/^(ic|ist|sp|gt|ft|grt)$/.test(u.k)?'M1008 · D2011':/^(wt|wtp|vc|tank|pump|slab)$/.test(u.k)?'M1008 · D2012':u.k==='earth'?'D9001':'M1008',rows:u.rows||[['Saiz','Ikut cadangan kontraktor']],
     kerja:u.k==='earth'?'elektrik':/^(sump|outlet|well)$/.test(u.k)?'luar':'sanitari', jenis:u.k};
   const g=item(land,u.x,u.y,u.z||0,'x+',info);
-  if(u.k==='ist'){ cyl(g,u.d/2,u.d/2,.1,M.cover,0,.05,0,32); for(const dx of [-.3,.3]) cyl(g,.18,.18,.03,M.metal,dx,.115,0,20); }
+  if(u.k==='ist'){ cyl(g,u.d/2,u.d/2,.1,M.cover,0,.05,0,32); for(const dx of [-.3,.3]) cyl(g,.18,.18,.03,M.metal,dx,.115,0,20);
+    const [x1,y1,x2,y2]=PAPAK_IST, e=.03; /* papak asas di bawah tanah: garis luar sahaja (garis putus M1002, M1008) */
+    for(const q of [[x1,y1,x2,y1+e],[x1,y2-e,x2,y2],[x1,y1,x1+e,y2],[x2-e,y1,x2,y2]]) boxPlan(q[0]-u.x,q[1]-u.y,q[2]-u.x,q[3]-u.y,0,.006,M.drain,g,false); }
   else if(u.k==='sp'){ cyl(g,u.d/2,u.d/2,.08,M.cover,0,.04,0,32); cyl(g,.25,.25,.03,M.cover,0,.095,0,20); }
   else if(u.k==='slab'){ boxPlan(-u.w/2,-u.l/2,u.w/2,u.l/2,0,.1,M.cover,g); }
   else if(u.k==='outlet'){ const r=rnd(211), st=std(0x8d877b,{roughness:1}); for(let k=0;k<26;k++){ const m=new THREE.Mesh(blobGeo(.09+r()*.09,300+k,8),st); m.position.set((r()-.5)*1.3,.02,(r()-.5)*1.1); m.scale.y=.45; m.castShadow=m.receiveShadow=true; g.add(m); }
@@ -159,24 +170,32 @@ const extG=new THREE.Group(); land.add(extG);
 function flatPoly(pts,h,mat,info,uvS){ const geo=new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x,y])=>new THREE.Vector2(x,y)))); geo.rotateX(-Math.PI/2);
   const uv=geo.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)/(uvS||2.5),uv.getY(i)/(uvS||2.5));
   const m=new THREE.Mesh(geo,mat); m.position.y=h; m.receiveShadow=true; m.userData.info=info; extG.add(m); pick.push(m); return m; }
-for(const [x1,y1,x2,y2] of PATHS){ const g=tagged(extG,'PATH'); boxPlan(x1,y1,x2,y2,0,.04,M.screed,g);
-  for(let y=y1+1.5;y<y2-.2;y+=1.5) boxPlan(x1,y-.004,x2,y+.004,.04,.042,M.drain,g,false); } // sendi kawalan (≈)
+for(const [x1,y1,x2,y2] of PATHS){ const g=tagged(extG,'PATH'); boxPlan(x1,y1,x2,y2,0,.052,M.screed,g); /* aras +50 di tepi apron (tag "50.00", M1008); papak menutup longkang selebar laluan */
+  for(let y=y1+1.5;y<y2-.2;y+=1.5) boxPlan(x1,y-.004,x2,y+.004,.052,.054,M.drain,g,false); } // sendi kawalan (≈)
 (function(){ const {x1,y1,x2,y2,m,s}=PAVE, g=tagged(extG,'PAVE');
   for(let x=x1;x<x2-s+1e-6;x+=m) for(let y=y1;y<y2-s+1e-6;y+=m) boxPlan(x,y,x+s,y+s,0,.05,M.paver,g);
   boxPlan(x1,y1,x2,y2,0,.035,M.drain,g,false); })();
 for(const P of PORCH) flatPoly(P,.012,M.porch,'PORCH',3);
+/* v4: pondok sedia ada yang akan dirobohkan (M1001, M1008): tapak lut sinar + garis luar */
+(function(){ const mat=new THREE.MeshBasicMaterial({color:0xb3362d,transparent:true,opacity:.22,depthWrite:false}), tepi=new THREE.MeshBasicMaterial({color:0xb3362d,transparent:true,opacity:.85,depthWrite:false});
+  flatPoly(PONDOK,.06,mat,'PONDOK',3); const g=tagged(extG,'PONDOK');
+  for(let i=0;i<PONDOK.length;i++){ const [x1,y1]=PONDOK[i], [x2,y2]=PONDOK[(i+1)%PONDOK.length], a=L3(x1,y1,.062), b=L3(x2,y2,.062);
+    const d=new THREE.Mesh(new THREE.BoxGeometry(.05,.006,a.distanceTo(b)),tepi); d.position.copy(a).add(b).multiplyScalar(.5); d.lookAt(b); d.position.y=.062; g.add(d); } })();
 (function(){ const g=tagged(extG,'SWPIPE'), [[ax,ay],[bx2,by]]=SWPIPE, L=Math.hypot(bx2-ax,by-ay);
   const c=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,L,12),M.pvc); c.position.set((ax+bx2)/2,.02,-(ay+by)/2); c.rotation.z=Math.PI/2; c.rotation.y=-Math.atan2(by-ay,bx2-ax); c.castShadow=true; g.add(c);
   const tr=new THREE.Mesh(new THREE.BoxGeometry(L,.012,.4),M.laterite); tr.position.copy(c.position); tr.position.y=.004; tr.rotation.y=c.rotation.y; tr.receiveShadow=true; g.add(tr); })();
 /* Garisan anjakan: selari dengan sisi lot (jalan berturap 6100, jalan dalam 3050), dipotong pada sempadan lot */
 (function(){ const g=tagged(lotG,'SETBACK'), mat=new THREE.MeshBasicMaterial({color:0xd88a1c,transparent:true,opacity:.9,depthWrite:false});
   const cx=LOT.reduce((a,p)=>a+p[0],0)/LOT.length, cy=LOT.reduce((a,p)=>a+p[1],0)/LOT.length;
-  for(const sb of SETBACK){ const [ax,ay]=LOT[sb.side], [bx2,by]=LOT[(sb.side+1)%LOT.length], len=Math.hypot(bx2-ax,by-ay), ux=(bx2-ax)/len, uy=(by-ay)/len;
-    let nx=-uy, ny=ux; if((cx-ax)*nx+(cy-ay)*ny<0){ nx=-nx; ny=-ny; }
-    const px=ax+nx*sb.d, py=ay+ny*sb.d; let t0=-1e9, t1=1e9; // potong garis dengan poligon lot
+  const garis=SETBACK.map(sb=>{ const [ax,ay]=LOT[sb.side], [bx2,by]=LOT[(sb.side+1)%LOT.length], len=Math.hypot(bx2-ax,by-ay), ux=(bx2-ax)/len, uy=(by-ay)/len;
+    let nx=-uy, ny=ux; if((cx-ax)*nx+(cy-ay)*ny<0){ nx=-nx; ny=-ny; } return {sb,len,ux,uy,nx,ny,px:ax+nx*sb.d,py:ay+ny*sb.d}; });
+  for(const G of garis){ const {sb,len,ux,uy,px,py}=G; let t0=-1e9, t1=1e9; // potong garis dengan poligon lot
     for(let i=0;i<LOT.length;i++){ if(i===sb.side) continue; const [cx1,cy1]=LOT[i], [cx2,cy2]=LOT[(i+1)%LOT.length], ex=cx2-cx1, ey=cy2-cy1, den=ux*ey-uy*ex; if(Math.abs(den)<1e-9) continue;
       const t=((cx1-px)*ey-(cy1-py)*ex)/den, sgm=((cx1-px)*uy-(cy1-py)*ux)/den; if(sgm<-1e-6||sgm>1+1e-6) continue; if(t<=len/2) t0=Math.max(t0,t); else t1=Math.min(t1,t); }
     if(t0<-1e8||t1>1e8) continue;
+    /* v4: potong juga pada garisan anjakan lain supaya tiga garis bertemu di bucu (sampul tertutup, M1001) */
+    for(const H of garis){ if(H===G) continue; const c0=(px-H.px)*H.nx+(py-H.py)*H.ny, k=ux*H.nx+uy*H.ny; if(Math.abs(k)<1e-9) continue; const t=-c0/k; if(k>0) t0=Math.max(t0,t); else t1=Math.min(t1,t); }
+    if(t1<=t0) continue;
     const L=t1-t0, n=Math.floor(L/1.0);
     for(let k=0;k<n;k++){ const s0=t0+k*L/n, s1=t0+(k+.55)*L/n, a=L3(px+ux*s0,py+uy*s0,.025), b=L3(px+ux*s1,py+uy*s1,.025);
       const d=new THREE.Mesh(new THREE.BoxGeometry(.05,.008,a.distanceTo(b)),mat); d.position.copy(a).add(b).multiplyScalar(.5); d.lookAt(b); d.position.y=.025; g.add(d); } }
