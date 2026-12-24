@@ -209,11 +209,13 @@ function buildWalls(top){
   const colMat=x=>x>15.5?M.col:M.wall; // EC02 hanya 2 tiang grid 7 dan 3 rasuk teres; tiang & rasuk lanai/yard/balkoni EC01 (D1008, D1009)
   /* v4: paparan potong (pelan & keratan) melihat ke dalam kotak berongga dan mewarnakan muka belakang (poche). Dasar tiang berada di bawah lantai setempat,
      jadi satah penutup menghadap ke bawah diletakkan di dalam tiang, di atas aras lantai: dari atas ia kelihatan sebagai muka belakang (gelap), dalam paparan biasa ia tersembunyi. */
-  for(const [x,y] of COLS){ boxPlan(x-COLW/2,y-COLW/2,x+COLW/2,y+COLW/2,0.05,top,colMat(x),cg);
+  for(const [x,y] of COLS){ const g7=x>15.5, tp=g7?Math.min(top,PLATE):top; /* v4: tiang grid 7 berhenti pada atas rasuk +3.80 supaya tapak gable EC05A tidak tertutup (E1, D1008) */
+    if(g7) boxPlan(x-COLW/2,y-COLW/2,x+COLW/2,y+COLW/2,0.05,tp,colMat(x),cg);
+    else { boxPlan(x-COLW/2,y-COLW/2,x+COLW/2,y+COLW/2,0.05,Math.min(FFL,tp),M.plinth,cg); if(tp>FFL) boxPlan(x-COLW/2,y-COLW/2,x+COLW/2,y+COLW/2,FFL,tp,colMat(x),cg); } /* v4: tapak tiang yard & lanai EC03 hingga FFL (D1008) */
     const cap=new THREE.Mesh(new THREE.PlaneGeometry(COLW-.002,COLW-.002),colMat(x)); cap.rotation.x=Math.PI/2; cap.position.set(x,(x>15.5?.07:FFL+.002),-y); cg.add(cap); }
   if(full){
     const z1=CEIL+.003; // bawah rasuk rata dengan sofit (keratan A-A, E1: rasuk 450 dari +3.35 ke +3.80)
-    [[-.075,5.1,.075,7.8],[0,7.725,1.8,7.875],[12.3,7.725,15,7.875],[14.925,3.9,15.075,7.8],[16.125,3.9,16.275,7.8],[15,7.725,16.2,7.875],[15,3.825,16.2,3.975]].forEach(r=>boxPlan(r[0],r[1],r[2],r[3],z1,WTOP,colMat(r[2]),cg));
+    [[-.075,5.1,.075,7.8],[0,7.725,1.8,7.875],[12.3,7.725,15,7.875],[14.925,3.9,15.075,7.8],[16.125,3.9,16.275,7.8],[15,7.725,16.2,7.875],[15,3.825,16.2,3.975]].forEach(r=>boxPlan(r[0],r[1],r[2],r[3],z1,r[0]>16?PLATE:WTOP,colMat(r[2]),cg)); /* v4: rasuk hadapan teres 450 (+3.35 → +3.80, E1 "450") */
     boxPlan(5.1,7.725,8.4,7.875,CEIL,WTOP,M.wall,cg); // rasuk grid A di atas ceruk balkoni (keratan 2-1)
   }
   wallGroup=g;
@@ -254,7 +256,7 @@ const tileG=new THREE.Group(); house.add(tileG);
         const bands=kit&&za<kz&&zb>kz?[[za,kz],[kz,zb]]:[[za,zb]];
         for(const [p,q] of bands){ const isKit=kit&&p>=kz-1e-6, W=isKit?WFIN.kit:WFIN.trav;
           const P=(s,z)=>horiz?[s,z,face]:[face,z,s];
-          const u0=horiz?asal[0]:asal[1];
+          const u0=(cfg.s&&k in cfg.s)?cfg.s[k]:(horiz?asal[0]:asal[1]); /* cfg.s: titik mula khusus bagi satu dinding */
           quad(g,[P(a,p),P(b,p),P(b,q),P(a,q)],[[(a-u0)/W.pw,(p-z0)/W.ph],[(b-u0)/W.pw,(p-z0)/W.ph],[(b-u0)/W.pw,(q-z0)/W.ph],[(a-u0)/W.pw,(q-z0)/W.ph]],isKit?M.kitkat:M.tileW,false); }
       };
       let cur=lo;
@@ -584,9 +586,10 @@ for(const e of PERABOT){
   boxPlan(a3+.02,b3+.02,c3,d3,FFL,FFL+.86,M.kcab,g); boxPlan(a3,b3,c3,d3,FFL+.86,FFL+.9,M.counter,g); // kaki di dinding ruang makan (keratan 1-2)
   boxPlan(4.675,6.3,5.025,7.22,FFL+2.0,FFL+2.6,M.kcab2,g); boxPlan(4.675,6.155,5.025,7.22,FFL+1.6,FFL+2.0,M.kcab2,g); // kabinet atas & kabinet microwave y 6.155–7.22 (keratan 1-2); bahagian atas peti sejuk ditinggalkan untuk unit AC (D9003)
   boxPlan(4.66,6.15,4.675,6.69,FFL+1.62,FFL+1.94,M.black,g);
-  boxPlan(2.32,7.3,5.025,7.725,FFL+1.69,FFL+2.6,M.kcab2,g); boxPlan(2.32,7.325,5.025,7.725,FFL+2.6,CEIL,M.ceil||M.wallIn,g); // kabinet atas FFL+1690→2600 + bulkhead 400 × 250 (A-A, 1-2)
+  boxPlan(2.32,7.275,2.381,7.725,FFL+1.6,FFL+2.6,M.kcab2,g); boxPlan(2.381,7.275,3.446,7.725,FFL+1.7,FFL+2.6,M.kcab2,g); boxPlan(3.446,7.275,5.025,7.725,FFL+1.6,FFL+2.6,M.kcab2,g);
+  boxPlan(2.32,7.325,5.025,7.725,FFL+2.6,CEIL,M.ceil||M.wallIn,g); /* v4: kabinet atas 450 dalam, bawah FFL+1600 (FFL+1700 di atas hob, hud 100 di bawahnya) + bulkhead (A-A, 1-2) */
   const [h1,h2,h3,h4]=K.hob, [s1,s2,s3,s4]=K.sinki;
-  boxPlan(h1,h2,h3,h4,FFL+.9,FFL+.91,M.black,g); boxPlan(h1,7.35,h3,7.725,FFL+1.62,FFL+1.75,M.steel,g); // hob & hud
+  boxPlan(h1,h2,h3,h4,FFL+.9,FFL+.91,M.black,g); boxPlan(2.381,7.275,3.446,7.725,FFL+1.6,FFL+1.7,M.steel,g); // hob & hud (hud x 2.381–3.446, FFL+1600 → 1700: A-A)
   boxPlan(s1,s2,s3,s4,FFL+.86,FFL+.905,M.steel,g); cyl(g,.015,.015,.28,M.chrome,(s1+s3)/2,FFL+1.04,-(s4+.05),8);
   const [p1,p2,p3,p4]=K.peti, fr=tagged(furn,{t:'Peti sejuk dua pintu',ref:'M1004 · M1006-4',rows:[['Saiz pelan',mm(p4-p2)+' × '+mm(p3-p1)+' mm (M1004)'],['Tinggi','≈1900 mm (keratan 1-2)'],['Lokasi','Di sebelah pintu GD2']]});
   boxPlan(p1,p2,p3,p4,FFL,FFL+1.9,M.steel,fr); boxPlan(p1-.005,(p2+p4)/2-.005,p1,(p2+p4)/2+.005,FFL+.2,FFL+1.8,M.black,fr,false);
