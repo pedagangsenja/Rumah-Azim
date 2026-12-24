@@ -2,6 +2,8 @@
    Dimuat selepas lukisan.js. Data: KERJA, KERJA_IKUT_BILIK, UTIL_KUMPULAN, SKIRT_BILIK, TUNGGU (data.js). */
 'use strict';
 const KJ={aktif:null,lama:null,kitar:{}};
+/* Percanggahan antara lembaran: tandakan kad maklumat objek yang terlibat (INFO.LOT ditakrif dalam landskap.js, jadi baris ditambah di sini, bukan dalam data.js) */
+for(const q of TUNGGU) for(const k of q.k) if(INFO[k]) INFO[k].rows.push(['Menunggu arkitek','S'+q.no+' · '+q.t+': '+q.a+' — lawan — '+q.b+'. Model: '+q.m+'.']);
 const KJ_KEY={}; for(const K of KERJA) for(const k of K.k) KJ_KEY[k]=K.id;
 /* Bahagian di luar jenis kerja aktif: isi padu lut sinar; lantai bilik kekal sebagai pelan kelabu supaya kedudukan item mudah dibaca */
 const hantu=new THREE.MeshBasicMaterial({color:0x5c6b70,transparent:true,opacity:.16,depthWrite:false});
@@ -39,8 +41,19 @@ const UTAMA=['Saiz','Model','Jenis','Sinki','Kepala','Ketinggian','Tinggi','Jubi
 function ringkas(inf){ const r=inf.rows.find(q=>UTAMA.includes(q[0]))||inf.rows.find(q=>q[0]!=='Menunggu arkitek'); return (inf.ref&&inf.ref!=='—'?inf.ref+' · ':'')+(r?r[1]:''); }
 function bilikTitik(x,y){ const rm=inRoom(x,y); return rm?rm.id:'luar'; }
 function kotak(o){ const bb=kotakDunia(o); if(bb.isEmpty()) return null; return {x1:bb.min.x,x2:bb.max.x,y1:-bb.max.z,y2:-bb.min.z,cx:(bb.min.x+bb.max.x)/2,cy:-(bb.min.z+bb.max.z)/2}; }
+/* Taburan satu jenis item mengikut bilik (untuk jadual): bukaan dibaca daripada WALLS (pintu = bilik ↔ bilik), item lain daripada pusat kotaknya */
+function namaBilik(id){ const r=ROOMS.find(q=>q.id===id); return r?r.n.replace(/ \(.*\)$/,''):'luar rumah'; }
+function tempat(x,y){ const rm=inRoom(x,y); if(rm) return namaBilik(rm.id); const k=KAWASAN_LUAR.find(q=>x>=q[1]&&x<=q[3]&&y>=q[2]&&y<=q[4]); return k?k[0]:'luar rumah'; }
+const TERTIB=ROOMS.map(r=>namaBilik(r.id)).concat(KAWASAN_LUAR.map(q=>q[0]),['luar rumah']);
+function taburan(it){ const R=new Map(), tambah=k=>R.set(k,(R.get(k)||0)+1);
+  if(TYPES[it.kunci]){ for(const b of bukaanSemua()) if(b.type===it.kunci){ const d=b.bilik.filter(q=>q!=='luar'); tambah(d.length===2?namaBilik(d[0])+' ↔ '+namaBilik(d[1]):d.length?namaBilik(d[0]):'luar rumah'); } }
+  else { if(it.objs.some(o=>o.userData.butir&&(it.kunci==='RAIL'||it.kunci==='STEPS'))) return ''; /* lokasi sudah dalam butiran */
+    for(const o of it.objs){ const k=kotak(o); if(!k||Math.max(k.x2-k.x1,k.y2-k.y1)>6) return ''; tambah(tempat(k.cx,k.cy)); } }
+  if(R.size===1&&R.has('luar rumah')) return '';
+  const ikutBilik=KERJA_IKUT_BILIK.includes(it.kunci), ord=n=>{ const i=TERTIB.indexOf(n.split(' ↔ ')[0]); return i<0?99:i; };
+  return [...R].sort((a,b)=>ord(a[0])-ord(b[0])).map(([n,c])=>n+(c>1&&!ikutBilik?' × '+c:'')).join(', '); }
 /* Kumpul objek boleh ketik mengikut jenis item. Lantai dikumpul ikut kemasan; kemudahan tapak ikut UTIL_KUMPULAN. */
-function kumpul(tapis){ const by=new Map();
+function kumpul(tapis,jadual){ const by=new Map();
   for(const o of pick){ if(!o.parent||!tapis(o)) continue;
     if(o.userData.room){ const rm=o.userData.room, f=FIN[rm.f], kunci='LANTAI:'+rm.f;
       if(!by.has(kunci)) by.set(kunci,{kunci,inf:{t:'Lantai · '+f.nama,ref:'D1001 · D1005 · D1006',rows:[['Kemasan',f.nama+' — '+f.kod],['Bilik',''],['Luas','']]},objs:[],bilik:new Map(),sendiri:true});
@@ -53,13 +66,14 @@ function kumpul(tapis){ const by=new Map();
     if(!by.has(kunci)) by.set(kunci,{kunci,inf,objs:[]}); by.get(kunci).objs.push(o); }
   const out=[...by.values()];
   for(const it of out){
-    if(it.bilik){ const R=[...it.bilik.values()]; it.inf.rows[1][1]=R.map(r=>r.n).join(', '); it.inf.rows[2][1]=R.reduce((a,r)=>a+parseFloat(r.a),0).toFixed(2)+' m²'; it.bil=R.length+' bilik'; it.ket=it.inf.rows[0][1]; }
+    if(it.bilik){ const R=[...it.bilik.values()]; it.inf.rows[1][1]=R.map(r=>r.n).join(', '); it.inf.rows[2][1]=R.reduce((a,r)=>a+parseFloat(r.a),0).toFixed(2)+' m²'; it.bil=it.inf.rows[2][1]; it.ket=it.inf.rows[0][1]; it.lok=R.map(r=>namaBilik(r.id)+' '+r.a+' m²').join(', '); }
     else if(it.nama){ it.inf.rows[0][1]=it.nama.join('; '); it.bil='× '+it.objs.length; it.ket=it.inf.ref+' · '+it.nama.join('; '); }
-    else if(KERJA_IKUT_BILIK.includes(it.kunci)){ const R=new Set(); for(const o of it.objs){ const k=kotak(o); if(k) R.add(bilikTitik(k.cx,k.cy)); } it.bil=R.size+' bilik'; }
+    else if(KERJA_IKUT_BILIK.includes(it.kunci)){ const R=new Set(); for(const o of it.objs){ const k=kotak(o); if(k) R.add(tempat(k.cx,k.cy)); } it.bil=R.size+' ruang'; }
     else if(it.objs.length>1&&!KERJA_TANPA_BIL.includes(it.kunci)) it.bil='× '+it.objs.length;
     if(!it.ket){ const B=new Map(); for(const o of it.objs){ const b=o.userData.butir; if(b) B.set(b,(B.get(b)||0)+1); }
       it.ket=B.size?[...B].map(([b,n])=>b+(it.objs.length>1?' × '+n:'')).join('; '):ringkas(it.inf); }
   }
+  if(jadual) for(const it of out) if(it.lok===undefined&&!it.bilik) it.lok=taburan(it);
   return out; }
 function susun(items,K){ const ord=k=>{ const i=K?K.k.indexOf(k):-1; return i<0?999:i; };
   return items.sort((a,b)=>ord(a.kunci)-ord(b.kunci)||a.inf.t.localeCompare(b.inf.t,'ms')); }
@@ -84,7 +98,7 @@ function keObjek(it){ const objs=typeof it.objs==='function'?it.objs():it.objs; 
   const inf=denganButir(it.sendiri?infoOf(o):it.inf,o); showInfo(objs.length>1&&!it.sendiri?Object.assign({},inf,{t:inf.t+' ('+(i+1)+' / '+objs.length+')'}):inf);
 }
 function baris(it,induk){ const b=document.createElement('button'); b.type='button'; b.className='baris';
-  for(const [c,v] of [['b-t',it.inf.t],['b-n',it.bil||''],['b-r',it.ket||'']]){ const s=document.createElement('span'); s.className=c; s.textContent=v; b.appendChild(s); }
+  for(const [c,v] of [['b-t',it.inf.t],['b-n',it.bil||''],['b-r',it.ket||''],['b-l',it.lok||'']]){ const s=document.createElement('span'); s.className=c; s.textContent=v; b.appendChild(s); }
   b.addEventListener('click',()=>keObjek(it)); induk.appendChild(b); return b; }
 
 /* ================= Jenis kerja ================= */
@@ -108,7 +122,7 @@ function lukisKerja(){
   $('kjKet').classList.toggle('pendek',!!K); /* telefon: keterangan disembunyikan selepas satu jenis kerja dipilih */
   const aktif=document.querySelector('#kjChips .chip[aria-pressed="true"]'); if(aktif&&aktif.scrollIntoView) aktif.scrollIntoView({block:'nearest',inline:'center'});
   const box=$('kjItems'); box.innerHTML=''; $('kjSen').hidden=!K; if(!K) return;
-  const items=susun(kumpul(o=>kerjaObj(o)===K.id),K); for(const it of items) baris(it,box);
+  const items=susun(kumpul(o=>kerjaObj(o)===K.id,true),K); for(const it of items) baris(it,box);
   $('kjN').textContent=items.length+' jenis';
 }
 (function(){ const box=$('kjChips'), tambah=(id,n)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.kerja=id; b.textContent=n; b.setAttribute('aria-pressed','false');

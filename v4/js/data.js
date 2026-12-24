@@ -29,7 +29,7 @@ const INFO={
   KANOPI:{t:'Papak kanopi balkoni',ref:'M1006 (keratan 2-1) · M1005 (E4) · D1008',rows:[['Binaan','Papak konkrit bertetulang tergantung 100 mm'],['Aras','Bawah papak pada kepala GD1 (FFL + 2400)'],['Saiz','Lebar 3 450 mm (E4), unjuran 450 mm dari muka dinding grid A (keratan 2-1, 1:50)'],['Kemasan','Lepa; D1008 (E4) melorek tepi dengan EC03 kelabu sederhana'],['Lampu','1 lampu siling di bawah papak (D9001)']]},
   GD2:{t:'GD2 · Pintu kaca dapur',ref:'D3001 · D3003',rows:[['Jenis','Pintu kaca aluminium berengsel + panel kaca tetap atas'],['Saiz','900 × 2850 mm (pintu 2100 + panel tetap 750); daun 800 mm'],['Pembahagian','Daun: 2 rel (≈ 717 dan ≈ 1357 AFL) → 3 petak kaca; panel atas dibahagi transom ≈ 2475 AFL'],['Kaca','Kaca keselamatan terbaja jernih'],['Perkakasan','Pemegang tuil & selak laluan tanpa kunci (IM09), 3 engsel aluminium (IM10)'],['Lokasi','Ruang makan ke dapur (1)']]},
   WALL:{t:'Dinding',ref:'M1002 · M1006 · D1007 · D1009',rows:[['Binaan','Bata 110 mm + lepa simen-pasir 20 mm kedua-dua muka'],['Tebal','≈150 mm'],['Tinggi','FFL ke rasuk bumbung 3300 mm'],['Luar','EC01 putih pudar hangat, Nippon Weatherbond Quartz #E6E1D5 (D1007)'],['Dalam','WF01 putih pudar hangat, Nippon EasyWash (D1009); kod warna tidak dinyatakan, model guna warna EC01']]},
-  COL:{t:'Tiang & rasuk konkrit',ref:'M1002 · M1005 · D1007 · D1008 · D1009',rows:[['Binaan','Konkrit bertetulang 200 × 200 mm'],['Warna','Lanai & teres: EC02 greige #B2A89A; yard & balkoni: EC01 (D1009)'],['Lokasi','Bucu yard, lanai dan teres (grid 7)']]},
+  COL:{t:'Tiang & rasuk konkrit',ref:'M1002 · M1005 · D1007 · D1008 · D1009',rows:[['Binaan','Konkrit bertetulang; dilukis 150 × 150 mm (M1002, diukur daripada vektor). Saiz dan tetulang struktur tidak dinyatakan dalam set lukisan ini'],['Warna','Lanai & teres: EC02 greige #B2A89A; yard & balkoni: EC01 (D1009)'],['Lokasi','Bucu yard, lanai dan teres (grid 7)']]},
   PLINTH:{t:'Plinth',ref:'D1007 · D1008',rows:[['Warna','EC03 kelabu sederhana #8C8983'],['Kedudukan','Jalur dari aras tanah ke FFL (≈0–500 mm) sekeliling rumah']]},
   RAIL:{t:'Pagar besi',ref:'D6001 · D6002 · D6003 · D6004 · D1007 · M1005',rows:[['Tinggi','850 mm dari FFL ke atas rel (butiran D6001–D6004, E3, E4); nota am menulis 900 mm'],['Bahan','Besi lembut, salutan serbuk, EC06 hitam matte #27292A (D1007)'],['Rel atas','Bar leper 50 × 10 mm'],['Bar isian','Bar leper 40 × 10 mm, panjang 800 mm, @ 100 mm pusat ke pusat; rel bawah 50 mm di atas kerb'],['Tiang','Bar leper 50 × 10 mm: yard 5 tiang @ ≈ 613; lanai @ 900; balkoni 4 tiang @ 900'],['Tapak','Plat asas 100 × 100 × 6 mm dengan 2 bolt sauh, di atas kerb konkrit 150 mm'],['Lokasi','Yard (grid 1), lanai (grid 6, grid A, sisi tangga), balkoni']]},
   KERB:{t:'Kerb pagar & coping',ref:'D6001 · D6002 · D6003 · D6004',rows:[['Kerb','Konkrit 150 mm lebar di bawah setiap pagar; atas kerb = FFL (+0.50), 50 mm di atas lantai luar'],['Coping lanai','Acuan EPS 100 × 100 mm di tepi luar lanai grid 6 dan grid A (D6003)'],['Balkoni','Papak tergantung 150 mm, tepi luar 375 mm dari grid A; kerb 150 di tiga sisi (D6004)']]},
@@ -571,10 +571,36 @@ const SKIRT_BILIK=['tamu','makan','dapur','b1','b2','b3','b4'];
 const KERJA_LUAR_SKOP=['FURN','KIT']; // perabot & kabinet dapur: di luar kontrak binaan
 /* Kunci yang dibilang mengikut bilik (kepingan dalam model bukan unit kerja) */
 const KERJA_IKUT_BILIK=['TILEW','KITKAT','CEIL','CEILMR','SOFFIT'];
+/* Kawasan bernama di luar senarai bilik M1003 (untuk jadual): [nama, x1, y1, x2, y2] */
+const KAWASAN_LUAR=[['Teres',15,3.9,16.275,7.875]];
 /* Kunci yang bilangan objeknya tidak bermakna (satu unsur dibina daripada beberapa keping) */
 const KERJA_TANPA_BIL=['LOT','PORCH'];
 /* Kemudahan tapak (UTIL) dikumpul mengikut jenis dalam senarai kerja */
 const UTIL_KUMPULAN={ic:'Kebuk pemeriksaan (IC)',gt:'Gully trap (GT)',ft:'Perangkap lantai (FT3, FT4)',wtp:'Pili air luar (OWT) + FT5'};
-/* Perkara yang menunggu jawapan arkitek (senarai penuh: v4/README.md). k = kunci INFO yang terlibat: kad maklumat objek itu memaparkan baris "Menunggu arkitek". */
-const TUNGGU=[];
-for(const q of TUNGGU) for(const k of q.k) if(INFO[k]) INFO[k].rows.push(['Menunggu arkitek','S'+q.no+' · '+q.s]);
+/* Perkara yang menunggu jawapan arkitek: percanggahan antara lembaran. Model TIDAK mengubah bahagian ini sehingga arkitek menjawab; ia kekal seperti lajur m.
+   no = nombor soalan, t = perkara, a / b = apa yang ditunjukkan oleh dua kumpulan lembaran, m = apa yang model tunjukkan sekarang,
+   k = kunci INFO yang terlibat (kad maklumat objek itu memaparkan baris "Menunggu arkitek"; ditambah oleh kontraktor.js). Senarai yang sama: v4/README.md. */
+const TUNGGU=[
+  {no:1,t:'Sinki dapur',a:'M1002, D2001, D2011, D2012: sinki dua mangkuk 780 × 490 + papan toskan di bawah W5 (x 2.54–3.88 m), pili pada x 3.45 m',b:'M1004: hob di situ; sinki satu mangkuk pada x 3.68–4.28 m',m:'Kedua-duanya: susunan M1004 dalam lapisan Perabot; sinki kontrak KS apabila Perabot dimatikan',k:['KS','KIT']},
+  {no:2,t:'Lebar tangga lanai',a:'M1002, M1005, keratan: 1 000 mm',b:'D6002, D7007 (butiran 1:25): 1 050 mm',m:'1 050 mm',k:['STEPS']},
+  {no:3,t:'Bilangan anak tangga',a:'M1005, M1006: 3 naik × ≈ 133 mm',b:'D7006, D7007: 4 naik × 100 mm',m:'4 × 100 mm',k:['STEPS']},
+  {no:4,t:'Bentuk bumbung di hujung grid 6–7',a:'E4 dan keratan A-A: rabung penuh hingga x ≈ 17.0 m',b:'E1, E2, M1004: limas + gable rendah di atas lanai',m:'Limas + gable (M1004)',k:['ROOF','GABLE']},
+  {no:5,t:'Aras rabung',a:'Nota "max 6 400"; keratan 1:50 ≈ +6.36 m',b:'Tampak 1:100 dilukis ≈ +6.27 m',m:'+6.36 m (keratan)',k:['ROOF']},
+  {no:6,t:'Kipas ruang makan & lanai',a:'M1006 A-A dan 2-1: kipas siling di ruang makan, tiada di lanai',b:'D9001: tiada kipas siling di ruang makan (2 kipas dinding), ada kipas siling di lanai',m:'D9001',k:['FAN','WFAN']},
+  {no:7,t:'Atas peti sejuk',a:'M1006 1-2: kabinet atas',b:'D9003: unit dalam A/C',m:'Unit A/C (D9003)',k:['AC','KIT']},
+  {no:8,t:'Unit dobi yard',a:'M1004: satu unit 601 × 902 mm',b:'M1006 1-1: kaunter dengan dua mesin',m:'Kaunter dua mesin (M1006 1-1); di luar kontrak',k:[]},
+  {no:9,t:'Tinggi pemegang tuil pintu',a:'D3001: 900 mm dari lantai',b:'D3004: 1 050 mm',m:'900 mm',k:['D1','D2']},
+  {no:10,t:'Pemegang tarik MD1',a:'D3003: panjang 900 mm',b:'Tampak D3001 dilukis ≈ 600 mm',m:'900 mm',k:['MD1']},
+  {no:11,t:'Cermin Bilik Air 1',a:'Nota: "horizontal"',b:'Tampak D2003, D2004: menegak 500 × 900 mm',m:'Menegak',k:['MR']},
+  {no:12,t:'Lantai Bilik Air 3',a:'Pelan: "dp 75" (turun 75 mm)',b:'D1004, D2007, D2008: pelantar dinaikkan 75 mm',m:'Pelantar dinaikkan',k:['PELANTAR','SQ']},
+  {no:13,t:'Siling dapur',a:'Matriks D4002: CF01 (gipsum biasa)',b:'RCP D4001 dan jadual: CF02 (tahan lembap)',m:'CF02',k:['CEILMR']},
+  {no:14,t:'Paip udara di atas bumbung',a:'M1001, D5001: 600 mm',b:'M1002: 900 mm',m:'600 mm',k:['VP']},
+  {no:15,t:'Anjakan bangunan dari sempadan',a:'Dimensi bertulis: 3 000 dan 2 000 mm',b:'Sempadan yang dilukis: 3 050 mm; 1.50 m dari grid A',m:'Sempadan yang dilukis',k:['SETBACK']},
+  {no:16,t:'Kelubung (shroud) tingkap',a:'D3005: "typical", dilukis untuk jenis W1',b:'D3006, D3007: W3 dan W5 tanpa kelubung',m:'W1 dan W2 sahaja',k:['SHROUD']},
+  {no:17,t:'Tinggi pagar besi',a:'Nota am: 900 mm',b:'D6001–D6004, E3, E4: 850 mm dari FFL',m:'850 mm',k:['RAIL']},
+  {no:18,t:'Lebar pintu D3',a:'Jadual D3001: 900 mm',b:'Pelan M1003: 750 mm',m:'750 mm',k:['D3']},
+  {no:19,t:'Label pada lukisan',a:'M1002 "DB" di tangga lanai; E3 "D3" pada pintu D1; keratan 1-1 "Bedroom 3" (= Bilik 4), 1-2 "Bedroom 2" (= Bilik 3)',b:'D9001; D3001; M1002',m:'D9001; D3001; M1002',k:[]},
+  {no:20,t:'Matriks kemasan D1009',a:'Baris Bath 1–3 = WF01 dan Internal circulation = WF02 (nampaknya tertukar)',b:'Tag pelan dan D1001–D1004: bilik air = WF02 (jubin), laluan = WF01 (cat)',m:'Bilik air berjubin, laluan bercat',k:['TILEW']},
+  {no:21,t:'Tingkap W3 dalam keratan B-B',a:'B-B: dilukis 50 mm lebih rendah',b:'Keratan 1-3, 2-1, E2, D3002: ambang 1 200 mm dari FFL',m:'Ambang 1 200 mm',k:['W3']},
+  {no:22,t:'Jenis lampu dinding luar',a:'D9002: 2 unit EF30 (dua lampu) + 9 unit EF31',b:'D9001 tidak menunjukkan titik mana EF30',m:'Semua 11 dilukis satu jenis',k:['WL']}
+];

@@ -181,7 +181,10 @@ function buildWalls(top){
   }
   const cg=tagged(g,'COL');
   const colMat=x=>x>15.5?M.col:M.wall; // EC02 hanya 2 tiang grid 7 dan 3 rasuk teres; tiang & rasuk lanai/yard/balkoni EC01 (D1008, D1009)
-  for(const [x,y] of COLS) boxPlan(x-COLW/2,y-COLW/2,x+COLW/2,y+COLW/2,0.05,top,colMat(x),cg);
+  /* v4: paparan potong (pelan & keratan) melihat ke dalam kotak berongga dan mewarnakan muka belakang (poche). Dasar tiang berada di bawah lantai setempat,
+     jadi satah penutup menghadap ke bawah diletakkan di dalam tiang, di atas aras lantai: dari atas ia kelihatan sebagai muka belakang (gelap), dalam paparan biasa ia tersembunyi. */
+  for(const [x,y] of COLS){ boxPlan(x-COLW/2,y-COLW/2,x+COLW/2,y+COLW/2,0.05,top,colMat(x),cg);
+    const cap=new THREE.Mesh(new THREE.PlaneGeometry(COLW-.002,COLW-.002),colMat(x)); cap.rotation.x=Math.PI/2; cap.position.set(x,(x>15.5?.07:FFL+.002),-y); cg.add(cap); }
   if(full){
     const z1=CEIL+.003; // bawah rasuk rata dengan sofit (keratan A-A, E1: rasuk 450 dari +3.35 ke +3.80)
     [[-.075,5.1,.075,7.8],[0,7.725,1.8,7.875],[12.3,7.725,15,7.875],[14.925,3.9,15.075,7.8],[16.125,3.9,16.275,7.8],[15,7.725,16.2,7.875],[15,3.825,16.2,3.975]].forEach(r=>boxPlan(r[0],r[1],r[2],r[3],z1,WTOP,colMat(r[2]),cg));

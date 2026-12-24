@@ -125,6 +125,6 @@ for(const id of ['A-A','B-B','1-1','1-2','1-3','2-1']) if(!D.KERATAN.some(q=>q.i
   for(const r of D.RAILS) if(!D.PAGAR_DI[r[6]]) fail('RAILS tanpa lokasi (yard/lanai/balkoni): '+r.slice(0,4));
   for(const s of D.STAIRS) if(!D.TANGGA_DI[s.id]) fail('TANGGA_DI tiada '+s.id);
   for(const id of D.SKIRT_BILIK) if(!D.ROOMS.some(r=>r.id===id)) fail('SKIRT_BILIK: bilik tidak wujud '+id);
-  for(const q of D.TUNGGU){ if(!q.no||!q.s||!q.t) fail('TUNGGU: medan tidak lengkap '+JSON.stringify(q).slice(0,60)); for(const k of q.k||[]) if(!D.INFO[k]) fail('TUNGGU S'+q.no+': kunci INFO tiada '+k); } }
+  D.TUNGGU.forEach((q,i)=>{ if(q.no!==i+1||!q.t||!q.a||!q.b||!q.m||!Array.isArray(q.k)) fail('TUNGGU: medan tidak lengkap atau nombor tidak berturut '+JSON.stringify(q).slice(0,60)); for(const k of q.k) if(!D.INFO[k]) fail('TUNGGU S'+q.no+': kunci INFO tiada '+k); }); }
 console.log(bad?`${bad} semakan gagal`:'Semua semakan data lulus');
 process.exit(bad?1:0);

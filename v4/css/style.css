@@ -200,7 +200,8 @@ body.overlay #hud, body.walking #hud{display:none}
 .baris .b-t{font:600 12.5px/1.25 var(--f-ui); min-width:0; overflow-wrap:anywhere}
 .baris .b-n{font:600 11.5px/1.25 var(--f-mono); color:var(--accent); white-space:nowrap}
 .baris .b-r{grid-column:1 / -1; font:10.5px/1.35 var(--f-mono); color:var(--muted); min-width:0; overflow-wrap:anywhere}
-.baris .b-r:empty{display:none}
+.baris .b-l{grid-column:1 / -1; font:11px/1.35 var(--f-ui); color:var(--ink); opacity:.82; min-width:0; overflow-wrap:anywhere}
+.baris .b-r:empty, .baris .b-l:empty{display:none}
 /* Kad sebagai lajur flex: tab dan nota kekal, badan tab mengecil dan menatal (senarai kerja & kad bilik panjang) */
 .card{display:flex; flex-direction:column}
 .card > *{flex:none}
