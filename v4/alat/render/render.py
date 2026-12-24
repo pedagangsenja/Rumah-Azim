@@ -52,12 +52,12 @@ SHOTS = {
   'tampak_e3': (12.0, 1600, 900, 96, -0.2),
   'tampak_e4': (12.0, 1600, 640, 96, -0.2),
   'potong_atas': (12.0, 1600, 900, 128, -0.1),
-  'pano_tamu': (16.5, 3072, 1536, 72, 0.6),
-  'pano_makan': (16.5, 3072, 1536, 72, 0.6),
-  'pano_dapur': (12.5, 3072, 1536, 72, 0.5),
-  'pano_bilik1': (16.5, 3072, 1536, 72, 0.7),
-  'pano_lanai': (17.25, 3072, 1536, 64, 0.2),
-  'pano_luar': (12.75, 3072, 1536, 64, -0.3),
+  'pano_tamu': (16.5, 3072, 1536, 56, 0.6),
+  'pano_makan': (16.5, 3072, 1536, 56, 0.6),
+  'pano_dapur': (12.5, 3072, 1536, 56, 0.5),
+  'pano_bilik1': (16.5, 3072, 1536, 56, 0.7),
+  'pano_lanai': (17.25, 3072, 1536, 48, 0.2),
+  'pano_luar': (12.75, 3072, 1536, 48, -0.3),
 }
 # Matahari persembahan bagi tampak ortografik dan aksonometri: (azimut pelan dari +x ke +y, altitud) dalam darjah — bayang 45° dari kiri atas, bukan waktu sebenar
 SURIA = {'tampak_e1': (-45, 40), 'tampak_e2': (-135, 40), 'tampak_e3': (135, 40), 'tampak_e4': (45, 40), 'potong_atas': (-150, 62)}

@@ -443,14 +443,24 @@ const RENDERS=[
   {f:'luar_pagi', k:'luar', t:'Pandangan dari timur laut (lorong)', m:'8:00 pagi'},
   {f:'lanai_petang', k:'luar', t:'Lanai dan pintu masuk utama', m:'5:15 petang'},
   {f:'luar_udara', k:'luar', t:'Pandangan udara', m:'11:30 pagi'},
+  {f:'luar_belakang', k:'luar', t:'Sisi grid A dari bucu yard: tangki air, yard dan balkoni', m:'4:30 petang'},
+  {f:'luar_balkoni', k:'luar', t:'Balkoni, pintu lipat GD1 dan kanopi', m:'4:00 petang'},
+  {f:'luar_selatan', k:'luar', t:'Bucu grid 1 / C: tangki septik, unit luar A/C dan paip udara', m:'9:30 pagi'},
   {f:'luar_senja', k:'luar', t:'Senja, lampu menyala', m:'7:12 malam'},
   {f:'dalam_tamu', k:'dalam', t:'Ruang tamu: sofa L dan pintu lanai', m:'4:30 petang'},
   {f:'dalam_makan', k:'dalam', t:'Ruang makan dan balkoni', m:'4:30 petang'},
+  {f:'dalam_dapur', k:'dalam', t:'Dapur', m:'12:30 tengah hari'},
   {f:'dalam_bilik1', k:'dalam', t:'Bilik 1 (utama)', m:'4:30 petang'},
-  {f:'dalam_dapur', k:'dalam', t:'Dapur', m:'12:30 tengah hari'}
+  {f:'tampak_e1', k:'tampak', t:'Elevation 1: gable lanai, dari jalan berturap (M1005)', m:'bayang 45° persembahan, pokok disembunyikan'},
+  {f:'tampak_e2', k:'tampak', t:'Elevation 2: grid C, empat tingkap W1 (M1005)', m:'bayang 45° persembahan, pokok disembunyikan'},
+  {f:'tampak_e3', k:'tampak', t:'Elevation 3: grid 1, yard dan W4 (M1005)', m:'bayang 45° persembahan, pokok disembunyikan'},
+  {f:'tampak_e4', k:'tampak', t:'Elevation 4: grid A, W5, balkoni dan lanai (M1005)', m:'bayang 45° persembahan, pokok disembunyikan'},
+  {f:'potong_atas', k:'tampak', t:'Aksonometri tanpa bumbung dan siling, dari sisi grid C', m:'bayang persembahan'}
 ];
 /* Lawatan 360°: yaw = arah pandangan awal, darjah ke kanan dari +x pelan */
-const PANOS=[];
+const PANOS=[
+
+];
 /* Dapur (M1004): kaunter U setinggi 900 (A-A), hob & sinki di bawah W5, peti sejuk di sebelah GD2 */
 const DAPUR={kaki1:[1.873,6.122,2.474,7.723], larian:[2.474,7.126,4.421,7.723], kaki2:[4.421,6.122,5.022,7.723],
   hob:[2.524,7.215,3.291,7.646], sinki:[3.680,7.172,4.281,7.596], peti:[4.324,5.009,4.971,6.063]};
