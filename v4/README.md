@@ -40,7 +40,7 @@ Senarai penuh dengan lembaran rujukan: [`AUDIT.md`](AUDIT.md), bahagian 2A. Dind
 
 ## Render
 
-- 26 gambar pegun dan 6 panorama 360° dalam `render/` (lakaran kecil dalam `render/kecil/`). Senarai, kategori dan kapsyen: `RENDERS`, `RENDER_KAT`, `PANOS` dalam `js/data.js`; `alat/semak_data.js` memastikan setiap imej wujud.
+- 24 gambar pegun dan 6 panorama 360° dalam `render/` (lakaran kecil dalam `render/kecil/`). Senarai, kategori dan kapsyen: `RENDERS`, `RENDER_KAT`, `PANOS` dalam `js/data.js`; `alat/semak_data.js` memastikan setiap imej wujud.
 - Dijana daripada model web v4 yang sama: `alat/render/eksport.js` (GLB adegan three.js, termasuk perabot Blender) → `alat/render/adegan.py` (adegan Cycles: bahan, rumput, langit, lampu, kamera) → `alat/render/render.py <syot>` (Blender sebagai modul Python `bpy`).
 - Pegun 1600 × 900 (tampak grid C dan grid A 1600 × 640), panorama 3072 × 1536. Matahari Kangar 23 Okt 2026 pada masa dalam kapsyen. **Tampak ortografik dan aksonometri memakai bayang 45° persembahan, bukan waktu sebenar**, dan pokok disembunyikan.
 - Pintu D1 (dapur ke yard) ditutup dalam render; pintu lain terbuka seperti dalam model.
