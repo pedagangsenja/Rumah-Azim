@@ -184,7 +184,7 @@ function pilihLembaran(no){
     const b=document.createElement('button'); b.type='button'; b.className='chip item'; b.textContent=it.inf.t+(it.objs.length>1?' × '+it.objs.length:'');
     b.addEventListener('click',()=>keItem(it)); box.appendChild(b);
     if(L.sec||L.elev) continue; // keratan & elevation: tanpa kotak sorotan supaya lukisan kekal bersih
-    for(const o of it.objs){ bb.setFromObject(o); if(bb.isEmpty()) continue; bb.getSize(sz); if(Math.max(sz.x,sz.z)>12) continue; // unsur seluruh bangunan: tidak dikotakkan
+    for(const o of it.objs){ bb.copy(kotakDunia(o)); if(bb.isEmpty()) continue; bb.getSize(sz); if(Math.max(sz.x,sz.z)>12) continue; // unsur seluruh bangunan: tidak dikotakkan
       const a=bb.min, c=bb.max, K=[[a.x,a.y,a.z],[c.x,a.y,a.z],[c.x,a.y,c.z],[a.x,a.y,c.z],[a.x,c.y,a.z],[c.x,c.y,a.z],[c.x,c.y,c.z],[a.x,c.y,c.z]];
       for(const [i,j] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]) V.push(...K[i],...K[j]); } }
   if(V.length) sorotG.add(garisan(V,selColor()));
@@ -193,12 +193,12 @@ function pilihLembaran(no){
 }
 /* Terbang ke satu item (ketik berulang untuk item seterusnya daripada jenis yang sama) dan papar maklumatnya */
 function keItem(it){ const k=it.inf.t, i=(LK.kitar[k]||0)%it.objs.length; LK.kitar[k]=i+1; const o=it.objs[i];
-  const bb=new THREE.Box3().setFromObject(o); if(bb.isEmpty()) return; const c=bb.getCenter(new THREE.Vector3()), r=Math.min(14,Math.max(1.6,bb.getSize(new THREE.Vector3()).length()*1.5));
+  const bb=kotakDunia(o); if(bb.isEmpty()) return; const c=bb.getCenter(new THREE.Vector3()), r=Math.min(14,Math.max(1.6,bb.getSize(new THREE.Vector3()).length()*1.5));
   if(S.walk) stopWalk(true);
   const d=camera.position.clone().sub(controls.target); d.y=Math.max(d.y,d.length()*.45); d.normalize();
   controls.minDistance=.3; controls.maxDistance=90; controls.maxPolarAngle=Math.PI-0.1; fly(c.clone().addScaledVector(d,r),c,camera.fov);
-  if(selBox){ scene.remove(selBox); selBox.geometry.dispose(); } selBox=new THREE.BoxHelper(o,selColor()); selBox.material.depthTest=false; selBox.renderOrder=20; scene.add(selBox);
-  showInfo(it.inf);
+  if(selBox){ scene.remove(selBox); selBox.geometry.dispose(); } selBox=kotakPilih(o); scene.add(selBox);
+  showInfo(denganButir(it.inf,o));
 }
 
 /* ================= Kawalan ================= */

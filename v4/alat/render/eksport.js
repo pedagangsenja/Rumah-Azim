@@ -44,8 +44,8 @@ srv.listen(0, '127.0.0.1', async () => {
       im.parent.add(g); im.parent.remove(im);
     }
     house.name = 'house'; roof.name = 'roof'; site.name = 'site'; ceilG.name = 'ceilings'; lightG.name = 'lights';
-    furn.name = 'furniture'; san.name = 'sanitary'; land.name = 'land';
-    new THREE.GLTFExporter().parse([house, roof, site, ceilG, lightG, furn, san, land], buf => {
+    furn.name = 'furniture'; san.name = 'sanitary'; land.name = 'land'; acG.name = 'ac';
+    new THREE.GLTFExporter().parse([house, roof, site, ceilG, lightG, acG, furn, san, land], buf => {
       const u8 = new Uint8Array(buf); let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
       res(btoa(s));
     }, { binary: true, onlyVisible: true, maxTextureSize: 1024 });

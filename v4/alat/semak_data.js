@@ -3,7 +3,7 @@
 // dan tepi bilik yang terbuka (hanya tepi yang memang terbuka dalam lukisan dibenarkan).
 'use strict';
 const fs=require('fs'), path=require('path');
-const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T};';
+const src=fs.readFileSync(path.join(__dirname,'..','js','data.js'),'utf8')+';module.exports={ROOMS,WALLS,STAIRS,RAILS,KERB,COPING,KERATAN,LEMBARAN,GRID,SOKET,SUIS,TITIK,WFANS,SPOTS,SINKI_KS,BASE,CEILW,COLS,INFO,TYPES,DLS,CLS,FANS,AC,UTIL,PERABOT,PJENIS,DAPUR,RENDERS,T,KERJA,KERJA_LUAR_SKOP,KERJA_IKUT_BILIK,KERJA_TANPA_BIL,UTIL_KUMPULAN,TUNGGU,SKIRT_BILIK,KIPAS_EF,SPOT_JENIS,PAGAR_DI,TANGGA_DI,WARNA};';
 const m=new module.constructor(); m._compile(src,'data.js'); const D=m.exports;
 let bad=0; const fail=s=>{ bad++; console.log('GAGAL:',s); };
 
@@ -113,5 +113,18 @@ const hal=new Set(); for(const L of D.LEMBARAN){ const m=String(L.hlm).split('â€
 for(let k=2;k<=65;k++) if(!hal.has(k)) fail('halaman PDF '+k+' tiada dalam LEMBARAN');
 if(new Set(D.LEMBARAN.map(L=>L.no)).size!==D.LEMBARAN.length) fail('nombor LEMBARAN berulang');
 for(const id of ['A-A','B-B','1-1','1-2','1-3','2-1']) if(!D.KERATAN.some(q=>q.id===id)) fail('KERATAN tiada '+id);
+// 13. v4: setiap kunci INFO tergolong dalam tepat satu jenis kerja (atau di luar skop); butiran item meliputi setiap data
+{ const milik={}; for(const K of D.KERJA) for(const k of K.k){ if(milik[k]) fail(`kunci ${k} dalam dua jenis kerja: ${milik[k]} dan ${K.id}`); milik[k]=K.id; }
+  for(const k of D.KERJA_LUAR_SKOP){ if(milik[k]) fail(`kunci ${k} dalam jenis kerja dan juga di luar skop`); milik[k]='-'; }
+  for(const k in D.INFO) if(!milik[k]) fail('kunci INFO tanpa jenis kerja: '+k);
+  for(const k in milik) if(!D.INFO[k]&&k!=='LOT') fail('KERJA merujuk kunci INFO yang tiada: '+k); /* LOT ditakrif dalam landskap.js (luas dikira) */
+  for(const k of D.KERJA_IKUT_BILIK.concat(D.KERJA_TANPA_BIL)) if(!milik[k]) fail('kunci bilangan tidak dikenali: '+k);
+  for(const k in D.UTIL_KUMPULAN) if(!D.UTIL.some(u=>u.k===k)) fail('UTIL_KUMPULAN: tiada kemudahan jenis '+k);
+  for(const f of D.FANS) if(!D.KIPAS_EF[f[2]]) fail('KIPAS_EF tiada model bagi kipas Ã˜'+f[2]);
+  for(const s of D.SPOTS) if(!D.SPOT_JENIS[s[2]]) fail('SPOT_JENIS tiada jenis '+s[2]);
+  for(const r of D.RAILS) if(!D.PAGAR_DI[r[6]]) fail('RAILS tanpa lokasi (yard/lanai/balkoni): '+r.slice(0,4));
+  for(const s of D.STAIRS) if(!D.TANGGA_DI[s.id]) fail('TANGGA_DI tiada '+s.id);
+  for(const id of D.SKIRT_BILIK) if(!D.ROOMS.some(r=>r.id===id)) fail('SKIRT_BILIK: bilik tidak wujud '+id);
+  for(const q of D.TUNGGU){ if(!q.no||!q.s||!q.t) fail('TUNGGU: medan tidak lengkap '+JSON.stringify(q).slice(0,60)); for(const k of q.k||[]) if(!D.INFO[k]) fail('TUNGGU S'+q.no+': kunci INFO tiada '+k); } }
 console.log(bad?`${bad} semakan gagal`:'Semua semakan data lulus');
 process.exit(bad?1:0);

@@ -59,7 +59,7 @@ const INFO={
   SOKET:{t:'Soket 13A',ref:'D9001 · D9002',rows:[['Model','Zenso Grande Galaxy Black: 1-gang G3013-B (EF08) × 7, 2-gang G3213-B (EF09) × 12'],['Ketinggian','300 mm dari FFL; 1200 mm di dapur'],['Kedudukan','Dibaca daripada simbol pelan 1:50 (± 50 mm)']]},
   SOKETW:{t:'Soket kalis cuaca (EF35)',ref:'D9001 · D9002',rows:[['Model','Retouch IP66WT2G13A, 2-gang'],['Ketinggian','1200 mm dari FFL'],['Lokasi','Yard (dinding dapur) dan lanai (dinding grid B)']]},
   SUIS:{t:'Suis lampu / kipas',ref:'D9001 · D9002',rows:[['Model','Zenso Grande Galaxy Black: 1-gang × 4, 2-gang × 5, 3-gang × 2, 4-gang × 3'],['Ketinggian','1500 mm dari FFL'],['Kedudukan','Dibaca daripada simbol pelan 1:50 (± 50 mm)']]},
-  SUISDP:{t:'Suis DP 20A',ref:'D9001 · D9003',rows:[['Model','Zenso G2020-B (EF14) × 8'],['Kegunaan','7 untuk penghawa dingin, 1 untuk pemanas air Bilik Air 1'],['Ketinggian','1500 mm dari FFL']]},
+  SUISDP:{t:'Suis DP 20A',ref:'D9001 · D9003',rows:[['Model','Zenso G2020-B (EF14)'],['Bilangan','8'],['Kegunaan','7 untuk penghawa dingin, 1 untuk pemanas air Bilik Air 1'],['Ketinggian','1500 mm dari FFL']]},
   TITIKAC:{t:'Titik sambungan A/C (EF19)',ref:'D9001 · D9003 · D9004',rows:[['Jenis','Kotak sambungan terbenam 150 × 150 mm di belakang unit dalam'],['Ketinggian','Pusat 2550 mm dari FFL (D9004)'],['Bilangan','7']]},
   TITIKWH:{t:'Titik pemanas air (EF19)',ref:'D9001 · D9003',rows:[['Lokasi','Bilik Air 1, dinding antara Bilik 2 dan bilik air'],['Ketinggian','1800 mm dari FFL'],['Jenis','Kotak sambungan IPX5; pemanas air dibekalkan kemudian']]},
   TRACK:{t:'Trek lampu',ref:'D9001',rows:[['Jenis','Tracker surface, penyambung L, pemacu trek'],['Saiz','Ruang tamu & Bilik 1 ≈3135 × 2135 mm; ruang makan ≈2135 × 1135 mm + trek tengah'],['Lampu','Spotlight, floodlight, linear spotlight dan suspend spotlight']]},
@@ -87,7 +87,7 @@ const INFO={
   FURN:{t:'Perabot',ref:'M1004',rows:[['Sumber','Susun atur perabot M1004'],['Skop','Indikatif; pemasangan masa depan oleh pemilik, di luar skop tender'],['Saiz','Anggaran sahaja']]},
   KIT:{t:'Kabinet dapur',ref:'M1004 · M1006 · D1009',rows:[['Kaunter','Tinggi 900 mm, bentuk U: dinding yard, dinding W5 dan dinding ruang makan'],['Hob & sinki','M1004: hob 2 tungku dan sinki satu mangkuk di bawah W5'],['Percanggahan','M1002, D2001, D2011 dan D2012 melukis sinki dua mangkuk 780 × 490 dengan papan toskan di kedudukan hob (pili pada x 3.45 m). Matikan lapisan Perabot untuk melihat sinki kontrak — perlu disahkan dengan arkitek'],['Kabinet atas','Di atas W5 (FFL + 1690 → 2600) dengan bulkhead 400 × 250 di atasnya, dan di dinding ruang makan (keratan 1-2, A-A)'],['Atas peti sejuk','Keratan 1-2 melukis kabinet; D9003 meletakkan unit AC di situ — model ikut D9003'],['Skop','Kabinet, kaunter dan splashback di luar kontrak (D1009)']]},
   KS:{t:'KS · Sinki dapur (kontrak)',ref:'D2001 · M1002 · D2011 · D2012',rows:[['Jenis','Keluli tahan karat SUS304, dua mangkuk 780 × 490 × 200 mm dengan papan toskan, atas pendakap dinding'],['Pili','KWT Sericite SR11033N pillar sink tap, pada x 3.45 m dari grid 1'],['Kedudukan','Di bawah tingkap W5: blok 1 340 × 520 mm, x 2.54–3.88 m (M1002)'],['Tinggi','Tidak dinyatakan; model ≈ 900 mm (aras kaunter keratan A-A)'],['Nota','M1004 melukis hob di sini dan sinki satu mangkuk di x 3.68–4.28 m — perlu disahkan']]},
-  AC:{t:'Penghawa dingin (split, masa depan)',ref:'D9003 · D9004',rows:[['Unit dalam','7: dapur, ruang makan, ruang tamu, Bilik 1–4; 900 × 300 tinggi, 150 mm di bawah siling (FFL + 2400 → 2700)'],['Unit luar','7, 750 × 300 × 600 atas pendakap, 150 mm dari muka dinding, +2.65 → +3.25; ruang bebas 2600 mm dari tanah (D9004)'],['Titik sambungan','Kotak terbenam 2550 mm dari FFL; sarung dinding Ø75 mencerun ke luar'],['Kondensat','Paip uPVC ke longkang perimeter'],['Skop','Unit dipasang kemudian; kapasiti tidak dinyatakan']]},
+  AC:{t:'Unit dalam A/C (split, masa depan)',ref:'D9003 · D9004',rows:[['Unit dalam','7: dapur, ruang makan, ruang tamu, Bilik 1–4; 900 × 300 tinggi, 150 mm di bawah siling (FFL + 2400 → 2700)'],['Unit luar','7, 750 × 300 × 600 atas pendakap, 150 mm dari muka dinding, +2.65 → +3.25; ruang bebas 2600 mm dari tanah (D9004)'],['Titik sambungan','Kotak terbenam 2550 mm dari FFL; sarung dinding Ø75 mencerun ke luar'],['Kondensat','Paip uPVC ke longkang perimeter'],['Skop','Unit dipasang kemudian; kapasiti tidak dinyatakan']]},
   PATH:{t:'Laluan simen-pasir',ref:'M1008',rows:[['Kemasan','Screed simen-pasir, kemasan berus tidak licin'],['Lebar','Laluan 1: 1050 mm (hujung grid 1); laluan 2: 1350 mm (grid 6–7)'],['Panjang','Dari apron grid A ke anjung kereta sedia ada (berubah)'],['Aras','Condong mengikut aras anjung kereta sedia ada; kontraktor sahkan di tapak']]},
   PAVE:{t:'Papak turapan konkrit pratuang',ref:'M1007 · M1008',rows:[['Kemasan','Kelabu semula jadi'],['Kawasan','2700 × 6000 mm, sebelah teres di luar grid 7'],['Aras','+50 mm'],['Saiz papak','Ikut cadangan kontraktor (model ≈540 mm)']]},
   PORCH:{t:'Anjung kereta sedia ada',ref:'M1007 · M1008',rows:[['Status','Sedia ada, di luar skop; konteks sahaja'],['Saiz','Anggaran daripada pelan 1:100']]},
@@ -161,10 +161,10 @@ const STAIRS=[
 /* [x1,y1,x2,y2,aras lantai,[kedudukan tiang sepanjang paksi]] (D6001–D6004). Pagar berdiri di atas kerb 150 lebar (atas kerb = FFL +0.50);
    rel atas +1.35 (850 dari FFL), rel bawah +0.55, bar leper 40 × 10 panjang 800 @ 100; tiang bar leper 50 × 10 dengan plat asas 100 × 100 × 6. */
 const RAILS=[
-  [0,5.175,0,7.725,.45,[5.224,5.837,6.449,7.062,7.674]],            // yard, grid 1: 5 tiang @ 613 (D6001)
-  [15,5.4,15,7.725,.45,[5.7,6.6,7.5]],[12.375,7.8,14.925,7.8,.45,[12.75,13.65,14.55]], // lanai grid 6 & grid A (D6002, D6003)
-  [13.65,5.4,15,5.4,.45,[13.65,14.55]],                              // lanai, sisi tangga: kerb y 5.325–5.475 (D6002)
-  [5.1,8.1,8.4,8.1,.45,[5.4,6.3,7.2,8.1]],[5.1,7.875,5.1,8.125,.45,[]],[8.4,7.875,8.4,8.125,.45,[]] // balkoni (D6004)
+  [0,5.175,0,7.725,.45,[5.224,5.837,6.449,7.062,7.674],'yard'],     // yard, grid 1: 5 tiang @ 613 (D6001)
+  [15,5.4,15,7.725,.45,[5.7,6.6,7.5],'lanai'],[12.375,7.8,14.925,7.8,.45,[12.75,13.65,14.55],'lanai'], // lanai grid 6 & grid A (D6002, D6003)
+  [13.65,5.4,15,5.4,.45,[13.65,14.55],'lanai'],                      // lanai, sisi tangga: kerb y 5.325–5.475 (D6002)
+  [5.1,8.1,8.4,8.1,.45,[5.4,6.3,7.2,8.1],'balkoni'],[5.1,7.875,5.1,8.125,.45,[],'balkoni'],[8.4,7.875,8.4,8.125,.45,[],'balkoni'] // balkoni (D6004)
 ];
 /* Kerb konkrit 150 × 50 di bawah pagar [x1,y1,x2,y2] dan coping EPS 100 × 100 keliling tepi lanai (atas = FFL) */
 const KERB=[[-.075,5.175,.075,7.725],[14.925,5.325,15.075,7.725],[12.375,7.725,14.925,7.875],[13.575,5.325,15.075,5.475],[5.025,8.025,8.475,8.175],[5.025,7.875,5.175,8.025],[8.325,7.875,8.475,8.025]];
@@ -541,3 +541,40 @@ const LEMBARAN=[
   {no:'D9003',t:'Susun atur A/C & pemanas air',hlm:'64',skala:'1:50',view:'atas',lapis:{roof:false,ceil:false,furn:true},baca:'Kedudukan 7 unit dalam (AC-IU), 7 unit luar (AC-OU) di dinding luar, titik sambungan elektrik dan saliran kondensat. Unit dipasang kemudian; kontrak hanya menyediakan titik.'},
   {no:'D9004',t:'Keratan peruntukan A/C',hlm:'65',skala:'1:25',view:'3d',lapis:{roof:true},baca:'Tiga keratan dinding: unit dalam 150 mm di bawah siling, kotak sambungan 2550 mm dari FFL, sarung dinding Ø75 dan unit luar atas pendakap 2.6 m dari tanah.'}
 ];
+
+/* ================= v4: paparan kontraktor (kontraktor.js) ================= */
+/* Kunci INFO tambahan supaya setiap item kerja boleh dibilang berasingan */
+INFO.ACL={t:'Unit luar A/C (masa depan)',ref:INFO.AC.ref,rows:INFO.AC.rows.filter(r=>r[0]!=='Unit dalam'&&r[0]!=='Titik sambungan')};
+INFO.FT1={t:'FT1 · Perangkap lantai linear (Bilik air 1)',ref:'D2001 · D2002 · D2004',rows:[['Model','Evans SG-668ST linear 600 mm, keluli tahan karat 304'],['Kedudukan','Zon pancuran; paksi 90 mm dari muka kemasan dinding (D2004 D-D)'],['Saiz dilukis','600 × 70 mm'],['Nota','Pelan D2002 melabelnya "FT2"; jadual D2001 dan keratan D-D menyebut FT1']]};
+INFO.FT2={t:'FT2 · Perangkap lantai (Bilik air 2 & 3)',ref:'D2001 · D2005 · D2007 · D2011',rows:[['Model','Sericite A70004C 5" × 5" (127 mm), jenis sisip jubin'],['Bilangan','2: Bilik Air 2 dan Bilik Air 3'],['Kedudukan','Zon pancuran, ikut pelan 1:25']]};
+INFO.PELANTAR={t:'Pelantar cangkung (Bilik air 3)',ref:'D2007 · D2008 · D1004',rows:[['Aras','+75 mm dari lantai bilik air'],['Saiz','Lebar 800 mm dari dinding grid 1, sepanjang lebar bilik'],['Hidung tangga','MML Bone Natural 107 · 197 × 75 mm, bucu bulat (D1001)'],['Nota','Pelan menulis "dp 75"; keratan D2007/D2008 menunjukkan pelantar dinaikkan']]};
+INFO.PELMET={t:'Poket pelmet & cove (CF03)',ref:'D4001 · D4002',rows:[['Pelmet langsir','Poket terbenam di atas siling: slot terbuka 250 mm dari muka dinding, birai LED 100 mm dengan bibir 50 mm, bumbung poket 200 mm di atas siling (D4001 Detail 1)'],['Cove Bilik Air 1','Slot 150 mm, birai 100 mm, bumbung poket 150 mm di atas siling (D4001 Detail 2)'],['Lokasi','Ruang tamu (W6), ruang makan (GD1), Bilik 1 (W1 & W2), Bilik Air 1 (dua dinding panjang)']]};
+/* Jenis kerja (pakej kontraktor). k = kunci INFO mengikut turutan senarai; setiap kunci INFO yang dibina tergolong dalam tepat satu jenis kerja
+   atau KERJA_LUAR_SKOP (semakan 13). lapis = lapisan tambahan apabila jenis kerja dipilih (lalai: bumbung & siling mati, perabot disembunyikan). */
+const KERJA=[
+  {id:'struktur',n:'Struktur & dinding',ket:'Dinding bata 150 mm, tiang dan rasuk konkrit, plinth, tangga, kerb, papak kanopi dan pelantar.',k:['WALL','COL','PLINTH','STEPS','KERB','KANOPI','LEDGE','PELANTAR']},
+  {id:'bumbung',n:'Bumbung',ket:'Jubin bumbung, rabung, fascia, sofit cucur, gable lanai dan bolong udara.',k:['ROOF','GABLE'],lapis:{roof:true}},
+  {id:'bukaan',n:'Pintu & tingkap',ket:'Setiap pintu dan tingkap ikut jadual D3001 dan D3002, kelubung (shroud) dan ambang tingkap luar.',k:['MD1','D1','D2','D3','GD1','GD2','W1','W2','W3','W4','W5','W6','SHROUD','SILL']},
+  {id:'kemasan',n:'Kemasan',ket:'Lantai, jubin dinding bilik air, skirting, siling dan pelmet, ambang batu dan kayu, jalur peralihan. Siling disembunyikan supaya lantai kelihatan dari atas: ketik baris siling dalam senarai, atau hidupkan Siling dalam tab Lapisan.',k:['TILEW','KITKAT','SKIRT','THRES','TSTRIP','SILLQ','SILLW','CEIL','CEILMR','SOFFIT','PELMET']},
+  {id:'sanitari',n:'Sanitari & paip',ket:'Kelengkapan bilik air, sinki dapur kontrak (KS), perangkap lantai, paip udara, kebuk pemeriksaan, tangki dan pili luar.',k:['WC1','WC2','SQ','B1','B2','KS','SHW1','SHW2','HB','WTHS','WT1','FT1','FT2','TH1','TH2','TH3','MR','VP']},
+  {id:'elektrik',n:'Elektrik & A/C',ket:'Papan agihan, lampu, kipas, soket, suis, titik A/C dan pemanas air, unit penghawa dingin.',k:['DB','DL','CL','LED','TRACK','SPOT','PEND','PENDL','WL','STEPL','FAN','WFAN','SOKET','SOKETW','SUIS','SUISDP','TITIKAC','TITIKWH','AC','ACL']},
+  {id:'besi',n:'Kerja besi',ket:'Pagar besi yard, lanai dan balkoni: tiang, rel atas, bar isian dan tapak plat.',k:['RAIL']},
+  {id:'luar',n:'Kerja luar',ket:'Apron, longkang U keliling, laluan, papak turapan, paip air ribut, sump, garisan anjakan dan sempadan lot.',k:['APRON','DRAIN','PATH','PAVE','PORCH','SWPIPE','SETBACK','LOT'],lapis:{roof:true}}
+];
+/* Butiran setiap item: dipaparkan sebagai baris "Item ini" pada kad maklumat dan dalam kad bilik */
+const KIPAS_EF={'1.5':'EF11 · KDK Nodoka K15UC 150 cm / 60"','1.4':'EF12 · KDK DC5 K14QF 140 cm / 56"','1.1':'EF13 · KDK K11ZF 110 cm / 44"','1.42':'EF37 · NSB Veera 56-5B 56", hitam matte'};
+const SPOT_JENIS={s:'Spotlight 6 W',f:'Floodlight 14 W',l:'Liner spotlight 14 W',p:'Suspend spotlight 7 W'};
+const PAGAR_DI={yard:'Yard, grid 1 (D6001)',lanai:'Lanai: grid 6, grid A dan sisi tangga (D6002, D6003)',balkoni:'Balkoni (D6004)'};
+const TANGGA_DI={yard:'Yard ke apron (D7006)',lanai:'Lanai ke teres (D7007, D6002)'};
+/* Bilik kering dengan skirting aluminium 80 mm (D7001) */
+const SKIRT_BILIK=['tamu','makan','dapur','b1','b2','b3','b4'];
+const KERJA_LUAR_SKOP=['FURN','KIT']; // perabot & kabinet dapur: di luar kontrak binaan
+/* Kunci yang dibilang mengikut bilik (kepingan dalam model bukan unit kerja) */
+const KERJA_IKUT_BILIK=['TILEW','KITKAT','CEIL','CEILMR','SOFFIT'];
+/* Kunci yang bilangan objeknya tidak bermakna (satu unsur dibina daripada beberapa keping) */
+const KERJA_TANPA_BIL=['LOT','PORCH'];
+/* Kemudahan tapak (UTIL) dikumpul mengikut jenis dalam senarai kerja */
+const UTIL_KUMPULAN={ic:'Kebuk pemeriksaan (IC)',gt:'Gully trap (GT)',ft:'Perangkap lantai (FT3, FT4)',wtp:'Pili air luar (OWT) + FT5'};
+/* Perkara yang menunggu jawapan arkitek (senarai penuh: v4/README.md). k = kunci INFO yang terlibat: kad maklumat objek itu memaparkan baris "Menunggu arkitek". */
+const TUNGGU=[];
+for(const q of TUNGGU) for(const k of q.k) if(INFO[k]) INFO[k].rows.push(['Menunggu arkitek','S'+q.no+' · '+q.s]);

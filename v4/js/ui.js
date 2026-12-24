@@ -5,7 +5,7 @@
 const S={pause:false,roof:true,cut:false,ceil:true,light:true,furn:true,glb:true,san:true,label:true,land:true,lot:true,room:null,walk:false};
 buildWalls(PLATE);
 function sync(){
-  roof.visible=S.roof; ceilG.visible=S.ceil; lightG.visible=S.light; furn.visible=S.furn; san.visible=S.san; ksG.visible=!S.furn; // sinki kontrak KS (M1002) menggantikan kabinet M1004 apabila Perabot dimatikan
+  roof.visible=S.roof; ceilG.visible=S.ceil; lightG.visible=acG.visible=S.light; furn.visible=S.furn; san.visible=S.san; ksG.visible=!S.furn; // sinki kontrak KS (M1002) menggantikan kabinet M1004 apabila Perabot dimatikan
   land.visible=S.land; lotG.visible=S.lot; setGLB(S.glb);
   labels.visible=S.label && !S.roof && !S.room && !S.walk;
   document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.layer]?'true':'false'));
@@ -18,12 +18,13 @@ document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',
 }));
 
 /* Tab & lipat panel (telefon: dilipat secara lalai, dilipat semula bila skrin diseret) */
-const tabs=[['tb-p','tab-p'],['tb-l','tab-l'],['tb-k','tab-k'],['tb-d','tab-d']];
+const tabs=[['tb-p','tab-p'],['tb-l','tab-l'],['tb-j','tab-j'],['tb-b','tab-b'],['tb-d','tab-d']];
 const isMin=()=>document.body.classList.contains('panel-min');
 function setMin(v){ document.body.classList.toggle('panel-min',v); const t=$('panelTog'); t.setAttribute('aria-expanded',v?'false':'true'); t.setAttribute('aria-label',v?'Buka panel':'Kecilkan panel'); }
 tabs.forEach(([b,p])=>$(b).addEventListener('click',()=>{
   if($(b).getAttribute('aria-selected')==='true'&&!isMin()){ setMin(true); return; }
-  tabs.forEach(([b2,p2])=>{ $(b2).setAttribute('aria-selected',b2===b?'true':'false'); $(p2).hidden=p2!==p; }); setMin(false); }));
+  tabs.forEach(([b2,p2])=>{ $(b2).setAttribute('aria-selected',b2===b?'true':'false'); $(p2).hidden=p2!==p; }); document.body.dataset.tab=p; setMin(false); }));
+document.body.dataset.tab='tab-p';
 $('panelTog').addEventListener('click',()=>setMin(!isMin()));
 const narrow=()=>window.innerWidth<=600;
 if(narrow()) setMin(true);
@@ -78,27 +79,36 @@ function roomInfo(rm){ const f=FIN[rm.f];
     ['Aras lantai',rm.lv<.5?'50 mm di bawah FFL (kawasan basah / luar)':'FFL +500 mm dari aras tanah']]}; }
 function showInfo(inf){
   $('infoT').textContent=inf.t; $('infoRef').textContent='Rujukan · '+inf.ref;
-  $('infoRows').innerHTML=''; for(const [k,v] of inf.rows){ const dt=document.createElement('dt'), dd=document.createElement('dd'); dt.textContent=k; dd.textContent=v; $('infoRows').append(dt,dd); }
+  $('infoRows').innerHTML=''; for(const [k,v] of inf.rows){ const dt=document.createElement('dt'), dd=document.createElement('dd'); dt.textContent=k; dd.textContent=v; if(k==='Menunggu arkitek') dt.className=dd.className='tunggu'; $('infoRows').append(dt,dd); }
   $('info').hidden=false;
 }
 let selBox=null;
+/* Butiran khusus satu objek (model kipas, bilangan gang, lokasi pagar): baris pertama kad maklumat */
+function denganButir(inf,o){ const b=o&&o.userData.butir; return b?Object.assign({},inf,{rows:[['Item ini',b]].concat(inf.rows)}):inf; }
 function clearSel(){ if(selBox){ scene.remove(selBox); selBox.geometry.dispose(); selBox=null; } $('info').hidden=true; }
 $('infoX').addEventListener('click',clearSel);
 function selColor(){ return new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--sel').trim()||'#e3a21a'); }
+/* Kotak sempadan dunia yang mengambil kira setiap salinan InstancedMesh (bar pagar); Box3.setFromObject hanya melihat geometri asal di titik asal */
+function kotakDunia(o){ const bb=new THREE.Box3(), t=new THREE.Box3(), m=new THREE.Matrix4(); o.updateWorldMatrix(true,true);
+  o.traverse(c=>{ if(!c.geometry||c.isSprite) return; if(!c.geometry.boundingBox) c.geometry.computeBoundingBox();
+    if(c.isInstancedMesh){ for(let i=0;i<c.count;i++){ c.getMatrixAt(i,m); m.premultiply(c.matrixWorld); bb.union(t.copy(c.geometry.boundingBox).applyMatrix4(m)); } }
+    else bb.union(t.copy(c.geometry.boundingBox).applyMatrix4(c.matrixWorld)); });
+  return bb; }
+function kotakPilih(o){ const h=new THREE.Box3Helper(kotakDunia(o),selColor()); h.material.depthTest=false; h.renderOrder=20; return h; }
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
 function visibleChain(o){ while(o){ if(!o.visible) return false; o=o.parent; } return true; }
 function onTap(cx,cy){
   if(typeof tapUkur==='function'&&tapUkur(cx,cy)) return; // pita ukur (lukisan.js)
   const r=canvas.getBoundingClientRect(); ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);
   ray.setFromCamera(ndc,camera);
-  const hits=ray.intersectObjects(pick,true).filter(h=>visibleChain(h.object)&&!(h.object.material&&h.object.material.alphaTest>0));
+  const hits=ray.intersectObjects(pick,true).filter(h=>visibleChain(h.object)&&!(h.object.material&&h.object.material.alphaTest>0)&&!h.object.userData.matAsal); /* matAsal = dipudarkan oleh paparan jenis kerja (kontraktor.js) */
   if(!hits.length){ clearSel(); return; }
   let o=hits[0].object, target=null, inf=null;
   while(o){ if(o.userData.room){ target=o; inf=roomInfo(o.userData.room); break; } if(o.userData.info){ target=o; const v=o.userData.info; inf=typeof v==='string'?INFO[v]:v; break; } o=o.parent; }
   if(!inf){ clearSel(); return; }
   if(selBox){ scene.remove(selBox); selBox.geometry.dispose(); }
-  selBox=new THREE.BoxHelper(target===wallGroup||target.userData.info==='LOT'?hits[0].object:target,selColor()); selBox.material.depthTest=false; selBox.renderOrder=20; scene.add(selBox);
-  showInfo(inf);
+  selBox=kotakPilih(target===wallGroup||target.userData.info==='LOT'?hits[0].object:target); scene.add(selBox);
+  showInfo(denganButir(inf,target));
   if(target.userData.room){ $('floorRoom').value=target.userData.room.id; renderFloorSw(); }
 }
 let down=null;

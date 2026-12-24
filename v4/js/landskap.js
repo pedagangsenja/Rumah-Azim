@@ -79,7 +79,7 @@ for(const rd of ROADS){
   const geo=new THREE.ShapeGeometry(new THREE.Shape(pts)); geo.rotateX(-Math.PI/2);
   const uv=geo.attributes.uv; for(let i=0;i<uv.count;i++){ const x=uv.getX(i), y=uv.getY(i); uv.setXY(i,(x*ux+y*uy)/4,(x*nx+y*ny)/4); }
   const m=new THREE.Mesh(geo,rd.k==='asphalt'?M.asphalt:M.laterite); m.position.y=rd.k==='asphalt'?.03:.018; m.receiveShadow=true;
-  m.userData.info={t:rd.n,ref:'M1001',rows:[['Kedudukan',rd.side===1?'Di luar sempadan utara':'Di luar sempadan timur'],['Lebar','≈'+rd.w.toFixed(1)+' m (anggaran, untuk konteks)']]};
+  m.userData.info={t:rd.n,ref:'M1001',rows:[['Kedudukan',rd.side===1?'Di luar sempadan utara':'Di luar sempadan timur'],['Lebar','≈'+rd.w.toFixed(1)+' m (anggaran, untuk konteks)']],kerja:'luar'};
   land.add(m); pick.push(m);
 }
 
@@ -92,7 +92,7 @@ function blobGeo(r,seed,det){ const geo=new THREE.SphereGeometry(r,det||14,Math.
   const uv=geo.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*2.5,uv.getY(i)*2.5);
   geo.computeVertexNormals(); return geo; }
 function broadTree(t,h,seed){
-  const g=item(land,t.x,t.y,0,'x+',{t:t.n,ref:'M1001',rows:[['Kanopi dilukis','Ø ≈'+(t.r*2).toFixed(1)+' m'],['Ketinggian','Anggaran, untuk konteks']]});
+  const g=item(land,t.x,t.y,0,'x+',{t:t.n,ref:'M1001',rows:[['Kanopi dilukis','Ø ≈'+(t.r*2).toFixed(1)+' m'],['Ketinggian','Anggaran, untuk konteks']],kerja:'luar'});
   const r=rnd(seed), th=h*.42;
   cyl(g,.09*t.r,.15*t.r,th,M.bark,0,th/2,0,10);
   for(let k=0;k<5;k++){ const L=h*(.3+r()*.15), geo=new THREE.CylinderGeometry(.04*t.r,.08*t.r,L,8); geo.translate(0,L/2,0);
@@ -106,7 +106,7 @@ function broadTree(t,h,seed){
   return g;
 }
 function coconut(t){
-  const g=item(land,t.x,t.y,0,'x+',{t:t.n,ref:'M1001',rows:[['Kanopi dilukis','Ø ≈'+(t.r*2).toFixed(1)+' m'],['Ketinggian','Anggaran, untuk konteks']]});
+  const g=item(land,t.x,t.y,0,'x+',{t:t.n,ref:'M1001',rows:[['Kanopi dilukis','Ø ≈'+(t.r*2).toFixed(1)+' m'],['Ketinggian','Anggaran, untuk konteks']],kerja:'luar'});
   const H=8.5, curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(.35,H*.35,.1),new THREE.Vector3(.9,H*.7,.3),new THREE.Vector3(1.3,H,.4)]);
   const tr=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.17,10,false),M.bark); tr.castShadow=tr.receiveShadow=true; g.add(tr);
   const top=curve.getPoint(1), fg=new THREE.Group(); fg.position.copy(top); g.add(fg);
@@ -127,7 +127,8 @@ for(const [x,y,lv] of [[12.55,7.55,.45],[14.75,5.6,.45],[15.3,4.1,.06]]){ const 
 
 /* ================= Kemudahan tapak (M1008, D2011, D2012) ================= */
 for(const u of UTIL){
-  const info={t:u.t,ref:/^(ic|ist|sp|gt|ft|grt)$/.test(u.k)?'M1008 · D2011':/^(wt|wtp|vc|tank|pump|slab)$/.test(u.k)?'M1008 · D2012':u.k==='earth'?'D9001':'M1008',rows:u.rows||[['Saiz','Ikut cadangan kontraktor']]};
+  const info={t:u.t,ref:/^(ic|ist|sp|gt|ft|grt)$/.test(u.k)?'M1008 · D2011':/^(wt|wtp|vc|tank|pump|slab)$/.test(u.k)?'M1008 · D2012':u.k==='earth'?'D9001':'M1008',rows:u.rows||[['Saiz','Ikut cadangan kontraktor']],
+    kerja:u.k==='earth'?'elektrik':/^(sump|outlet|well)$/.test(u.k)?'luar':'sanitari', jenis:u.k};
   const g=item(land,u.x,u.y,u.z||0,'x+',info);
   if(u.k==='ist'){ cyl(g,u.d/2,u.d/2,.1,M.cover,0,.05,0,32); for(const dx of [-.3,.3]) cyl(g,.18,.18,.03,M.metal,dx,.115,0,20); }
   else if(u.k==='sp'){ cyl(g,u.d/2,u.d/2,.08,M.cover,0,.04,0,32); cyl(g,.25,.25,.03,M.cover,0,.095,0,20); }
