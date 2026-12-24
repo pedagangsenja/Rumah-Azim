@@ -466,7 +466,12 @@ const RENDERS=[
 ];
 /* Lawatan 360°: yaw = arah pandangan awal, darjah ke kanan dari +x pelan */
 const PANOS=[
-  {f:'pano_tamu', t:'Ruang tamu', yaw:-70}
+  {f:'pano_tamu', t:'Ruang tamu', yaw:-70},
+  {f:'pano_makan', t:'Ruang makan', yaw:-115},
+  {f:'pano_dapur', t:'Dapur', yaw:-90},
+  {f:'pano_bilik1', t:'Bilik 1', yaw:-60},
+  {f:'pano_lanai', t:'Lanai', yaw:-50},
+  {f:'pano_luar', t:'Halaman hadapan', yaw:180}
 ];
 /* Dapur (M1004): kaunter U setinggi 900 (A-A), hob & sinki di bawah W5, peti sejuk di sebelah GD2 */
 const DAPUR={kaki1:[1.873,6.122,2.474,7.723], larian:[2.474,7.126,4.421,7.723], kaki2:[4.421,6.122,5.022,7.723],
