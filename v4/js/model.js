@@ -105,6 +105,8 @@ for(const s of STAIRS){ let a=0; const steps=stepsG[s.id]=tagged(house,'STEPS');
     const n=s.dir==='x+'?[r[2]-.075,r[1],r[2]+.006,r[3]]:[r[0],r[3]-.075,r[2],r[3]+.006];
     boxPlan(n[0],n[1],n[2],n[3],h-.02,h+.003,M.nose,steps,false); // jubin stepnose beralur 75 mm (D7006, D1006)
     a+=d; });
+  { const n=s.dir==='x+'?[s.x1-.075,s.y1,s.x1+.006,s.y2]:[s.x1,s.y1-.075,s.x2,s.y1+.006]; /* v4: jalur stepnose ke-4 di tepi lantai atas (D1006, M1004) */
+    boxPlan(n[0],n[1],n[2],n[3],BASE-.02,BASE+.003,M.nose,steps,false); }
 }
 
 /* ================= Dinding & bukaan ================= */
@@ -137,14 +139,17 @@ function buildWalls(top){
       piece(cur,o.s,BASE,top); piece(o.s,o.e,BASE,Math.min(o.zs,top)); if(o.zh<top) piece(o.s,o.e,o.zh,top); cur=o.e;
       const sub=tagged(g,o.type), zt=Math.min(o.zh,top), f=0.045;
       const frameRect=(s,e,z1,z2,div,tr,glassMat)=>{
+        /* v4 (D3001, D3002): bingkai 50 keliling (W5: jamb 25); ruang di antara bingkai dibahagi sama rata, bukan lebar luar */
         if(z2-z1<0.02) return;
+        const fw=o.fw||.05, fh=.05, bersih=(e-s-2*fw)/div;
         piece(s,e,z1,z2,glassMat,0.012,sub);
-        for(let i=0;i<=div;i++){ const p=s+i*(e-s)/div, tepi=i===0||i===div;
-          if(o.joint&&!tepi) piece(p-.003,p+.003,z1,z2,M.frame,.02,sub); // sambungan kaca nipis, tiada mullion aluminium (W6: D3002, E1)
-          else piece(Math.max(s,p-f/2),Math.min(e,p+f/2),z1,z2,M.frame,0.07,sub); }
-        piece(s,e,z1,Math.min(z2,z1+f),M.frame,0.07,sub);
-        if(o.zh<=top) piece(s,e,z2-f,z2,M.frame,0.07,sub);
-        for(const t of (tr||[])){ const zz=z1+t; if(zz<z2-0.02) piece(s,e,zz-f/2,zz+f/2,M.frame,0.07,sub); }
+        piece(s,s+fw,z1,z2,M.frame,0.07,sub); piece(e-fw,e,z1,z2,M.frame,0.07,sub);
+        for(let i=1;i<div;i++){ const p=s+fw+i*bersih;
+          if(o.joint) piece(p-.003,p+.003,z1,z2,M.frame,.02,sub); /* sambungan kaca nipis, tiada mullion aluminium (W6: D3002, E1) */
+          else piece(p-.025,p+.025,z1,z2,M.frame,0.07,sub); }
+        piece(s,e,z1,Math.min(z2,z1+fh),M.frame,0.07,sub);
+        if(o.zh<=top) piece(s,e,z2-fh,z2,M.frame,0.07,sub);
+        for(const t of (tr||[])){ const zz=z1+t, ht=(o.trH||.05)/2; if(zz<z2-0.02) piece(s,e,zz-ht,zz+ht,M.frame,0.07,sub); }
       };
       const pivot=(at,ang,off=0)=>{ const pv=new THREE.Group(); if(horiz){ pv.position.set(st+at,0,-(fx+off)); pv.rotation.y=ang; } else { pv.position.set(fx-off,0,-(st+at)); pv.rotation.y=Math.PI/2+ang; } sub.add(pv); return pv; };
       /* Ambang luar untuk tingkap pada dinding luar (aluminium/konkrit, D3002) */
@@ -156,21 +161,24 @@ function buildWalls(top){
             const sh=tagged(sub,'SHROUD'), c=out*(T/2+.075);
             piece(o.s-.03,o.e+.03,o.zs-.03,o.zs,M.frame,.15,sh,c); if(o.zh<=top) piece(o.s-.03,o.e+.03,zt,zt+.03,M.frame,.15,sh,c);
             piece(o.s-.03,o.s,o.zs,zt,M.frame,.15,sh,c); piece(o.e,o.e+.03,o.zs,zt,M.frame,.15,sh,c); }
-          else piece(o.s-.02,o.e+.02,o.zs-.04,o.zs,M.wall,.05,tagged(sub,'SILL'),out*(T/2+.025)); // ambang lepa condong (D3006, D3007)
+          else piece(o.s,o.e,o.zs-.011,o.zs+.001,M.wall,.041,tagged(sub,'SILL'),out*(T/2-.0195)); /* v4: lepa condong di dalam reveal, rata dengan muka luar dinding — tiada birai terjulur (D3006, D3007) */
           /* Ambang dalam: kuarza 120 × 20 untuk W3 (D3006); kayu 100 × 40 + pelapik reveal kayu 60 × 40 untuk W5 (D3007) */
           if(o.type==='W3') piece(o.s,o.e,o.zs+.015,o.zs+.035,M.counter,.12,tagged(sub,'SILLQ'),-out*(T/2+.01));
-          if(o.type==='W5'){ const sw=tagged(sub,'SILLW'), c=-out*(T/2-.02); piece(o.s,o.e,o.zs-.04,o.zs,M.oak,.1,sw,-out*(T/2));
-            piece(o.s,o.s+.04,o.zs,o.zh,M.oak,.06,sw,c); piece(o.e-.04,o.e,o.zs,o.zh,M.oak,.06,sw,c); if(o.zh<=top) piece(o.s,o.e,o.zh-.04,o.zh,M.oak,.06,sw,c); } }
+          if(o.type==='W5'){ const sw=tagged(sub,'SILLW'), c=-out*(T/2-.02); /* v4 (D3007): ambang profil L — atas +30 dari ambang bukaan, bahagian terjulur turun 10; pelapik 30 di dalam reveal */
+            piece(o.s,o.e,o.zs,o.zs+.03,M.oak,.1,sw,-out*(T/2)); piece(o.s,o.e,o.zs-.01,o.zs,M.oak,.05,sw,-out*(T/2+.025));
+            piece(o.s,o.s+.03,o.zs+.03,o.zh,M.oak,.06,sw,c); piece(o.e-.03,o.e,o.zs+.03,o.zh,M.oak,.06,sw,c); if(o.zh<=top) piece(o.s,o.e,o.zh-.03,o.zh,M.oak,.06,sw,c); } }
       }
       if(o.k==='win'){ frameRect(o.s,o.e,o.zs,zt,o.div,o.tr,o.frost?M.frost:M.glass); }
       else if(o.k==='door'||o.k==='gdoor'){
         /* D3001/D3004: saiz jadual = luar bingkai; bingkai 150 × 50; daun 800 (MD1 900) rata dengan muka dinding sisi buka */
-        const fr=.05, dh=Math.min(o.k==='door'?o.h:2.1,top-FFL), leafH=dh-(o.k==='door'?fr:0)-.012, w=o.w-2*fr; if(leafH<=0.05) continue;
+        const fr=.05, dh=Math.min(o.k==='door'?o.h:2.1,top-FFL), leafH=dh-fr-.012, w=o.w-2*fr; if(leafH<=0.05) continue; /* v4: GD2 juga ada kepala pintu 2051–2100 (D3001) */
         const fm=o.type==='MD1'||o.type==='D1'?M.door:M.frame, fh=Math.min(o.h,top-FFL); // bingkai MD1 & D1 kayu keras sewarna daun (D3001)
         piece(o.s,o.s+fr,FFL,FFL+fh,fm,.154,sub); piece(o.e-fr,o.e,FFL,FFL+fh,fm,.154,sub);
         if(o.k==='door'&&FFL+o.h<=top) piece(o.s+fr,o.e-fr,FFL+o.h-fr,FFL+o.h,fm,.154,sub);
+        if(o.k==='gdoor'&&FFL+2.1<=top) piece(o.s+fr,o.e-fr,FFL+2.05,FFL+2.1,fm,.154,sub);
         if(o.type==='MD1'||o.type==='D1') piece(o.s,o.e,FFL-.02,FFL+.001,M.black,T+.006,tagged(sub,'THRES')); // ambang granit hitam 150 × 20 (D7002, D7004)
-        if(o.type==='D2') piece(o.s+fr,o.e-fr,FFL,FFL+.004,M.metal,.04,tagged(sub,'TSTRIP'));                // jalur peralihan aluminium (D7005)
+        if(o.type==='D2') piece(o.s+fr,o.e-fr,FFL,FFL+.002,M.metal,.03,tagged(sub,'TSTRIP'),o.open*(T/2)); /* v4: profil T aluminium di muka dinding sisi bilik, bebibir ≈ 29 (D7005) */
+        if(o.type==='GD2') piece(o.s+fr,o.e-fr,FFL,FFL+.002,M.metal,.03,tagged(sub,'TSTRIP'));               /* v4: jalur peralihan rata ruang makan ↔ dapur (D3001) */
         const off=o.open*(T/2-.02);
         const pv=o.flip?pivot(o.e-fr,Math.PI-o.open*1.15,off):pivot(o.s+fr,o.open*1.15,off);
         if(o.k==='door'){ bx(pv,w,leafH,0.04,o.type==='D2'?M.doorIn:M.door,w/2,FFL+leafH/2,0);
@@ -374,7 +382,7 @@ for(const r of SOFIT) siling(...r,CEIL,'SOFFIT',true);
 const ceilAt=(x,y)=>{ const rm=inRoom(x,y); return rm&&rm.ch?rm.ch:(rm&&rm.id==='balkoni'?FFL+2.4:CEIL); };
 /* EF02: bingkai 3 lampu GU10 ≈ 100 × 256 mm; paksi panjang ∥ y di dapur, ∥ x di tempat lain (D9001) */
 for(const [x,y] of DLS){ const rm=inRoom(x,y), dl=item(lightG,x,y,ceilAt(x,y)-0.004,rm&&rm.id==='dapur'?'y+':'x+','DL'); bx(dl,.256,.008,.1,M.cab,0,0,0); for(const dx of [-.078,0,.078]) cyl(dl,.032,.032,.012,M.lamp,dx,-.004,0,14); }
-for(const [x,y] of CLS){ const cl=item(lightG,x,y,ceilAt(x,y),'x+','CL'); cyl(cl,.1,.12,.035,M.cab,0,-.018,0,24); cyl(cl,.085,.085,.012,M.lamp,0,-.04,0,20); }
+for(const [x,y] of CLS){ const cl=item(lightG,x,y,ceilAt(x,y),'x+','CL'); bx(cl,.1,.006,.1,M.cab,0,-.003,0); cyl(cl,.035,.035,.004,M.lamp,0,-.008,0,20); } /* v4: EF01 bingkai spotlight terbenam 100 × 100 (D9001, D9002) */
 for(const [x,y,d,nb,hitam] of FANS){
   const f=item(lightG,x,y,ceilAt(x,y),'x+','FAN'), mat=hitam?M.black:M.cab, R=d/2, bl=R-.11; f.userData.butir=KIPAS_EF[d];
   cyl(f,.012,.012,.32,hitam?M.black:M.chrome,0,-.16,0,8); cyl(f,.11,.13,.12,mat,0,-.38,0,24);
@@ -409,11 +417,18 @@ for(const [x1,y1,x2,y2,ch,ke,up] of PELMET){
     boxPlan(x1-w,y1,x1+w,y2,z1,z2,M.black,g,false); boxPlan(x2-w,y1,x2+w,y2,z1,z2,M.black,g,false); }
   for(const [x1,y1,x2,y2] of TRACK.lines) boxPlan(Math.min(x1,x2)-w,y1-w,Math.max(x1,x2)+w,y2+w,z1,z2,M.black,g,false);
 })();
+function trekSelariY(x,y){ /* arah segmen trek terdekat: true jika selari paksi y */
+  let best=1e9, selY=false; const uji=(x1,y1,x2,y2)=>{ const dx=Math.max(Math.min(x1,x2)-x,0,x-Math.max(x1,x2)), dy=Math.max(Math.min(y1,y2)-y,0,y-Math.max(y1,y2)), d=Math.hypot(dx,dy);
+    if(d<best){ best=d; selY=Math.abs(x2-x1)<1e-6; } };
+  for(const [x1,y1,x2,y2] of TRACK.loops){ uji(x1,y1,x2,y1); uji(x1,y2,x2,y2); uji(x1,y1,x1,y2); uji(x2,y1,x2,y2); }
+  for(const [x1,y1,x2,y2] of TRACK.lines) uji(x1,y1,x2,y2);
+  return selY; }
 for(const [x,y,k] of SPOTS){
-  const g=item(lightG,x,y,CEIL-.035,'x+',k==='p'?'PEND':'SPOT'); g.userData.butir=SPOT_JENIS[k];
+  const g=item(lightG,x,y,CEIL-.035,trekSelariY(x,y)?'y+':'x+',k==='p'?'PEND':'SPOT'); g.userData.butir=SPOT_JENIS[k];
   if(k==='p'){ cyl(g,.003,.003,.75,M.black,0,-.375,0,6); const sh=cyl(g,.07,.1,.16,M.black,0,-.82,0,20); sh.castShadow=false; cyl(g,.07,.07,.01,M.lamp,0,-.9,0,16); }
   else if(k==='l'){ bx(g,.3,.04,.04,M.black,0,-.03,0); bx(g,.28,.006,.025,M.lamp,0,-.052,0); }
-  else { const r=k==='f'?.055:.04; cyl(g,.012,.012,.05,M.black,0,-.025,0,8); const hd=cyl(g,r,r,k==='f'?.12:.14,M.black,0,-.1,0,16); hd.rotation.z=.5; }
+  else if(k==='f'){ bx(g,.3,.045,.095,M.black,0,-.033,0); for(const dx of [-.095,0,.095]) cyl(g,.032,.032,.006,M.lamp,dx,-.058,0,14); } /* v4: liner floodlight = bar 301 × 95 dengan 3 kanta (D9001) */
+  else { cyl(g,.012,.012,.05,M.black,0,-.025,0,8); const hd=cyl(g,.04,.04,.14,M.black,0,-.1,0,16); hd.rotation.z=.5; }
 }
 (function(){ const [x,y]=PENDL, g=item(lightG,x,y,CEIL,'x+','PENDL');
   cyl(g,.003,.003,.8,M.black,0,-.4,0,6); const sh=new THREE.Mesh(new THREE.SphereGeometry(.17,24,12,0,Math.PI*2,0,Math.PI/2)); sh.position.y=-.8; sh.material=M.rail.clone(); sh.material.side=THREE.DoubleSide; g.add(sh); cyl(g,.05,.05,.04,M.lamp,0,-.82,0,16); })();
