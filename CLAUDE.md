@@ -64,3 +64,14 @@ Model 3D three.js (r128, global `THREE` dari CDN) untuk banglo setingkat milik p
 - Data tambahan v3: `KERB`, `COPING`, `WFANS`, `SOKET`, `SUIS`, `TITIK`, `SINKI_KS`; `RAILS` membawa kedudukan tiang; `PELMET` ialah poket terbenam.
 - Dalam skrip klasik ini, jangan letak komen `//` di tengah baris yang bersambung dengan kod; gunakan `/* */`.
 - Render v3: `v3/alat/render/` → `v3/render/`. Jana semula jika geometri berubah.
+
+## v4 (set tender DEC2026, audit kedua, untuk kontraktor)
+- `v4/` ialah model keempat: v3 diaudit semula dengan menindih setiap lembaran PDF di atas paparan ortografik model, dibetulkan, dan ditambah paparan untuk kontraktor. Jangan ubah v1, v2 atau v3 untuk kerja v4 (kecuali pautan ke v4 dalam blok tajuk v3).
+- Dapatan dan pembetulan: `v4/AUDIT.md` (bahagian 2A). Perkara yang perlu disahkan: `v4/README.md`. Semakan: `node v4/alat/semak_data.js` (semakan 13 dan 14 mengunci data v4).
+- Turutan skrip v4: `data.js → core.js → model.js → landskap.js → ui.js → jalan.js → galeri.js → lukisan.js → kontraktor.js`.
+- `kontraktor.js`: tab *Kerja* (`KERJA`, `KERJA_TANPA_BIL`), tab *Bilik* (kad bilik) dan baris *Menunggu arkitek* pada kad maklumat (`TUNGGU`). Setiap kunci dalam `KERJA[..].k` dan `TUNGGU[..].k` mesti wujud dalam `INFO`.
+- **Percanggahan antara lembaran tidak diselesaikan dalam model.** Tambah ke `TUNGGU` (dua bacaan dan pilihan sementara) dan ke jadual bahagian 3 `v4/AUDIT.md`; ubah geometri hanya selepas pemilik memberi jawapan arkitek.
+- Data tambahan v4: `LONGKANG`, `DRAIN`, `TUTUP_LONGKANG`, `JALUR_EC03`, `PORCH`, `PONDOK`, `PAPAK_IST`, `SETOUT`, `INJAP`, `WTILE` (`o`, `s`), `RENDER_KAT`, `PANOS`. `ROOMS[..].j` = titik mula sambungan jubin (D1006); `barPagar(r)` mengira bar pagar pada modul 100 dari tiang; `RF` membawa `fasciaAtas` dan `bolong`.
+- Utara lukisan = +x (kompas). `UTARA` 8.9° hanya untuk kedudukan matahari.
+- Render v4: `v4/alat/render/` → `v4/render/` (pegun ikut kategori `RENDER_KAT` dan panorama 360° `PANOS`). Tampak ortografik (`tampak_e1` … `tampak_e4`) dan `potong_atas` memakai matahari persembahan (`SURIA`) dan menyembunyikan kumpulan (`SOROK`) dalam `render.py`. Jana semula jika geometri berubah.
+- Alat audit: `v4/alat/audit/` (laluan PDF melalui pemboleh ubah `PDF_LUKISAN`; jangan simpan PDF atau imej lukisan dalam repo).
