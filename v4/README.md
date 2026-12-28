@@ -49,7 +49,7 @@ Senarai penuh dengan lembaran rujukan: [`AUDIT.md`](AUDIT.md), bahagian 2A. Dind
 
 ## Perkara yang perlu disahkan
 
-**Menunggu jawapan arkitek: 41 percanggahan antara lembaran.** Jadual penuh dengan lembaran yang terlibat dan pilihan sementara model: [`AUDIT.md`](AUDIT.md), bahagian 3 (data: `TUNGGU`). Model tidak diubah bagi perkara ini sehingga arkitek menjawab. Yang paling memberi kesan kepada kos atau kerja tapak:
+**Menunggu jawapan arkitek: 41 percanggahan antara lembaran.** Jadual penuh dengan lembaran yang terlibat dan pilihan sementara model: [`AUDIT.md`](AUDIT.md), bahagian 3 (data: `TUNGGU`). Model tidak diubah bagi perkara ini sehingga arkitek menjawab. Yang paling memberi kesan kepada kerja tapak:
 
 1. **Bentuk bumbung di hujung grid 6–7** (#4): E2, E4, keratan A-A dan tampak panjang D1008 melukis rabung penuh; E1, tampak gable D1008, M1004 dan M1001 melukis limas dengan gable rendah. Aras rabung (#5): 6 400 / 6.36 / 6.27.
 2. **Sinki dapur** (#1): lukisan paip meletakkan sinki dua mangkuk di tempat pelan perabot meletakkan hob.

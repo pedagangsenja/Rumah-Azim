@@ -68,6 +68,7 @@ Model 3D three.js (r128, global `THREE` dari CDN) untuk banglo setingkat milik p
 ## v4 (set tender DEC2026, audit kedua, untuk kontraktor)
 - `v4/` ialah model keempat: v3 diaudit semula dengan menindih setiap lembaran PDF di atas paparan ortografik model, dibetulkan, dan ditambah paparan untuk kontraktor. Jangan ubah v1, v2 atau v3 untuk kerja v4 (kecuali pautan ke v4 dalam blok tajuk v3).
 - Halaman v4 ialah satu-satunya pautan yang diberi kepada kontraktor: jangan tambah pautan ke v1, v2 atau v3 dalam `v4/index.html`.
+- **Tiada maklumat kewangan:** repo ini awam. Jangan tulis harga, kos, bajet atau kadar dalam mana-mana fail, mesej commit atau PR.
 - Dapatan dan pembetulan: `v4/AUDIT.md` (bahagian 2A). Perkara yang perlu disahkan: `v4/README.md`. Semakan: `node v4/alat/semak_data.js` (semakan 13 dan 14 mengunci data v4).
 - Turutan skrip v4: `data.js → core.js → model.js → landskap.js → ui.js → jalan.js → galeri.js → lukisan.js → kontraktor.js`.
 - `kontraktor.js`: tab *Kerja* (`KERJA`, `KERJA_TANPA_BIL`), tab *Bilik* (kad bilik) dan baris *Menunggu arkitek* pada kad maklumat (`TUNGGU`). Setiap kunci dalam `KERJA[..].k` dan `TUNGGU[..].k` mesti wujud dalam `INFO`.
